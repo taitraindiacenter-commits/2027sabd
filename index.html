@@ -184,7 +184,7 @@
             <p id="allBuyersDesc" class="text-xs text-slate-500">顯示目前開放查詢之所有買主資料（正式報名請至<a href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">採洽易網站</a>）</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <input id="frontSearch" type="text" oninput="renderFrontTable()" placeholder="搜尋公司、品項..."
+            <input id="frontSearch" type="text" oninput="renderFrontTable()" placeholder="搜尋公司、品項、會議室..."
                    class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
             <select id="frontIndustryFilter" onchange="renderFrontTable()"
                     class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -193,16 +193,19 @@
           </div>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-sm border-collapse min-w-[960px]">
+          <table class="w-full text-sm border-collapse min-w-[1200px]">
             <thead>
               <tr class="bg-slate-100 text-slate-700 text-left">
+                <th id="thMeetingMode" class="p-3 border-b whitespace-nowrap">洽談方式</th>
+                <th id="thRoom" class="p-3 border-b whitespace-nowrap">會議室</th>
+                <th id="thTableNo" class="p-3 border-b whitespace-nowrap">桌號</th>
                 <th id="thName" class="p-3 border-b">買主公司名稱</th>
-                <th id="thCountry" class="p-3 border-b">買主國家</th>
-                <th id="thIndustry" class="p-3 border-b">買主產業類別</th>
-                <th id="thWebsite" class="p-3 border-b">買主網站</th>
+                <th id="thCountry" class="p-3 border-b whitespace-nowrap">買主國家</th>
+                <th id="thIndustry" class="p-3 border-b whitespace-nowrap">買主產業類別</th>
+                <th id="thWebsite" class="p-3 border-b whitespace-nowrap">買主網站</th>
                 <th id="thItemsZh" class="p-3 border-b">買主採購品項(中文)</th>
                 <th id="thItemsEn" class="p-3 border-b">買主採購品項(英文)</th>
-                <th id="thRegister" class="p-3 border-b">採洽易報名網址</th>
+                <th id="thRegister" class="p-3 border-b whitespace-nowrap">採洽易報名網址</th>
               </tr>
             </thead>
             <tbody id="frontBuyerTable" class="divide-y divide-slate-200"></tbody>
@@ -347,8 +350,11 @@
         toastCopied: "已複製地址！",
         allBuyersTitle: "所有買主一覽表",
         allBuyersDesc: `顯示目前開放查詢之所有買主資料（正式報名請至<a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">採洽易網站</a>）`,
-        phSearch: "搜尋公司、品項...",
+        phSearch: "搜尋公司、品項、會議室...",
         optAllIndustries: "所有產業類別",
+        thMeetingMode: "洽談方式",
+        thRoom: "會議室",
+        thTableNo: "桌號",
         thName: "買主公司名稱",
         thCountry: "買主國家",
         thIndustry: "買主產業類別",
@@ -368,7 +374,7 @@
         fuzzyLabel: "模糊比對：",
         tableBuildingHtml: `
           <tr>
-            <td colspan="7" class="p-8 text-center text-slate-500">
+            <td colspan="10" class="p-8 text-center text-slate-500">
               <div class="font-semibold text-slate-700 mb-1">買主資料陸續建置中，敬請期待</div>
               <div class="text-xs">正式報名與最新活動資訊請前往 <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">採洽易活動網頁 ↗</a></div>
             </td>
@@ -448,8 +454,11 @@
         toastCopied: "Address copied!",
         allBuyersTitle: "All Buyers Directory",
         allBuyersDesc: `Showing all currently listed buyers. For official registration, please visit <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">iSourcing</a>.`,
-        phSearch: "Search company, items...",
+        phSearch: "Search company, items, room...",
         optAllIndustries: "All Industries",
+        thMeetingMode: "Format",
+        thRoom: "Room",
+        thTableNo: "Table No.",
         thName: "Buyer Company",
         thCountry: "Country",
         thIndustry: "Industry",
@@ -469,7 +478,7 @@
         fuzzyLabel: "Fuzzy: ",
         tableBuildingHtml: `
           <tr>
-            <td colspan="7" class="p-8 text-center text-slate-500">
+            <td colspan="10" class="p-8 text-center text-slate-500">
               <div class="font-semibold text-slate-700 mb-1">Buyer list is being updated. Please check back soon.</div>
               <div class="text-xs">For official registration and updates, visit <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">iSourcing Event Page ↗</a></div>
             </td>
@@ -493,7 +502,7 @@
 
     // 內部檢索同義詞對照表（含中英文專業術語；與前台買主產業分類獨立）
     const SYNONYM_GROUPS = [
-      // 1. 工具機與 CNC 機械（僅限工具機、CNC 機械及相關零配件，排除其他產業機械）
+      // 1. 工具機與 CNC 機械
       [
         "工具機", "machine tool", "machine tools", "cnc 機械", "cnc", "computer numerical control",
         "車床", "lathe", "cnc lathe", "turning center", "臥式車床", "horizontal lathe", "立式車床", "vertical lathe", "vtl",
@@ -540,8 +549,7 @@
         "排屑機", "chip conveyor", "螺旋排屑機", "screw chip conveyor", "刮板式排屑機", "scraper chip conveyor",
         "磁性排屑機", "magnetic chip conveyor", "紙帶過濾機", "paper filter", "coolant filtration", "磁性分離器", "magnetic separator"
       ],
-
-      // 2. 產業機械（除工具機與 CNC 以外之所有機械與零組件）
+      // 2. 產業機械
       [
         "產業機械", "industrial machinery", "吹瓶機", "blow molding machine", "stretch blow molding",
         "押出機", "extruder", "extrusion machine", "中空成型機", "hollow molding machine",
@@ -663,7 +671,6 @@
         "安全繼電器", "safety relay", "急停開關", "emergency stop switch", "e-stop", "過濾器", "filter",
         "視窗玻璃", "sight glass", "viewing window", "工作燈", "work light", "machine light", "三色警示燈", "signal tower light", "stack light", "蜂鳴器", "buzzer"
       ],
-
       // 3. 電子元件
       [
         "電子元件", "electronic components", "電阻", "電阻器", "resistor", "固定電阻", "fixed resistor",
@@ -712,7 +719,6 @@
         "連接器", "connector", "排針", "pin header", "header connector", "排母", "female header", "socket header",
         "卡座", "card socket", "memory card connector", "插槽", "slot", "socket"
       ],
-
       // 4. 資通訊
       [
         "資通訊", "ict", "information and communications technology",
@@ -749,7 +755,6 @@
         "門禁考勤系統", "access control and time attendance", "人臉辨識終端機", "facial recognition terminal",
         "智慧家庭中控主機", "smart home hub", "智慧音箱", "smart speaker", "智慧照明系統", "smart lighting", "智慧空調控制器", "smart hvac controller"
       ],
-
       // 5. 五金扣件、水五金、手工具
       [
         "五金扣件", "hardware and fasteners", "水五金", "plumbing hardware", "sanitary hardware", "手工具", "hand tools",
@@ -811,8 +816,7 @@
         "電刨", "electric planer", "修邊機", "router", "trimmer", "熱風槍", "heat gun",
         "黃油槍", "grease gun", "矽利康槍", "caulking gun", "拉釘槍", "rivet gun"
       ],
-
-      // 6. 汽機車相關（整車、動力傳動、底盤、車身、車電及三電系統）
+      // 6. 汽機車相關
       [
         "汽機車", "automotive and motorcycles", "汽車", "car", "automobile", "乘用車", "passenger car",
         "商用車", "commercial vehicle", "貨車", "truck", "卡車", "lorry", "truck", "巴士", "bus", "遊覽車", "coach",
@@ -942,6 +946,9 @@
       document.getElementById("allBuyersTitle").textContent = s.allBuyersTitle;
       document.getElementById("allBuyersDesc").innerHTML = s.allBuyersDesc;
       document.getElementById("frontSearch").placeholder = s.phSearch;
+      document.getElementById("thMeetingMode").textContent = s.thMeetingMode;
+      document.getElementById("thRoom").textContent = s.thRoom;
+      document.getElementById("thTableNo").textContent = s.thTableNo;
       document.getElementById("thName").textContent = s.thName;
       document.getElementById("thCountry").textContent = s.thCountry;
       document.getElementById("thIndustry").textContent = s.thIndustry;
@@ -1014,21 +1021,24 @@
       const filtered = buyers.filter(b => {
         if (ind && b.industry !== ind) return false;
         if (!q) return true;
-        return [b.name, b.country, b.industry, b.itemsZh, b.itemsEn].join(" ").toLowerCase().includes(q);
+        return [b.meetingMode, b.room, b.tableNo, b.name, b.country, b.industry, b.itemsZh, b.itemsEn].join(" ").toLowerCase().includes(q);
       });
 
       document.getElementById("frontBuyerTable").innerHTML = filtered.length
         ? filtered.map(b => `
           <tr class="hover:bg-slate-50">
+            <td class="p-3 whitespace-nowrap">${escapeHtml(b.meetingMode || "-")}</td>
+            <td class="p-3 whitespace-nowrap">${escapeHtml(b.room || "-")}</td>
+            <td class="p-3 whitespace-nowrap font-mono">${escapeHtml(b.tableNo || "-")}</td>
             <td class="p-3 font-semibold text-slate-900">${escapeHtml(b.name)}</td>
-            <td class="p-3">${escapeHtml(b.country)}</td>
-            <td class="p-3"><span class="bg-blue-50 text-blue-800 text-xs font-medium px-2 py-0.5 rounded">${escapeHtml(b.industry)}</span></td>
-            <td class="p-3">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline text-xs">${s.btnWebsite}</a>` : "-"}</td>
+            <td class="p-3 whitespace-nowrap">${escapeHtml(b.country)}</td>
+            <td class="p-3 whitespace-nowrap"><span class="bg-blue-50 text-blue-800 text-xs font-medium px-2 py-0.5 rounded">${escapeHtml(b.industry)}</span></td>
+            <td class="p-3 whitespace-nowrap">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline text-xs">${s.btnWebsite}</a>` : "-"}</td>
             <td class="p-3">${escapeHtml(b.itemsZh)}</td>
             <td class="p-3 text-slate-600">${escapeHtml(b.itemsEn)}</td>
-            <td class="p-3"><a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-2.5 py-1 rounded">${s.btnRegisterShort}</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-2.5 py-1 rounded">${s.btnRegisterShort}</a></td>
           </tr>`).join("")
-        : `<tr><td colspan="7" class="p-6 text-center text-slate-400">${s.tableNoResult}</td></tr>`;
+        : `<tr><td colspan="10" class="p-6 text-center text-slate-400">${s.tableNoResult}</td></tr>`;
     }
 
     function expandTermToCandidates(term) {
@@ -1051,7 +1061,6 @@
       return candidates;
     }
 
-    // 計算編輯距離（Levenshtein distance），用於英文長詞彙的拼字容錯
     function editDistance(a, b) {
       const m = a.length, n = b.length;
       const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
@@ -1066,7 +1075,6 @@
       return dp[m][n];
     }
 
-    // 在買主英文文字中尋找拼字相近的單字（長度 >= 4 且編輯距離 <= 1）
     function findFuzzyEnglishMatch(word, targetText) {
       if (!/^[a-z]{4,}$/.test(word)) return null;
       const wordsInTarget = targetText.toLowerCase().match(/[a-z]{4,}/g) || [];
@@ -1078,7 +1086,6 @@
       return null;
     }
 
-    // 針對較長中文詞組（>= 3 字）產生輔助字詞（首尾字與核心雙字組）
     function buildChineseFuzzyTokens(text) {
       const extra = [];
       const matches = text.match(/[\u4e00-\u9fa5]{3,}/g) || [];
@@ -1151,7 +1158,6 @@
           }
         };
 
-        // 1. 直接命中與同義詞命中
         candidateList.forEach(c => {
           if (text.includes(c.matchedWord)) {
             if (c.matchType === "exact") {
@@ -1162,7 +1168,6 @@
           }
         });
 
-        // 2. 英文長詞彙拼字容錯模糊比對
         rawTokens.forEach(tk => {
           const alreadyExactOrSyn = candidateList.some(c => c.queryTerm === tk && text.includes(c.matchedWord));
           if (!alreadyExactOrSyn) {
@@ -1173,7 +1178,6 @@
           }
         });
 
-        // 3. 中文長詞組輔助模糊比對（僅在尚未有高分命中時作為補充）
         if (score === 0 && zhFuzzyTokens.length > 0) {
           zhFuzzyTokens.forEach(zf => {
             if (text.includes(zf)) {
@@ -1191,7 +1195,9 @@
         return;
       }
 
-      container.innerHTML = matched.map((m, idx) => `
+      container.innerHTML = matched.map((m, idx) => {
+        const metaParts = [m.buyer.meetingMode, m.buyer.room, m.buyer.tableNo ? `${s.thTableNo} ${m.buyer.tableNo}` : ""].filter(Boolean);
+        return `
         <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1200,6 +1206,7 @@
             </div>
             <div class="text-xs text-slate-600">${escapeHtml(m.buyer.country)} ｜ ${escapeHtml(m.buyer.industry)}</div>
           </div>
+          ${metaParts.length ? `<div class="text-xs text-slate-700 font-medium">${escapeHtml(metaParts.join(" ｜ "))}</div>` : ""}
           <div class="text-sm text-slate-800"><strong>${s.lblItemsZh}</strong>${escapeHtml(m.buyer.itemsZh)}</div>
           <div class="text-xs text-slate-600"><strong>${s.lblItemsEn}</strong>${escapeHtml(m.buyer.itemsEn)}</div>
           <div class="text-xs text-emerald-700">${s.lblHits}${m.hits.map(h => escapeHtml(h)).join("、")}</div>
@@ -1207,7 +1214,8 @@
             ${m.buyer.website ? `<a href="${escapeHtml(m.buyer.website)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-white border border-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-100">${s.btnBuyerWebsite}</a>` : ""}
             <a href="${escapeHtml(m.buyer.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-amber-400 text-slate-950 font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-300">${s.btnBuyerRegister}</a>
           </div>
-        </div>`).join("");
+        </div>`;
+      }).join("");
     }
 
     async function loadSheetIfConfigured() {
@@ -1230,9 +1238,16 @@
         });
         if (rows.length >= 2) {
           buyers = rows.slice(1).map(r => ({
-            name: r[0] || "", country: r[1] || "", industry: r[2] || "",
-            website: r[3] || "", itemsZh: r[4] || "", itemsEn: r[5] || "",
-            registerUrl: r[6] || REGISTER_URL
+            meetingMode: r[0] || "",
+            room: r[1] || "",
+            tableNo: r[2] || "",
+            name: r[3] || "",
+            country: r[4] || "",
+            industry: r[5] || "",
+            website: r[6] || "",
+            itemsZh: r[7] || "",
+            itemsEn: r[8] || "",
+            registerUrl: r[9] || REGISTER_URL
           })).filter(b => b.name);
           renderFrontTable();
         }
