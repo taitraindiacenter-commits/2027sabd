@@ -59,10 +59,15 @@
           <div class="space-y-3">
             <span class="inline-block bg-cyan-500/20 border border-cyan-300/40 text-cyan-200 text-xs font-semibold px-3 py-1 rounded-full">一對一採購洽談會</span>
             <h1 id="eventTitleDisplay" class="text-2xl sm:text-3xl font-bold tracking-tight">2027年全球商機鏈結總動員─南亞場</h1>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-200 pt-1">
-              <div class="flex items-center gap-2"><span>📅</span><span id="eventDateDisplay">2027年5月28日（五）</span></div>
-              <div class="flex items-center gap-2"><span>⏰</span><span id="eventTimeDisplay">09:30 - 17:30</span></div>
-              <div class="flex items-center gap-2"><span>📍</span><span id="eventLocationDisplay">台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號，世貿一館正門手扶梯電梯上樓即可抵達) </span></div>
+            <div class="space-y-2 text-sm text-slate-200 pt-1">
+              <div class="flex flex-wrap gap-x-6 gap-y-2">
+                <div class="flex items-center gap-2"><span>📅</span><span id="eventDateDisplay">2027年5月28日（五）</span></div>
+                <div class="flex items-center gap-2"><span>⏰</span><span id="eventTimeDisplay">09:30 - 17:30</span></div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span>📍</span>
+                <span id="eventLocationDisplay">台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)</span>
+              </div>
             </div>
           </div>
           <div class="flex-shrink-0">
@@ -85,7 +90,7 @@
             <div class="text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
               <span>📅 <span id="seminarDateDisplay">2027年5月28日（五）</span></span>
               <span>⏰ <span id="seminarTimeDisplay">13:30 - 17:45</span></span>
-              <span>📍 <span id="seminarLocationDisplay">台北展覽大樓 2樓 A+ 會議室</span></span>
+              <span>📍 <span id="seminarLocationDisplay">台北世貿一館展覽大樓 2樓 A+ 會議室</span></span>
             </div>
           </div>
           <button type="button" id="seminarToggleBtn" class="text-sm font-medium text-indigo-700 hover:text-indigo-900">收合詳情 ▲</button>
@@ -192,6 +197,69 @@
           </table>
         </div>
       </div>
+
+      <!-- 5. 互動式活動地點與交通導覽 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">活動地點與交通導覽</h2>
+            <p class="text-xs text-slate-500">可直接在下方地圖縮放、拖曳，或點擊按鈕開啟 Google 地圖路線規劃</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- 左側互動式 Google 地圖 -->
+          <div class="lg:col-span-7 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[320px]">
+            <iframe
+              title="台北世貿一館 Google 地圖導覽"
+              src="https://maps.google.com/maps?q=台北市信義區信義路五段5號&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0; min-height: 320px;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <!-- 右側交通指引卡片 -->
+          <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4">
+            <div class="space-y-4">
+              <div>
+                <div class="text-xs font-bold text-blue-900 uppercase tracking-wider mb-1">會議地點</div>
+                <div class="font-bold text-slate-900 text-base">台北世貿一館展覽大樓 2樓 1-5 會議室</div>
+                <div class="text-sm text-slate-600 mt-1">台北市信義區信義路五段5號</div>
+              </div>
+
+              <div class="bg-white border border-red-200 rounded-xl p-4 space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                  <span class="font-bold text-sm text-slate-900">台北捷運紅線（淡水信義線）</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  搭乘至 <strong class="text-red-700">台北101/世貿站</strong>，由 <strong class="text-red-700">1 號出口</strong>出站，旁即為台北世貿一館展覽大樓。
+                </p>
+              </div>
+
+              <div class="text-xs text-slate-500 leading-relaxed">
+                💡 溫馨提醒：進入世貿一館展覽大樓後，請搭乘電梯或手扶梯前往 <strong>2 樓</strong>，依現場指標前往 <strong>1-5 會議室</strong>（下午場大型買主採購政策說明會於 <strong>A+ 會議室</strong>舉行）。
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-2">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=台北市信義區信義路五段5號+台北世貿一館"
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-1.5 bg-blue-900 hover:bg-blue-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+                📍 在 Google 地圖開啟導航 ↗
+              </a>
+              <button type="button" onclick="copyAddress()"
+                      class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+                📋 複製地址
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -203,7 +271,7 @@
       title: "2027年全球商機鏈結總動員─南亞場",
       date: "2027年5月28日（五）",
       time: "09:30 - 17:30",
-      location: "台北展覽大樓 2樓 1-5 會議室",
+      location: "台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)",
       registerUrl: "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e"
     };
 
@@ -211,7 +279,7 @@
       title: "南亞大型買主採購政策說明會",
       date: "2027年5月28日（五）",
       time: "13:30 - 17:45",
-      location: "台北展覽大樓 2樓 A+ 會議室",
+      location: "台北世貿一館展覽大樓 2樓 A+ 會議室",
       desc: "會前依買主採購需求事先篩選並媒合適合之臺灣業者；說明會當日僅開放已取得專場洽談資格之業者參加。現場邀請 3 名南亞地區年營業額逾 1 億美元之買主，說明其公司採購政策與供應商條件，並接續辦理專場採購洽談會。",
       registerUrl: "",
       agenda: [
@@ -231,6 +299,15 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function copyAddress() {
+      const addr = "台北市信義區信義路五段5號（台北世貿一館展覽大樓 2樓 1-5 會議室）";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(() => showToast("已複製地址！"));
+      } else {
+        showToast(addr);
+      }
     }
 
     function escapeHtml(s) {
