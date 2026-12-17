@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年全球商機鏈結總動員─南亞場｜買主智慧媒合系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- Toast 訊息提示 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-lg shadow-lg text-sm"></div>
+
+  <!-- 頂部導覽列（純前台） -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-blue-900 text-white flex items-center justify-center font-bold text-sm">SA</div>
+        <div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base" id="navTitle">2027年全球商機鏈結總動員─南亞場</div>
+          <div class="text-xs text-slate-500">買主智慧媒合與採購明細查詢平台</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- ==================== 前台區塊 ==================== -->
+    <section id="frontView" class="space-y-6 fade-in">
+
+      <!-- 1. 主活動資訊橫幅（無 KPI） -->
+      <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="space-y-3">
+            <span class="inline-block bg-cyan-500/20 border border-cyan-300/40 text-cyan-200 text-xs font-semibold px-3 py-1 rounded-full">一對一採購洽談會</span>
+            <h1 id="eventTitleDisplay" class="text-2xl sm:text-3xl font-bold tracking-tight">2027年全球商機鏈結總動員─南亞場</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-200 pt-1">
+              <div class="flex items-center gap-2"><span>📅</span><span id="eventDateDisplay">2027年5月28日（五）</span></div>
+              <div class="flex items-center gap-2"><span>⏰</span><span id="eventTimeDisplay">09:30 - 17:30</span></div>
+              <div class="flex items-center gap-2"><span>📍</span><span id="eventLocationDisplay">台北展覽大樓 2樓 1-5 會議室</span></div>
+            </div>
+          </div>
+          <div class="flex-shrink-0">
+            <a id="eventRegisterBtn" href="https://isourcing.taiwantrade.com" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl shadow transition w-full md:w-auto">
+              前往採洽易報名 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 南亞大型買主採購政策說明會專區 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 cursor-pointer bg-slate-50/70" onclick="toggleSeminar()">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">年度新增亮點</span>
+              <h2 id="seminarTitleDisplay" class="text-lg sm:text-xl font-bold text-slate-900">南亞大型買主採購政策說明會</h2>
+            </div>
+            <div class="text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+              <span>📅 <span id="seminarDateDisplay">2027年5月28日（五）</span></span>
+              <span>⏰ <span id="seminarTimeDisplay">13:30 - 17:45</span></span>
+              <span>📍 <span id="seminarLocationDisplay">台北展覽大樓 2樓 A+ 會議室</span></span>
+            </div>
+          </div>
+          <button type="button" id="seminarToggleBtn" class="text-sm font-medium text-indigo-700 hover:text-indigo-900">收合詳情 ▲</button>
+        </div>
+        <div id="seminarBody" class="p-5 sm:p-6 border-t border-slate-100 space-y-4">
+          <p id="seminarDescDisplay" class="text-sm text-slate-700 leading-relaxed">
+            會前依買主採購需求事先篩選並媒合適合之臺灣業者；說明會當日僅開放已取得專場洽談資格之業者參加。現場邀請 3 名南亞地區年營業額逾 1 億美元之買主，說明其公司採購政策與供應商條件，並接續辦理專場採購洽談會。
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-4 py-2.5 text-left w-40">時間</th>
+                  <th class="px-4 py-2.5 text-left">活動內容</th>
+                </tr>
+              </thead>
+              <tbody id="seminarAgendaDisplay" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+          <div id="seminarBtnWrap" class="hidden pt-1">
+            <a id="seminarRegisterBtn" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+              說明會報名／詳情 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 廠商智慧媒合區 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側表單 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">智慧媒合推薦</h2>
+            <p class="text-xs text-slate-500 mt-1">輸入貴司產品與服務，系統將列出<strong>所有</strong>相關的南亞買主。</p>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">貴司名稱</label>
+              <input id="supplierName" type="text" placeholder="例如：台灣精機股份有限公司"
+                     class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">公司網站</label>
+              <input id="supplierUrl" type="url" placeholder="https://www.yourcompany.com"
+                     class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">產品服務 / 主力品項（中英文皆可） *</label>
+              <textarea id="supplierProducts" rows="4" placeholder="例如：CNC車床、五軸加工機、扣件、螺絲、電動車控制器、智慧醫療設備..."
+                        class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+            </div>
+            <button onclick="runMatching()" id="matchBtn"
+                    class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-sm transition">
+              🔍 開始智慧媒合
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側媒合結果 -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-slate-900">媒合推薦結果</h2>
+            <span id="matchCountBadge" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">尚未媒合</span>
+          </div>
+          <div id="matchResults" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
+            <div class="text-center py-12 text-slate-400 text-sm border-2 border-dashed border-slate-200 rounded-xl">
+              請在左側輸入貴司資料並點擊「開始智慧媒合」，<br>所有相關買主將在此完整列出。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 所有買主一覽表 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">所有買主一覽表</h2>
+            <p class="text-xs text-slate-500">顯示目前開放查詢之所有買主資料</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="frontSearch" type="text" oninput="renderFrontTable()" placeholder="搜尋公司、品項..."
+                   class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <select id="frontIndustryFilter" onchange="renderFrontTable()"
+                    class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">所有產業類別</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse min-w-[960px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-left">
+                <th class="p-3 border-b">買主公司名稱</th>
+                <th class="p-3 border-b">買主國家</th>
+                <th class="p-3 border-b">買主產業類別</th>
+                <th class="p-3 border-b">買主網站</th>
+                <th class="p-3 border-b">買主採購品項(中文)</th>
+                <th class="p-3 border-b">買主採購品項(英文)</th>
+                <th class="p-3 border-b">採洽易報名網址</th>
+              </tr>
+            </thead>
+            <tbody id="frontBuyerTable" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 若要串接 Google 試算表，請將「發佈為 CSV」的網址填入下方引號內（留空則使用下方 buyers 陣列）
+    const GOOGLE_SHEET_CSV_URL = "";
+
+    const EVENT_INFO = {
+      title: "2027年全球商機鏈結總動員─南亞場",
+      date: "2027年5月28日（五）",
+      time: "09:30 - 17:30",
+      location: "台北展覽大樓 2樓 1-5 會議室",
+      registerUrl: "https://isourcing.taiwantrade.com"
+    };
+
+    const SEMINAR_INFO = {
+      title: "南亞大型買主採購政策說明會",
+      date: "2027年5月28日（五）",
+      time: "13:30 - 17:45",
+      location: "台北展覽大樓 2樓 A+ 會議室",
+      desc: "會前依買主採購需求事先篩選並媒合適合之臺灣業者；說明會當日僅開放已取得專場洽談資格之業者參加。現場邀請 3 名南亞地區年營業額逾 1 億美元之買主，說明其公司採購政策與供應商條件，並接續辦理專場採購洽談會。",
+      registerUrl: "",
+      agenda: [
+        { time: "13:30-14:00", content: "報到" },
+        { time: "14:00-14:45", content: "買主採購政策說明會（共3名買主演講，每名買主演講時間15分鐘）" },
+        { time: "14:45-17:25", content: "專場採購洽談，每場20分鐘（每名買主共9場洽談）" },
+        { time: "17:25-17:45", content: "名片交換" },
+        { time: "17:45", content: "活動結束" }
+      ]
+    };
+
+    let buyers = [
+      {
+        name: "Bharat Precision Tech Pvt. Ltd.",
+        country: "印度",
+        industry: "機械與工具機",
+        website: "https://example.com/bharat-precision",
+        itemsZh: "5軸CNC加工中心、高速車床、自動化機械手臂",
+        itemsEn: "5-axis CNC machining center, high-speed lathe, robotic arm",
+        registerUrl: "https://isourcing.taiwantrade.com"
+      },
+      {
+        name: "Apex Auto Components Ltd.",
+        country: "印度",
+        industry: "汽機車與電動車",
+        website: "https://example.com/apex-auto",
+        itemsZh: "電動車馬達控制器、充電樁模組、精密齒輪",
+        itemsEn: "EV motor controller, charging pile module, precision gear",
+        registerUrl: "https://isourcing.taiwantrade.com"
+      },
+      {
+        name: "Delta Fasteners & Hardware",
+        country: "孟加拉",
+        industry: "五金與扣件",
+        website: "https://example.com/delta-fasteners",
+        itemsZh: "不鏽鋼螺絲、高張力螺栓、手工具組",
+        itemsEn: "Stainless steel screws, high-tensile bolts, hand tool sets",
+        registerUrl: "https://isourcing.taiwantrade.com"
+      },
+      {
+        name: "Lanka Green Energy Corp.",
+        country: "斯里蘭卡",
+        industry: "再生能源",
+        website: "https://example.com/lanka-green",
+        itemsZh: "太陽能逆變器、儲能電池系統",
+        itemsEn: "Solar inverter, energy storage battery system",
+        registerUrl: "https://isourcing.taiwantrade.com"
+      },
+      {
+        name: "Indus MedTech Solutions",
+        country: "巴基斯坦",
+        industry: "醫療與生技",
+        website: "https://example.com/indus-medtech",
+        itemsZh: "智慧醫療監護儀、電子血壓計、手術耗材",
+        itemsEn: "Smart patient monitor, digital BP monitor, surgical consumables",
+        registerUrl: "https://isourcing.taiwantrade.com"
+      },
+      {
+        name: "Dhaka Textile & Apparel Group",
+        country: "孟加拉",
+        industry: "紡織品",
+        website: "https://example.com/dhaka-textile",
+        itemsZh: "機能性布料、環保回收紗線、自動化縫紉設備",
+        itemsEn: "Functional fabric, recycled yarn, automatic sewing machine",
+        registerUrl: "https://isourcing.taiwantrade.com"
+      }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function toggleSeminar() {
+      const body = document.getElementById("seminarBody");
+      const btn = document.getElementById("seminarToggleBtn");
+      const hidden = body.classList.toggle("hidden");
+      btn.textContent = hidden ? "展開詳情 ▼" : "收合詳情 ▲";
+    }
+
+    function renderEventAndSeminar() {
+      document.getElementById("navTitle").textContent = EVENT_INFO.title;
+      document.getElementById("eventTitleDisplay").textContent = EVENT_INFO.title;
+      document.getElementById("eventDateDisplay").textContent = EVENT_INFO.date;
+      document.getElementById("eventTimeDisplay").textContent = EVENT_INFO.time;
+      document.getElementById("eventLocationDisplay").textContent = EVENT_INFO.location;
+      document.getElementById("eventRegisterBtn").href = EVENT_INFO.registerUrl || "#";
+
+      document.getElementById("seminarTitleDisplay").textContent = SEMINAR_INFO.title;
+      document.getElementById("seminarDateDisplay").textContent = SEMINAR_INFO.date;
+      document.getElementById("seminarTimeDisplay").textContent = SEMINAR_INFO.time;
+      document.getElementById("seminarLocationDisplay").textContent = SEMINAR_INFO.location;
+      document.getElementById("seminarDescDisplay").textContent = SEMINAR_INFO.desc;
+
+      const semBtnWrap = document.getElementById("seminarBtnWrap");
+      if (SEMINAR_INFO.registerUrl && SEMINAR_INFO.registerUrl.trim()) {
+        semBtnWrap.classList.remove("hidden");
+        document.getElementById("seminarRegisterBtn").href = SEMINAR_INFO.registerUrl;
+      } else {
+        semBtnWrap.classList.add("hidden");
+      }
+
+      document.getElementById("seminarAgendaDisplay").innerHTML = (SEMINAR_INFO.agenda || [])
+        .map(a => `<tr><td class="px-4 py-2.5 font-mono text-slate-700">${escapeHtml(a.time)}</td><td class="px-4 py-2.5 text-slate-800">${escapeHtml(a.content)}</td></tr>`)
+        .join("");
+    }
+
+    function renderFrontTable() {
+      const industries = [...new Set(buyers.map(b => b.industry).filter(Boolean))];
+      const sel = document.getElementById("frontIndustryFilter");
+      const currentVal = sel.value;
+      sel.innerHTML = `<option value="">所有產業類別</option>` + industries.map(i => `<option value="${escapeHtml(i)}">${escapeHtml(i)}</option>`).join("");
+      sel.value = industries.includes(currentVal) ? currentVal : "";
+
+      const q = (document.getElementById("frontSearch").value || "").trim().toLowerCase();
+      const ind = sel.value;
+      const filtered = buyers.filter(b => {
+        if (ind && b.industry !== ind) return false;
+        if (!q) return true;
+        return [b.name, b.country, b.industry, b.itemsZh, b.itemsEn].join(" ").toLowerCase().includes(q);
+      });
+
+      document.getElementById("frontBuyerTable").innerHTML = filtered.length
+        ? filtered.map(b => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-semibold text-slate-900">${escapeHtml(b.name)}</td>
+            <td class="p-3">${escapeHtml(b.country)}</td>
+            <td class="p-3"><span class="bg-blue-50 text-blue-800 text-xs font-medium px-2 py-0.5 rounded">${escapeHtml(b.industry)}</span></td>
+            <td class="p-3">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline text-xs">網站 ↗</a>` : "-"}</td>
+            <td class="p-3">${escapeHtml(b.itemsZh)}</td>
+            <td class="p-3 text-slate-600">${escapeHtml(b.itemsEn)}</td>
+            <td class="p-3">${b.registerUrl ? `<a href="${escapeHtml(b.registerUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-2.5 py-1 rounded">報名 ↗</a>` : "-"}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="7" class="p-6 text-center text-slate-400">查無符合條件的買主</td></tr>`;
+    }
+
+    function runMatching() {
+      const input = (document.getElementById("supplierProducts").value || "").trim();
+      if (!input) {
+        showToast("請先輸入貴司的產品服務或主力品項");
+        return;
+      }
+      const tokens = input.toLowerCase().split(/[\s,，、；;\/]+/).filter(t => t.length >= 1);
+      const matched = buyers.map(b => {
+        const text = `${b.name} ${b.industry} ${b.itemsZh} ${b.itemsEn}`.toLowerCase();
+        let hits = [];
+        tokens.forEach(t => {
+          if (text.includes(t)) hits.push(t);
+        });
+        if (hits.length === 0) {
+          for (let i = 0; i < input.length - 1; i++) {
+            const bi = input.slice(i, i + 2).toLowerCase();
+            if (/[\u4e00-\u9fa5]{2}/.test(bi) && text.includes(bi)) {
+              hits.push(bi);
+            }
+          }
+        }
+        return { buyer: b, score: [...new Set(hits)].length, hits: [...new Set(hits)] };
+      }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+      const badge = document.getElementById("matchCountBadge");
+      const container = document.getElementById("matchResults");
+      badge.textContent = `找到 ${matched.length} 家相關買主`;
+      if (!matched.length) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm border border-dashed border-slate-200 rounded-xl">目前未比對到完全相符的買主，建議放寬關鍵字（例如：機械、螺絲、EV、太陽能、醫療、布料）。</div>`;
+        return;
+      }
+      container.innerHTML = matched.map((m, idx) => `
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded mr-1">推薦 #${idx + 1}</span>
+              <span class="font-bold text-slate-900">${escapeHtml(m.buyer.name)}</span>
+            </div>
+            <div class="text-xs text-slate-600">${escapeHtml(m.buyer.country)} ｜ ${escapeHtml(m.buyer.industry)}</div>
+          </div>
+          <div class="text-sm text-slate-800"><strong>採購品項(中文)：</strong>${escapeHtml(m.buyer.itemsZh)}</div>
+          <div class="text-xs text-slate-600"><strong>採購品項(英文)：</strong>${escapeHtml(m.buyer.itemsEn)}</div>
+          <div class="text-xs text-emerald-700">命中關鍵字：${m.hits.map(h => escapeHtml(h)).join("、")}</div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${m.buyer.website ? `<a href="${escapeHtml(m.buyer.website)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-white border border-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-100">買主網站 ↗</a>` : ""}
+            ${m.buyer.registerUrl ? `<a href="${escapeHtml(m.buyer.registerUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-amber-400 text-slate-950 font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-300">採洽易報名 ↗</a>` : ""}
+          </div>
+        </div>`).join("");
+    }
+
+    async function loadSheetIfConfigured() {
+      renderEventAndSeminar();
+      renderFrontTable();
+      if (!GOOGLE_SHEET_CSV_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SHEET_CSV_URL);
+        const text = await res.text();
+        const rows = text.split(/\r?\n/).filter(r => r.trim()).map(row => {
+          const out = [];
+          let cur = "", inQ = false;
+          for (let i = 0; i < row.length; i++) {
+            const c = row[i];
+            if (c === '"') { inQ = !inQ; }
+            else if (c === "," && !inQ) { out.push(cur.trim()); cur = ""; }
+            else { cur += c; }
+          }
+          out.push(cur.trim());
+          return out;
+        });
+        if (rows.length >= 2) {
+          buyers = rows.slice(1).map(r => ({
+            name: r[0] || "", country: r[1] || "", industry: r[2] || "",
+            website: r[3] || "", itemsZh: r[4] || "", itemsEn: r[5] || "", registerUrl: r[6] || ""
+          })).filter(b => b.name);
+          renderFrontTable();
+        }
+      } catch (e) {
+        console.warn("Google Sheet 同步失敗，改用預設資料", e);
+      }
+    }
+
+    loadSheetIfConfigured();
+  </script>
+</body>
+</html>
