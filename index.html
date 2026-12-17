@@ -192,6 +192,10 @@
             </select>
           </div>
         </div>
+
+        <!-- 資料同步狀態防呆提示列 -->
+        <div id="sheetStatusBanner" class="hidden rounded-xl px-4 py-2.5 text-xs border"></div>
+
         <div class="overflow-x-auto">
           <table class="w-full text-sm border-collapse min-w-[1200px]">
             <thead>
@@ -286,6 +290,8 @@
     let currentLang = "zh";
     let seminarCollapsed = false;
     let hasSearched = false;
+    let sheetStatus = "idle"; // "idle" | "loading" | "ok" | "error"
+    let loadedBuyerCount = 0;
 
     const I18N = {
       zh: {
@@ -372,6 +378,16 @@
         lblHits: "命中詞彙：",
         synLabel: "同義詞：",
         fuzzyLabel: "模糊比對：",
+        sheetLoadingBanner: "⏳ 正在同步最新買主名單，請稍候...",
+        sheetErrorKeepBanner: "⚠️ 試算表暫時無法連線或更新中，目前已先保留先前載入的買主名單供查詢。",
+        sheetErrorEmptyBanner: "⚠️ 買主名單目前暫時無法讀取或尚未有有效資料，您仍可先至採洽易查看活動詳情。",
+        tableLoadingHtml: `
+          <tr>
+            <td colspan="10" class="p-8 text-center text-slate-500">
+              <div class="font-semibold text-slate-700 mb-1">買主資料載入中...</div>
+              <div class="text-xs">若資料量較大，請稍候 1～2 秒。</div>
+            </td>
+          </tr>`,
         tableBuildingHtml: `
           <tr>
             <td colspan="10" class="p-8 text-center text-slate-500">
@@ -456,7 +472,7 @@
         allBuyersDesc: `Showing all currently listed buyers. For official registration, please visit <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">iSourcing</a>.`,
         phSearch: "Search company, items, room...",
         optAllIndustries: "All Industries",
-        thMeetingMode: "On-site/Online",
+        thMeetingMode: "Format",
         thRoom: "Room",
         thTableNo: "Table No.",
         thName: "Buyer Company",
@@ -476,6 +492,16 @@
         lblHits: "Matched terms: ",
         synLabel: "Synonym: ",
         fuzzyLabel: "Fuzzy: ",
+        sheetLoadingBanner: "⏳ Syncing latest buyer list...",
+        sheetErrorKeepBanner: "⚠️ Unable to refresh from the spreadsheet right now. Showing previously loaded buyer data.",
+        sheetErrorEmptyBanner: "⚠️ Buyer list could not be loaded or is empty. Please check iSourcing for event details.",
+        tableLoadingHtml: `
+          <tr>
+            <td colspan="10" class="p-8 text-center text-slate-500">
+              <div class="font-semibold text-slate-700 mb-1">Loading buyer data...</div>
+              <div class="text-xs">Please wait a moment.</div>
+            </td>
+          </tr>`,
         tableBuildingHtml: `
           <tr>
             <td colspan="10" class="p-8 text-center text-slate-500">
@@ -898,6 +924,24 @@
       applyLanguage();
     }
 
+    function renderSheetStatusBanner() {
+      const s = t();
+      const banner = document.getElementById("sheetStatusBanner");
+      if (!GOOGLE_SHEET_CSV_URL || sheetStatus === "idle" || sheetStatus === "ok") {
+        banner.classList.add("hidden");
+        banner.textContent = "";
+        return;
+      }
+      banner.classList.remove("hidden");
+      if (sheetStatus === "loading") {
+        banner.className = "rounded-xl px-4 py-2.5 text-xs border bg-blue-50 border-blue-200 text-blue-900";
+        banner.textContent = s.sheetLoadingBanner;
+      } else if (sheetStatus === "error") {
+        banner.className = "rounded-xl px-4 py-2.5 text-xs border bg-amber-50 border-amber-300 text-amber-950";
+        banner.textContent = loadedBuyerCount > 0 ? s.sheetErrorKeepBanner : s.sheetErrorEmptyBanner;
+      }
+    }
+
     function applyLanguage() {
       const s = t();
       document.title = s.pageTitle;
@@ -968,6 +1012,7 @@
       document.getElementById("mapNavBtn").textContent = s.mapNavBtn;
       document.getElementById("copyAddrBtn").textContent = s.copyAddrBtn;
 
+      renderSheetStatusBanner();
       renderFrontTable();
       if (!hasSearched) {
         document.getElementById("matchCountBadge").textContent = s.badgeIdle;
@@ -1012,7 +1057,7 @@
       sel.value = industries.includes(currentVal) ? currentVal : "";
 
       if (buyers.length === 0) {
-        document.getElementById("frontBuyerTable").innerHTML = s.tableBuildingHtml;
+        document.getElementById("frontBuyerTable").innerHTML = sheetStatus === "loading" ? s.tableLoadingHtml : s.tableBuildingHtml;
         return;
       }
 
@@ -1021,7 +1066,7 @@
       const filtered = buyers.filter(b => {
         if (ind && b.industry !== ind) return false;
         if (!q) return true;
-        return [b.meetingMode, b.room, b.tableNo, b.name, b.country, b.industry, b.itemsZh, b.itemsEn].join(" ").toLowerCase().includes(q);
+        return b._searchText.includes(q);
       });
 
       document.getElementById("frontBuyerTable").innerHTML = filtered.length
@@ -1077,7 +1122,7 @@
 
     function findFuzzyEnglishMatch(word, targetText) {
       if (!/^[a-z]{4,}$/.test(word)) return null;
-      const wordsInTarget = targetText.toLowerCase().match(/[a-z]{4,}/g) || [];
+      const wordsInTarget = targetText.match(/[a-z]{4,}/g) || [];
       for (const w of wordsInTarget) {
         if (Math.abs(w.length - word.length) <= 1 && editDistance(word, w) === 1) {
           return w;
@@ -1145,7 +1190,7 @@
       });
 
       const matched = buyers.map(b => {
-        const text = `${b.name} ${b.industry} ${b.itemsZh} ${b.itemsEn}`.toLowerCase();
+        const text = b._matchText;
         let score = 0;
         const hitLabels = [];
         const seenLabels = new Set();
@@ -1218,41 +1263,155 @@
       }).join("");
     }
 
+    // 支援引號跳脫與儲存格內換行（RFC 4180）的 CSV 解析器
+    function parseCSV(csvText) {
+      const cleanText = String(csvText || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cur);
+            cur = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+      }
+
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur);
+        rows.push(row);
+      }
+
+      return rows.filter(r => r.some(cell => String(cell || "").trim() !== ""));
+    }
+
+    function cleanCellText(val, collapseLines = true) {
+      let s = String(val || "").trim();
+      if (!s) return "";
+      if (collapseLines) {
+        s = s.replace(/\s*\r?\n+\s*/g, "、").replace(/\s{2,}/g, " ");
+      }
+      return s.trim();
+    }
+
+    function sanitizeUrl(rawUrl, fallback = "") {
+      const cleaned = cleanCellText(rawUrl, true);
+      if (!cleaned) return fallback;
+      const withScheme = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+      try {
+        const parsed = new URL(withScheme);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          return parsed.toString();
+        }
+      } catch (_) {}
+      return fallback;
+    }
+
+    function normalizeBuyerRow(r) {
+      const meetingMode = cleanCellText(r[0]);
+      const room = cleanCellText(r[1]);
+      const tableNo = cleanCellText(r[2]);
+      const name = cleanCellText(r[3]);
+      const country = cleanCellText(r[4]);
+      const industry = cleanCellText(r[5]);
+      const website = sanitizeUrl(r[6], "");
+      const itemsZh = cleanCellText(r[7]);
+      const itemsEn = cleanCellText(r[8]);
+      const registerUrl = sanitizeUrl(r[9], REGISTER_URL);
+
+      if (!name) return null;
+
+      return {
+        meetingMode,
+        room,
+        tableNo,
+        name,
+        country,
+        industry,
+        website,
+        itemsZh,
+        itemsEn,
+        registerUrl,
+        _searchText: [meetingMode, room, tableNo, name, country, industry, itemsZh, itemsEn].join(" ").toLowerCase(),
+        _matchText: `${name} ${industry} ${itemsZh} ${itemsEn}`.toLowerCase()
+      };
+    }
+
+    function buildCacheBustedCsvUrl(url) {
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}_cb=${Date.now()}`;
+    }
+
     async function loadSheetIfConfigured() {
       applyLanguage();
-      if (!GOOGLE_SHEET_CSV_URL) return;
+      if (!GOOGLE_SHEET_CSV_URL || !GOOGLE_SHEET_CSV_URL.trim()) return;
+
+      sheetStatus = "loading";
+      renderSheetStatusBanner();
+      renderFrontTable();
+
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
+
       try {
-        const res = await fetch(GOOGLE_SHEET_CSV_URL);
-        const text = await res.text();
-        const rows = text.split(/\r?\n/).filter(r => r.trim()).map(row => {
-          const out = [];
-          let cur = "", inQ = false;
-          for (let i = 0; i < row.length; i++) {
-            const c = row[i];
-            if (c === '"') { inQ = !inQ; }
-            else if (c === "," && !inQ) { out.push(cur.trim()); cur = ""; }
-            else { cur += c; }
-          }
-          out.push(cur.trim());
-          return out;
+        const res = await fetch(buildCacheBustedCsvUrl(GOOGLE_SHEET_CSV_URL.trim()), {
+          signal: controller ? controller.signal : undefined,
+          cache: "no-store"
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const rows = parseCSV(text);
+
         if (rows.length >= 2) {
-          buyers = rows.slice(1).map(r => ({
-            meetingMode: r[0] || "",
-            room: r[1] || "",
-            tableNo: r[2] || "",
-            name: r[3] || "",
-            country: r[4] || "",
-            industry: r[5] || "",
-            website: r[6] || "",
-            itemsZh: r[7] || "",
-            itemsEn: r[8] || "",
-            registerUrl: r[9] || REGISTER_URL
-          })).filter(b => b.name);
-          renderFrontTable();
+          const parsedBuyers = rows.slice(1).map(normalizeBuyerRow).filter(Boolean);
+          if (parsedBuyers.length > 0) {
+            buyers = parsedBuyers;
+            loadedBuyerCount = parsedBuyers.length;
+            sheetStatus = "ok";
+          } else {
+            sheetStatus = "error";
+          }
+        } else {
+          sheetStatus = "error";
         }
       } catch (e) {
         console.warn("Google Sheet sync failed", e);
+        sheetStatus = "error";
+      } finally {
+        if (timer) clearTimeout(timer);
+        renderSheetStatusBanner();
+        renderFrontTable();
+        if (hasSearched) runMatching(true);
       }
     }
 
