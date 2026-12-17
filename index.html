@@ -26,10 +26,29 @@
           <div class="text-xs text-slate-500">買主智慧媒合與採購明細查詢平台</div>
         </div>
       </div>
+      <a href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer"
+         class="hidden sm:inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow-sm transition">
+        前往採洽易報名 ↗
+      </a>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- 醒目報名提醒橫幅 -->
+    <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm fade-in">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl leading-none">📢</span>
+        <div class="text-sm text-amber-950 space-y-0.5">
+          <div class="font-bold text-base">重要提醒：本網站僅供買主查詢與智慧媒合參考，非正式報名系統</div>
+          <p class="text-amber-900">找到合適的買主後，請務必點擊右側按鈕前往<strong>「採洽易（iSourcing）」</strong>完成正式報名與場次申請。</p>
+        </div>
+      </div>
+      <a id="noticeRegisterBtn" href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow transition flex-shrink-0 text-sm">
+        點此前往採洽易正式報名 ↗
+      </a>
+    </div>
 
     <!-- ==================== 前台區塊 ==================== -->
     <section id="frontView" class="space-y-6 fade-in">
@@ -47,7 +66,7 @@
             </div>
           </div>
           <div class="flex-shrink-0">
-            <a id="eventRegisterBtn" href="https://isourcing.taiwantrade.com" target="_blank" rel="noopener noreferrer"
+            <a id="eventRegisterBtn" href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl shadow transition w-full md:w-auto">
               前往採洽易報名 ↗
             </a>
@@ -101,7 +120,7 @@
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
           <div>
             <h2 class="text-lg font-bold text-slate-900">智慧媒合推薦</h2>
-            <p class="text-xs text-slate-500 mt-1">輸入貴司產品與服務，系統將列出<strong>所有</strong>相關的南亞買主。</p>
+            <p class="text-xs text-slate-500 mt-1">輸入貴司產品與服務，系統將列出<strong>所有</strong>相關的南亞買主，協助您篩選報名對象。</p>
           </div>
           <div class="space-y-3">
             <div>
@@ -145,7 +164,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-slate-900">所有買主一覽表</h2>
-            <p class="text-xs text-slate-500">顯示目前開放查詢之所有買主資料</p>
+            <p class="text-xs text-slate-500">顯示目前開放查詢之所有買主資料（正式報名請至<a href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">採洽易網站</a>）</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <input id="frontSearch" type="text" oninput="renderFrontTable()" placeholder="搜尋公司、品項..."
@@ -185,7 +204,7 @@
       date: "2027年5月28日（五）",
       time: "09:30 - 17:30",
       location: "台北展覽大樓 2樓 1-5 會議室",
-      registerUrl: "https://isourcing.taiwantrade.com"
+      registerUrl: "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e"
     };
 
     const SEMINAR_INFO = {
@@ -204,62 +223,8 @@
       ]
     };
 
-    let buyers = [
-      {
-        name: "Bharat Precision Tech Pvt. Ltd.",
-        country: "印度",
-        industry: "機械與工具機",
-        website: "https://example.com/bharat-precision",
-        itemsZh: "5軸CNC加工中心、高速車床、自動化機械手臂",
-        itemsEn: "5-axis CNC machining center, high-speed lathe, robotic arm",
-        registerUrl: "https://isourcing.taiwantrade.com"
-      },
-      {
-        name: "Apex Auto Components Ltd.",
-        country: "印度",
-        industry: "汽機車與電動車",
-        website: "https://example.com/apex-auto",
-        itemsZh: "電動車馬達控制器、充電樁模組、精密齒輪",
-        itemsEn: "EV motor controller, charging pile module, precision gear",
-        registerUrl: "https://isourcing.taiwantrade.com"
-      },
-      {
-        name: "Delta Fasteners & Hardware",
-        country: "孟加拉",
-        industry: "五金與扣件",
-        website: "https://example.com/delta-fasteners",
-        itemsZh: "不鏽鋼螺絲、高張力螺栓、手工具組",
-        itemsEn: "Stainless steel screws, high-tensile bolts, hand tool sets",
-        registerUrl: "https://isourcing.taiwantrade.com"
-      },
-      {
-        name: "Lanka Green Energy Corp.",
-        country: "斯里蘭卡",
-        industry: "再生能源",
-        website: "https://example.com/lanka-green",
-        itemsZh: "太陽能逆變器、儲能電池系統",
-        itemsEn: "Solar inverter, energy storage battery system",
-        registerUrl: "https://isourcing.taiwantrade.com"
-      },
-      {
-        name: "Indus MedTech Solutions",
-        country: "巴基斯坦",
-        industry: "醫療與生技",
-        website: "https://example.com/indus-medtech",
-        itemsZh: "智慧醫療監護儀、電子血壓計、手術耗材",
-        itemsEn: "Smart patient monitor, digital BP monitor, surgical consumables",
-        registerUrl: "https://isourcing.taiwantrade.com"
-      },
-      {
-        name: "Dhaka Textile & Apparel Group",
-        country: "孟加拉",
-        industry: "紡織品",
-        website: "https://example.com/dhaka-textile",
-        itemsZh: "機能性布料、環保回收紗線、自動化縫紉設備",
-        itemsEn: "Functional fabric, recycled yarn, automatic sewing machine",
-        registerUrl: "https://isourcing.taiwantrade.com"
-      }
-    ];
+    // 目前已清空虛構範例資料；串接 Google 試算表後將自動載入正式買主名單
+    let buyers = [];
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -285,7 +250,8 @@
       document.getElementById("eventDateDisplay").textContent = EVENT_INFO.date;
       document.getElementById("eventTimeDisplay").textContent = EVENT_INFO.time;
       document.getElementById("eventLocationDisplay").textContent = EVENT_INFO.location;
-      document.getElementById("eventRegisterBtn").href = EVENT_INFO.registerUrl || "#";
+      document.getElementById("eventRegisterBtn").href = EVENT_INFO.registerUrl;
+      document.getElementById("noticeRegisterBtn").href = EVENT_INFO.registerUrl;
 
       document.getElementById("seminarTitleDisplay").textContent = SEMINAR_INFO.title;
       document.getElementById("seminarDateDisplay").textContent = SEMINAR_INFO.date;
@@ -313,6 +279,17 @@
       sel.innerHTML = `<option value="">所有產業類別</option>` + industries.map(i => `<option value="${escapeHtml(i)}">${escapeHtml(i)}</option>`).join("");
       sel.value = industries.includes(currentVal) ? currentVal : "";
 
+      if (buyers.length === 0) {
+        document.getElementById("frontBuyerTable").innerHTML = `
+          <tr>
+            <td colspan="7" class="p-8 text-center text-slate-500">
+              <div class="font-semibold text-slate-700 mb-1">買主資料陸續建置中，敬請期待</div>
+              <div class="text-xs">正式報名與最新活動資訊請前往 <a href="${EVENT_INFO.registerUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">採洽易活動網頁 ↗</a></div>
+            </td>
+          </tr>`;
+        return;
+      }
+
       const q = (document.getElementById("frontSearch").value || "").trim().toLowerCase();
       const ind = sel.value;
       const filtered = buyers.filter(b => {
@@ -330,7 +307,7 @@
             <td class="p-3">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline text-xs">網站 ↗</a>` : "-"}</td>
             <td class="p-3">${escapeHtml(b.itemsZh)}</td>
             <td class="p-3 text-slate-600">${escapeHtml(b.itemsEn)}</td>
-            <td class="p-3">${b.registerUrl ? `<a href="${escapeHtml(b.registerUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-2.5 py-1 rounded">報名 ↗</a>` : "-"}</td>
+            <td class="p-3"><a href="${escapeHtml(b.registerUrl || EVENT_INFO.registerUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-2.5 py-1 rounded">報名 ↗</a></td>
           </tr>`).join("")
         : `<tr><td colspan="7" class="p-6 text-center text-slate-400">查無符合條件的買主</td></tr>`;
     }
@@ -341,6 +318,26 @@
         showToast("請先輸入貴司的產品服務或主力品項");
         return;
       }
+
+      const badge = document.getElementById("matchCountBadge");
+      const container = document.getElementById("matchResults");
+
+      if (buyers.length === 0) {
+        badge.textContent = "資料建置中";
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 text-slate-600 text-sm border border-dashed border-amber-300 bg-amber-50/50 rounded-xl space-y-2">
+            <div class="font-bold text-slate-800">目前買主資料尚未公開上架，敬請期待！</div>
+            <p class="text-xs text-slate-500">待駐外單位陸續報回買主採購需求後，即可在此即時媒合。</p>
+            <div class="pt-2">
+              <a href="${EVENT_INFO.registerUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg transition">
+                先前往採洽易查看活動詳情 ↗
+              </a>
+            </div>
+          </div>`;
+        return;
+      }
+
       const tokens = input.toLowerCase().split(/[\s,，、；;\/]+/).filter(t => t.length >= 1);
       const matched = buyers.map(b => {
         const text = `${b.name} ${b.industry} ${b.itemsZh} ${b.itemsEn}`.toLowerCase();
@@ -359,8 +356,6 @@
         return { buyer: b, score: [...new Set(hits)].length, hits: [...new Set(hits)] };
       }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
 
-      const badge = document.getElementById("matchCountBadge");
-      const container = document.getElementById("matchResults");
       badge.textContent = `找到 ${matched.length} 家相關買主`;
       if (!matched.length) {
         container.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm border border-dashed border-slate-200 rounded-xl">目前未比對到完全相符的買主，建議放寬關鍵字（例如：機械、螺絲、EV、太陽能、醫療、布料）。</div>`;
@@ -380,7 +375,7 @@
           <div class="text-xs text-emerald-700">命中關鍵字：${m.hits.map(h => escapeHtml(h)).join("、")}</div>
           <div class="flex flex-wrap gap-2 pt-1">
             ${m.buyer.website ? `<a href="${escapeHtml(m.buyer.website)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-white border border-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-100">買主網站 ↗</a>` : ""}
-            ${m.buyer.registerUrl ? `<a href="${escapeHtml(m.buyer.registerUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-amber-400 text-slate-950 font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-300">採洽易報名 ↗</a>` : ""}
+            <a href="${escapeHtml(m.buyer.registerUrl || EVENT_INFO.registerUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-amber-400 text-slate-950 font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-300">前往採洽易報名 ↗</a>
           </div>
         </div>`).join("");
     }
@@ -407,12 +402,13 @@
         if (rows.length >= 2) {
           buyers = rows.slice(1).map(r => ({
             name: r[0] || "", country: r[1] || "", industry: r[2] || "",
-            website: r[3] || "", itemsZh: r[4] || "", itemsEn: r[5] || "", registerUrl: r[6] || ""
+            website: r[3] || "", itemsZh: r[4] || "", itemsEn: r[5] || "",
+            registerUrl: r[6] || EVENT_INFO.registerUrl
           })).filter(b => b.name);
           renderFrontTable();
         }
       } catch (e) {
-        console.warn("Google Sheet 同步失敗，改用預設資料", e);
+        console.warn("Google Sheet 同步失敗", e);
       }
     }
 
