@@ -71,7 +71,7 @@
             <div class="space-y-2 text-sm text-slate-200 pt-1">
               <div class="flex flex-wrap gap-x-6 gap-y-2">
                 <div class="flex items-center gap-2"><span>📅</span><span id="eventDateDisplay">2027年5月28日（五）</span></div>
-                <div class="flex items-center gap-2"><span>⏰</span><span id="eventTimeDisplay">10:00 - 17:00</span></div>
+                <div class="flex items-center gap-2"><span>⏰</span><span id="eventTimeDisplay">09:30 - 17:30</span></div>
               </div>
               <div class="flex items-start gap-2">
                 <span>📍</span>
@@ -176,7 +176,7 @@
         </div>
       </div>
 
-      <!-- 4. 所有買主一覽表 -->
+      <!-- 4. 所有買主一覽表（表頭固定 + 加大高度與欄寬 + 可垂直/水平捲動） -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -196,23 +196,23 @@
         <!-- 資料同步狀態防呆提示列 -->
         <div id="sheetStatusBanner" class="hidden rounded-xl px-4 py-2.5 text-xs border"></div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm border-collapse min-w-[1200px]">
+        <div class="max-h-[75vh] min-h-[560px] overflow-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-sm border-separate border-spacing-0 min-w-[1650px]">
             <thead>
-              <tr class="bg-slate-100 text-slate-700 text-left">
-                <th id="thMeetingMode" class="p-3 border-b whitespace-nowrap">洽談方式</th>
-                <th id="thRoom" class="p-3 border-b whitespace-nowrap">會議室</th>
-                <th id="thTableNo" class="p-3 border-b whitespace-nowrap">桌號</th>
-                <th id="thName" class="p-3 border-b">買主公司名稱</th>
-                <th id="thCountry" class="p-3 border-b whitespace-nowrap">買主國家</th>
-                <th id="thIndustry" class="p-3 border-b whitespace-nowrap">買主產業類別</th>
-                <th id="thWebsite" class="p-3 border-b whitespace-nowrap">買主網站</th>
-                <th id="thItemsZh" class="p-3 border-b">買主採購品項(中文)</th>
-                <th id="thItemsEn" class="p-3 border-b">買主採購品項(英文)</th>
-                <th id="thRegister" class="p-3 border-b whitespace-nowrap">採洽易報名網址</th>
+              <tr class="text-slate-800 text-left">
+                <th id="thMeetingMode" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[110px] shadow-sm">洽談方式</th>
+                <th id="thRoom" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[100px] shadow-sm">會議室</th>
+                <th id="thTableNo" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[80px] shadow-sm">桌號</th>
+                <th id="thName" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 font-bold min-w-[240px] shadow-sm">買主公司名稱</th>
+                <th id="thCountry" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[110px] shadow-sm">買主國家</th>
+                <th id="thIndustry" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[150px] shadow-sm">買主產業類別</th>
+                <th id="thWebsite" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[100px] shadow-sm">買主網站</th>
+                <th id="thItemsZh" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 font-bold min-w-[300px] shadow-sm">買主採購品項(中文)</th>
+                <th id="thItemsEn" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 font-bold min-w-[300px] shadow-sm">買主採購品項(英文)</th>
+                <th id="thRegister" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[130px] shadow-sm">採洽易報名網址</th>
               </tr>
             </thead>
-            <tbody id="frontBuyerTable" class="divide-y divide-slate-200"></tbody>
+            <tbody id="frontBuyerTable"></tbody>
           </table>
         </div>
       </div>
@@ -305,7 +305,7 @@
         eventBadge: "一對一採購洽談會",
         eventTitle: "2027年全球商機鏈結總動員─南亞場",
         eventDate: "2027年5月28日（五）",
-        eventTime: "10:30 - 17:00",
+        eventTime: "09:30 - 17:30",
         eventLocation: "台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)",
         eventRegisterBtn: "前往採洽易報名 ↗",
         seminarBadge: "年度新增亮點",
@@ -383,14 +383,14 @@
         sheetErrorEmptyBanner: "⚠️ 買主名單目前暫時無法讀取或尚未有有效資料，您仍可先至採洽易查看活動詳情。",
         tableLoadingHtml: `
           <tr>
-            <td colspan="10" class="p-8 text-center text-slate-500">
+            <td colspan="10" class="px-4 py-12 text-center text-slate-500">
               <div class="font-semibold text-slate-700 mb-1">買主資料載入中...</div>
               <div class="text-xs">若資料量較大，請稍候 1～2 秒。</div>
             </td>
           </tr>`,
         tableBuildingHtml: `
           <tr>
-            <td colspan="10" class="p-8 text-center text-slate-500">
+            <td colspan="10" class="px-4 py-12 text-center text-slate-500">
               <div class="font-semibold text-slate-700 mb-1">買主資料陸續建置中，敬請期待</div>
               <div class="text-xs">正式報名與最新活動資訊請前往 <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">採洽易活動網頁 ↗</a></div>
             </td>
@@ -419,7 +419,7 @@
         eventBadge: "1-on-1 Sourcing Meetings",
         eventTitle: "2027 South Asia Business Day",
         eventDate: "Friday, May 28, 2027",
-        eventTime: "10:00 - 17:00 (TST)",
+        eventTime: "09:30 - 17:30 (TST)",
         eventLocation: "Room 1-5, 2F, TWTC Exhibition Hall 1 (No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City)",
         eventRegisterBtn: "Register on iSourcing ↗",
         seminarBadge: "New Highlight",
@@ -497,14 +497,14 @@
         sheetErrorEmptyBanner: "⚠️ Buyer list could not be loaded or is empty. Please check iSourcing for event details.",
         tableLoadingHtml: `
           <tr>
-            <td colspan="10" class="p-8 text-center text-slate-500">
+            <td colspan="10" class="px-4 py-12 text-center text-slate-500">
               <div class="font-semibold text-slate-700 mb-1">Loading buyer data...</div>
               <div class="text-xs">Please wait a moment.</div>
             </td>
           </tr>`,
         tableBuildingHtml: `
           <tr>
-            <td colspan="10" class="p-8 text-center text-slate-500">
+            <td colspan="10" class="px-4 py-12 text-center text-slate-500">
               <div class="font-semibold text-slate-700 mb-1">Buyer list is being updated. Please check back soon.</div>
               <div class="text-xs">For official registration and updates, visit <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">iSourcing Event Page ↗</a></div>
             </td>
@@ -1071,19 +1071,19 @@
 
       document.getElementById("frontBuyerTable").innerHTML = filtered.length
         ? filtered.map(b => `
-          <tr class="hover:bg-slate-50">
-            <td class="p-3 whitespace-nowrap">${escapeHtml(b.meetingMode || "-")}</td>
-            <td class="p-3 whitespace-nowrap">${escapeHtml(b.room || "-")}</td>
-            <td class="p-3 whitespace-nowrap font-mono">${escapeHtml(b.tableNo || "-")}</td>
-            <td class="p-3 font-semibold text-slate-900">${escapeHtml(b.name)}</td>
-            <td class="p-3 whitespace-nowrap">${escapeHtml(b.country)}</td>
-            <td class="p-3 whitespace-nowrap"><span class="bg-blue-50 text-blue-800 text-xs font-medium px-2 py-0.5 rounded">${escapeHtml(b.industry)}</span></td>
-            <td class="p-3 whitespace-nowrap">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline text-xs">${s.btnWebsite}</a>` : "-"}</td>
-            <td class="p-3">${escapeHtml(b.itemsZh)}</td>
-            <td class="p-3 text-slate-600">${escapeHtml(b.itemsEn)}</td>
-            <td class="p-3 whitespace-nowrap"><a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-2.5 py-1 rounded">${s.btnRegisterShort}</a></td>
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${escapeHtml(b.meetingMode || "-")}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${escapeHtml(b.room || "-")}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap font-mono align-top">${escapeHtml(b.tableNo || "-")}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 font-semibold text-slate-900 leading-relaxed align-top">${escapeHtml(b.name)}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${escapeHtml(b.country)}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top"><span class="bg-blue-50 text-blue-800 text-xs font-medium px-2.5 py-1 rounded">${escapeHtml(b.industry)}</span></td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline text-xs">${s.btnWebsite}</a>` : "-"}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 leading-relaxed align-top">${escapeHtml(b.itemsZh)}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 text-slate-600 leading-relaxed align-top">${escapeHtml(b.itemsEn)}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top"><a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-3 py-1.5 rounded">${s.btnRegisterShort}</a></td>
           </tr>`).join("")
-        : `<tr><td colspan="10" class="p-6 text-center text-slate-400">${s.tableNoResult}</td></tr>`;
+        : `<tr><td colspan="10" class="px-4 py-8 text-center text-slate-400">${s.tableNoResult}</td></tr>`;
     }
 
     function expandTermToCandidates(term) {
