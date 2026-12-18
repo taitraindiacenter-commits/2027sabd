@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027南亞場｜買主即時儀表板</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: transparent;
+      color: #1e293b;
+    }
+    .db-card {
+      background: #ffffff;
+      border: 1px solid #dde5f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .db-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .db-title { margin: 0; font-size: 19px; font-weight: 800; color: #0b1f3a; }
+    .db-desc { margin: 4px 0 0; font-size: 12.5px; color: #64748b; }
+    .db-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+    .db-badge.ok { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .db-badge.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .db-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .db-kpi {
+      background: #f4f7fb;
+      border: 1px solid #dde5f0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .db-kpi-label { font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 4px; }
+    .db-kpi-value { font-size: 26px; font-weight: 800; color: #0b1f3a; line-height: 1.15; }
+    .db-kpi-sub { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .db-charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .db-box {
+      border: 1px solid #dde5f0;
+      border-radius: 12px;
+      padding: 15px;
+      background: #fcfdff;
+    }
+    .db-box h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #0b1f3a; }
+    .db-row { margin-bottom: 10px; cursor: pointer; }
+    .db-row:last-child { margin-bottom: 0; }
+    .db-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; color: #334155; }
+    .db-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .db-fill { height: 100%; background: linear-gradient(90deg, #0e7490, #2563eb); border-radius: 999px; transition: width 0.4s ease; }
+    .db-fill.alt { background: linear-gradient(90deg, #1e3a8a, #0284c7); }
+    .db-hint {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      color: #1e3a8a;
+      display: none;
+    }
+    .db-hint.show { display: block; }
+    @media (max-width: 768px) {
+      .db-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .db-charts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="db-card">
+    <div class="db-head">
+      <div>
+        <h2 class="db-title">📊 買主名單即時儀表板</h2>
+        <p class="db-desc">自動同步最新公開買主資料；點選長條可查看代表採購品項</p>
+      </div>
+      <span class="db-badge" id="dbBadge">正在同步…</span>
+    </div>
+
+    <div class="db-kpi-grid">
+      <div class="db-kpi">
+        <div class="db-kpi-label">開放洽談買主數</div>
+        <div class="db-kpi-value" id="kpiActive">—</div>
+        <div class="db-kpi-sub" id="kpiCancelSub">即時排除已取消買主</div>
+      </div>
+      <div class="db-kpi">
+        <div class="db-kpi-label">涵蓋國家數</div>
+        <div class="db-kpi-value" id="kpiCountries">—</div>
+        <div class="db-kpi-sub">印度・孟加拉・巴基斯坦・斯里蘭卡・尼泊爾・不丹</div>
+      </div>
+      <div class="db-kpi">
+        <div class="db-kpi-label">涵蓋產業類別</div>
+        <div class="db-kpi-value" id="kpiIndustries">—</div>
+        <div class="db-kpi-sub">依買主產業類別統計</div>
+      </div>
+      <div class="db-kpi">
+        <div class="db-kpi-label">實體 / 視訊洽談</div>
+        <div class="db-kpi-value" id="kpiModes">—</div>
+        <div class="db-kpi-sub">實體洽談 / 視訊洽談</div>
+      </div>
+    </div>
+
+    <div class="db-charts">
+      <div class="db-box">
+        <h3>各國家買主分布</h3>
+        <div id="countryBars" style="font-size:13px; color:#64748b;">載入中…</div>
+        <div class="db-hint" id="countryHint"></div>
+      </div>
+      <div class="db-box">
+        <h3>各產業買主分布（前 8 大）</h3>
+        <div id="industryBars" style="font-size:13px; color:#64748b;">載入中…</div>
+        <div class="db-hint" id="industryHint"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3veIWfckkg1nhkdL7hhRGNsclHlbIHeIgdc12UiDCI44TLE3jXvd3eEfVQ2fbAg/pub?gid=1768771662&single=true&output=csv";
+    let activeBuyers = [];
+
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function parseCSV(text) {
+      const clean = String(text || "").replace(/^\uFEFF/, "");
+      if (/<!doctype html|<html[\s>]/i.test(clean)) return [];
+      const rows = []; let row = [], cur = "", inQ = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i], nx = clean[i + 1];
+        if (inQ) {
+          if (ch === '"' && nx === '"') { cur += '"'; i++; }
+          else if (ch === '"') inQ = false;
+          else cur += ch;
+        } else {
+          if (ch === '"') inQ = true;
+          else if (ch === ",") { row.push(cur); cur = ""; }
+          else if (ch === "\r" && nx === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; i++; }
+          else if (ch === "\n" || ch === "\r") { row.push(cur); rows.push(row); row = []; cur = ""; }
+          else cur += ch;
+        }
+      }
+      if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+      return rows.filter(r => r.some(c => String(c || "").trim() !== ""));
+    }
+
+    function countBy(items, key) {
+      const map = {};
+      items.forEach(item => {
+        const k = (item[key] || "未分類").trim();
+        if (k) map[k] = (map[k] || 0) + 1;
+      });
+      return Object.entries(map).sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderBars(elId, hintId, entries, total, isAlt) {
+      const el = document.getElementById(elId);
+      const hint = document.getElementById(hintId);
+      if (!entries.length) { el.textContent = "目前尚無買主資料。"; return; }
+      const maxVal = entries[0][1] || 1;
+      el.innerHTML = entries.slice(0, 8).map(([name, count]) => {
+        const pct = Math.round((count / maxVal) * 100);
+        const share = total ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="db-row" data-g="${esc(name)}">
+            <div class="db-meta"><span>${esc(name)}</span><strong>${count} 家 (${share}%)</strong></div>
+            <div class="db-track"><div class="db-fill ${isAlt ? "alt" : ""}" style="width:${pct}%"></div></div>
+          </div>`;
+      }).join("");
+      el.querySelectorAll(".db-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const g = row.getAttribute("data-g");
+          const field = isAlt ? "industry" : "country";
+          const matched = activeBuyers.filter(b => (b[field] || "未分類") === g);
+          const sample = matched.map(b => b.itemsZh || b.itemsEn).filter(Boolean).slice(0, 3)
+            .map(s => s.length > 26 ? s.slice(0, 26) + "…" : s).join("、");
+          hint.innerHTML = `<strong>${esc(g)}</strong>（${matched.length} 家）代表品項：${esc(sample || "請至智慧媒合平台查看")}`;
+          hint.classList.add("show");
+        });
+      });
+    }
+
+    async function load() {
+      const badge = document.getElementById("dbBadge");
+      try {
+        const sep = CSV_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${CSV_URL}${sep}_cb=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = parseCSV(await res.text());
+        if (rows.length < 2) throw new Error("No data");
+
+        const parsed = rows.slice(1).map(r => {
+          const name = String(r[3] || "").trim();
+          if (!name) return null;
+          const st = String(r[10] || "").trim().toLowerCase();
+          return {
+            mode: String(r[0] || "").trim(),
+            country: String(r[4] || "").trim(),
+            industry: String(r[5] || "").trim(),
+            itemsZh: String(r[7] || "").trim(),
+            itemsEn: String(r[8] || "").trim(),
+            isCancelled: st === "取消" || st === "cancel" || st === "cancelled"
+          };
+        }).filter(Boolean);
+
+        activeBuyers = parsed.filter(b => !b.isCancelled);
+        const cancelled = parsed.length - activeBuyers.length;
+        const total = activeBuyers.length;
+        const byCountry = countBy(activeBuyers, "country");
+        const byIndustry = countBy(activeBuyers, "industry");
+        const onsite = activeBuyers.filter(b => b.mode.includes("實體")).length;
+        const online = activeBuyers.filter(b => b.mode.includes("視訊") || b.mode.toLowerCase().includes("online")).length;
+
+        document.getElementById("kpiActive").textContent = total;
+        document.getElementById("kpiCancelSub").textContent = cancelled > 0 ? `另有 ${cancelled} 家已取消（已排除）` : "即時排除已取消買主";
+        document.getElementById("kpiCountries").textContent = byCountry.length;
+        document.getElementById("kpiIndustries").textContent = byIndustry.length;
+        document.getElementById("kpiModes").textContent = `${onsite} / ${online}`;
+
+        renderBars("countryBars", "countryHint", byCountry, total, false);
+        renderBars("industryBars", "industryHint", byIndustry, total, true);
+
+        badge.textContent = "✓ 已同步最新資料";
+        badge.classList.add("ok");
+      } catch (e) {
+        badge.textContent = "⚠️ 暫時無法連線";
+        badge.classList.add("warn");
+        document.getElementById("countryBars").textContent = "資料讀取失敗，請確認試算表權限已發布。";
+        document.getElementById("industryBars").textContent = "資料讀取失敗，請確認試算表權限已發布。";
+      }
+    }
+    load();
+  </script>
+</body>
+</html>
