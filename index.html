@@ -25,8 +25,24 @@
       border: 1px solid #f59e0b;
       white-space: nowrap;
     }
+    .cancelled-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #f87171;
+      white-space: nowrap;
+    }
     tr.is-keynote-row td { background: #fffbeb; }
     tr.is-keynote-row:hover td { background: #fef3c7; }
+    tr.is-cancelled-row td { background: #f8fafc; color: #64748b; }
+    tr.is-cancelled-row:hover td { background: #f1f5f9; }
     .btn-keynote-filter.is-active {
       background: #0f172a;
       color: #fde68a;
@@ -35,9 +51,7 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
-
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-lg shadow-lg text-sm"></div>
-
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
@@ -53,10 +67,8 @@
       </div>
     </div>
   </header>
-
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
     <section id="frontView" class="space-y-6 fade-in">
-
       <!-- 1. 主活動橫幅 -->
       <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
@@ -80,7 +92,6 @@
           </div>
         </div>
       </div>
-
       <!-- 2. 廠商智慧媒合區 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
@@ -106,7 +117,6 @@
             </button>
           </div>
         </div>
-
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 id="matchResultsTitle" class="text-lg font-bold text-slate-900">媒合推薦結果</h2>
@@ -115,7 +125,6 @@
           <div id="matchResults" class="space-y-3 max-h-[500px] overflow-y-auto pr-1"></div>
         </div>
       </div>
-
       <!-- 3. 所有買主一覽表 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -124,7 +133,7 @@
               <h2 id="allBuyersTitle" class="text-lg font-bold text-slate-900">所有買主一覽表</h2>
               <span id="buyerCountBadge" class="hidden text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 px-2.5 py-0.5 rounded-full"></span>
             </div>
-            <p id="allBuyersDesc" class="text-xs text-slate-500 mt-0.5">可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料</p>
+            <p id="allBuyersDesc" class="text-xs text-slate-500 mt-0.5">可於表格內上下、左右滑動瀏覽所有買主資料（含已取消紀錄，僅供查核、不參與媒合）</p>
           </div>
           <div class="flex flex-wrap gap-2 items-center">
             <button id="btnKeynoteOnly" type="button" onclick="toggleKeynoteOnly()"
@@ -139,9 +148,7 @@
             </select>
           </div>
         </div>
-
         <div id="sheetStatusBanner" class="hidden rounded-xl px-4 py-2.5 text-xs border"></div>
-
         <div class="max-h-[75vh] min-h-[560px] overflow-auto border border-slate-200 rounded-xl">
           <table class="w-full text-sm border-separate border-spacing-0 min-w-[1650px]">
             <thead>
@@ -162,7 +169,6 @@
           </table>
         </div>
       </div>
-
       <!-- 4. 南亞大型買主採購政策說明會專區 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 cursor-pointer bg-slate-50/70 hover:bg-slate-50 transition" onclick="toggleSeminar()">
@@ -200,14 +206,12 @@
           </div>
         </div>
       </div>
-
       <!-- 5. 互動式活動地點與交通導覽 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div>
           <h2 id="mapSectionTitle" class="text-lg font-bold text-slate-900">活動地點與交通導覽</h2>
           <p id="mapSectionDesc" class="text-xs text-slate-500">可直接在下方地圖縮放、拖曳，或點擊按鈕開啟 Google 地圖路線規劃</p>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <div class="lg:col-span-7 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[300px]">
             <iframe
@@ -216,7 +220,6 @@
               width="100%" height="100%" style="border:0; min-height: 300px;"
               allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
-
           <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4">
             <div class="space-y-4">
               <div>
@@ -251,45 +254,40 @@
           </div>
         </div>
       </div>
-
     </section>
   </main>
-
   <script>
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3veIWfckkg1nhkdL7hhRGNsclHlbIHeIgdc12UiDCI44TLE3jXvd3eEfVQ2fbAg/pub?gid=1768771662&single=true&output=csv";
     const REGISTER_URL = "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e";
     const SEMINAR_REGISTER_URL = "";
-
     // ★ 在此填入參加「採購政策說明會」的 3 家指標性買主名稱（不改 CSV 欄位）
     const KEYNOTE_BUYERS = [
       "買主A公司名稱",
       "買主B公司名稱",
       "買主C公司名稱"
     ];
-
     let currentLang = "zh";
     let seminarCollapsed = true;
     let onlyKeynote = false;
     let hasSearched = false;
     let sheetStatus = "idle";
     let buyers = [];
-
     const normKeynote = (s) => String(s || "").toLowerCase().replace(/[\s ]+/g, "").replace(/[.,()（）\-_/&]/g, "");
     const KEYNOTE_SET = new Set(KEYNOTE_BUYERS.map(normKeynote).filter(Boolean));
-
     function isKeynoteBuyer(b) {
       if (!b) return false;
       if (KEYNOTE_SET.has(normKeynote(b.name || b.company || ""))) return true;
       return /指標性|說明會|keynote/i.test(String(b.note || b.remark || ""));
     }
-
+    function isCancelledBuyer(b) {
+      return Boolean(b && b.isCancelled);
+    }
     function toggleKeynoteOnly() {
       onlyKeynote = !onlyKeynote;
       const btn = document.getElementById("btnKeynoteOnly");
       if (btn) btn.classList.toggle("is-active", onlyKeynote);
       renderFrontTable();
     }
-
     const I18N = {
       zh: {
         pageTitle: "2027年全球商機鏈結總動員─南亞場｜買主智慧媒合系統",
@@ -321,7 +319,7 @@
           { time: "17:45", content: "活動結束" }
         ],
         matchFormTitle: "智慧媒合推薦",
-        matchFormDesc: "輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的南亞買主。",
+        matchFormDesc: "輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的進行中南亞買主（已取消買主不參與媒合）。",
         precisionNote: "💡 填寫精準的產品關鍵字（以逗號或空白分隔），媒合結果會更準確。",
         lblSupplierName: "貴司名稱（選填）",
         phSupplierName: "例如：台灣精機股份有限公司",
@@ -336,7 +334,7 @@
         toastInputRequired: "請先輸入貴司的產品服務或主力品項",
         toastCopied: "已複製地址！",
         allBuyersTitle: "所有買主一覽表",
-        allBuyersDesc: "可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料",
+        allBuyersDesc: "可於表格內上下、左右滑動瀏覽所有買主資料（含已取消紀錄，僅供查核、不參與媒合）",
         buyerTotalBadge: (active) => `共 ${active} 家`,
         buyerFilteredBadge: (shown, total) => `顯示 ${shown} / ${total} 家`,
         phSearch: "搜尋公司、品項、會議室...",
@@ -347,6 +345,7 @@
         btnWebsite: "網站 ↗", btnRegisterShort: "報名 ↗", btnBuyerWebsite: "買主網站 ↗", btnBuyerRegister: "前往採洽易報名 ↗",
         recTag: (i) => `推薦 #${i}`, lblItemsZh: "採購品項(中文)：", lblItemsEn: "採購品項(英文)：",
         keynoteBadgeText: "★ 說明會指標買主",
+        cancelledBadgeText: "已取消（不參與媒合）",
         keynoteOnlyBtn: (n) => `★ 僅看說明會指標買主 (${n})`,
         sheetLoadingBanner: "⏳ 正在同步最新買主名單，請稍候...",
         sheetErrorKeepBanner: "⚠️ 試算表暫時無法連線，目前已先保留先前載入的買主名單供查詢。",
@@ -385,7 +384,7 @@
           { time: "17:45", content: "End of Event" }
         ],
         matchFormTitle: "Smart Buyer Matching",
-        matchFormDesc: "Enter your products (ZH/EN with synonym expansion & fuzzy matching) to list relevant buyers.",
+        matchFormDesc: "Enter your products (ZH/EN with synonym expansion & fuzzy matching) to list active buyers (cancelled buyers excluded).",
         precisionNote: "💡 Use precise product keywords separated by commas or spaces.",
         lblSupplierName: "Company Name (Optional)", phSupplierName: "e.g., Taiwan Precision Machinery Co., Ltd.",
         lblSupplierProducts: "Products / Core Items (ZH or EN) *",
@@ -395,7 +394,7 @@
         matchIdleHtml: 'Enter your company products on the left and click "Start Smart Matching".',
         matchEmptyHtml: 'No matching buyers found. Try broader product keywords.',
         toastInputRequired: "Please enter your products or core keywords first.", toastCopied: "Address copied!",
-        allBuyersTitle: "All Buyers Directory", allBuyersDesc: "Scroll vertically and horizontally to browse buyers.",
+        allBuyersTitle: "All Buyers Directory", allBuyersDesc: "Scroll vertically and horizontally to browse all buyers (cancelled entries kept for reference only).",
         buyerTotalBadge: (active) => `${active} Buyers`, buyerFilteredBadge: (shown, total) => `Showing ${shown} / ${total}`,
         phSearch: "Search company, items, room...", optAllIndustries: "All Industries",
         thMeetingMode: "Format", thRoom: "Room", thTableNo: "Table No.", thName: "Buyer Company",
@@ -404,6 +403,7 @@
         btnWebsite: "Website ↗", btnRegisterShort: "Apply ↗", btnBuyerWebsite: "Buyer Website ↗", btnBuyerRegister: "Apply on iSourcing ↗",
         recTag: (i) => `Match #${i}`, lblItemsZh: "Items (ZH): ", lblItemsEn: "Items (EN): ",
         keynoteBadgeText: "★ Keynote Buyer",
+        cancelledBadgeText: "Cancelled (Excluded)",
         keynoteOnlyBtn: (n) => `★ Keynote Buyers Only (${n})`,
         sheetLoadingBanner: "⏳ Syncing latest buyer list...",
         sheetErrorKeepBanner: "⚠️ Unable to refresh from spreadsheet. Showing cached buyer list.",
@@ -419,7 +419,6 @@
         copyAddrValue: "No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City (Room 1-5, 2F, TWTC Exhibition Hall 1)"
       }
     };
-
     // 內部檢索同義詞與產品定義（保留工具機/CNC/五軸/磨床/沖床/放電加工等完整群組）
     const SYNONYM_GROUPS = [
       [
@@ -461,7 +460,6 @@
         "滾珠螺桿", "ball screw", "線性滑軌", "linear guide", "linear motion guide"
       ]
     ];
-
     function t() { return I18N[currentLang] || I18N.zh; }
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -509,7 +507,6 @@
       if (seminarCollapsed) { body.classList.add("hidden"); toggleBtn.textContent = lang.seminarToggleOpen; }
       else { body.classList.remove("hidden"); toggleBtn.textContent = lang.seminarToggleClose; }
     }
-
     function setLanguage(lang) {
       currentLang = (lang === "en") ? "en" : "zh";
       document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hant";
@@ -541,7 +538,6 @@
         document.getElementById("matchResults").innerHTML = `<div class="text-center py-12 text-slate-400 text-sm border border-dashed border-slate-200 rounded-xl">${d.matchIdleHtml}</div>`;
       }
     }
-
     function updateSheetBanner() {
       const banner = document.getElementById("sheetStatusBanner");
       const d = t();
@@ -558,7 +554,6 @@
         banner.classList.add("hidden");
       }
     }
-
     function parseCSV(text) {
       const clean = String(text || "").replace(/^\uFEFF/, "");
       if (/<!doctype html|<html[\s>]/i.test(clean)) return [];
@@ -580,7 +575,6 @@
       if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
       return rows.filter(r => r.some(c => String(c || "").trim() !== ""));
     }
-
     function mapSheetRowsToBuyers(rows) {
       if (!rows || rows.length < 2) return [];
       const mapped = [];
@@ -589,7 +583,7 @@
         const name = String(r[3] || "").trim();
         if (!name) continue;
         const status = String(r[10] || "").trim().toLowerCase();
-        if (status === "取消" || status === "cancel" || status === "cancelled") continue;
+        const isCancelled = (status === "取消" || status === "cancel" || status === "cancelled");
         mapped.push({
           id: "S" + i,
           meetingMode: String(r[0] || "").trim(),
@@ -602,12 +596,12 @@
           itemsZh: String(r[7] || "").trim(),
           itemsEn: String(r[8] || "").trim(),
           registerUrl: String(r[9] || "").trim() || REGISTER_URL,
+          isCancelled,
           note: String(r[11] || "").trim()
         });
       }
       return mapped;
     }
-
     function populateIndustryFilter() {
       const sel = document.getElementById("frontIndustryFilter");
       const prev = sel.value;
@@ -616,7 +610,6 @@
         industries.map(ind => `<option value="${escapeHtml(ind)}">${escapeHtml(ind)}</option>`).join("");
       if (industries.includes(prev)) sel.value = prev;
     }
-
     function expandSynonyms(tokens) {
       const expanded = new Set(tokens.map(s => s.toLowerCase()));
       tokens.forEach(tok => {
@@ -629,7 +622,6 @@
       });
       return [...expanded];
     }
-
     function levenshtein(a, b) {
       if (Math.abs(a.length - b.length) > 2) return 3;
       const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
@@ -643,7 +635,6 @@
       }
       return dp[a.length][b.length];
     }
-
     function runMatching() {
       const raw = document.getElementById("supplierProducts").value.trim();
       const d = t();
@@ -651,8 +642,8 @@
       hasSearched = true;
       const rawTokens = raw.split(/[,，、\s/;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
       const terms = expandSynonyms(rawTokens);
-
-      const scored = buyers.map(b => {
+      const activeBuyers = buyers.filter(b => !isCancelledBuyer(b));
+      const scored = activeBuyers.map(b => {
         const hay = [b.name, b.industry, b.itemsZh, b.itemsEn, b.country, b.note].join(" ").toLowerCase();
         const words = hay.split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean);
         let score = 0;
@@ -672,7 +663,6 @@
       })
       .filter(x => x.score > 0)
       .sort((a, b) => (b.isKeynote ? 1 : 0) - (a.isKeynote ? 1 : 0) || b.score - a.score);
-
       document.getElementById("matchCountBadge").textContent = d.badgeFound(scored.length);
       const wrap = document.getElementById("matchResults");
       if (!scored.length) {
@@ -699,48 +689,51 @@
           </div>`;
       }).join("");
     }
-
     function renderFrontTable() {
       const d = t();
       const q = (document.getElementById("frontSearch").value || "").trim().toLowerCase();
       const ind = document.getElementById("frontIndustryFilter").value;
-      const knTotal = buyers.filter(isKeynoteBuyer).length;
+      const knTotal = buyers.filter(b => !isCancelledBuyer(b) && isKeynoteBuyer(b)).length;
       const knBtn = document.getElementById("btnKeynoteOnly");
       if (knBtn) knBtn.innerHTML = d.keynoteOnlyBtn(knTotal);
-
       if (sheetStatus === "loading" && buyers.length === 0) {
         document.getElementById("frontBuyerTable").innerHTML = d.tableLoadingHtml;
         return;
       }
-
       const filtered = buyers
-        .filter(b => (!onlyKeynote || isKeynoteBuyer(b)))
+        .filter(b => (!onlyKeynote || (!isCancelledBuyer(b) && isKeynoteBuyer(b))))
         .filter(b => (!ind || b.industry === ind))
         .filter(b => {
           if (!q) return true;
-          return [b.name, b.country, b.industry, b.room, b.tableNo, b.itemsZh, b.itemsEn, b.meetingMode, b.note]
+          return [b.name, b.country, b.industry, b.room, b.tableNo, b.itemsZh, b.itemsEn, b.meetingMode, b.note, b.isCancelled ? "已取消 cancelled" : ""]
             .join(" ").toLowerCase().includes(q);
         })
-        .sort((a, b) => (isKeynoteBuyer(b) ? 1 : 0) - (isKeynoteBuyer(a) ? 1 : 0));
-
+        .sort((a, b) => {
+          const ca = isCancelledBuyer(a) ? 1 : 0;
+          const cb = isCancelledBuyer(b) ? 1 : 0;
+          if (ca !== cb) return ca - cb;
+          return (isKeynoteBuyer(b) ? 1 : 0) - (isKeynoteBuyer(a) ? 1 : 0);
+        });
       const badge = document.getElementById("buyerCountBadge");
       badge.textContent = (q || ind || onlyKeynote) ? d.buyerFilteredBadge(filtered.length, buyers.length) : d.buyerTotalBadge(buyers.length);
       badge.classList.remove("hidden");
-
       const tbody = document.getElementById("frontBuyerTable");
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-10 text-center text-slate-400">${escapeHtml(d.tableNoResult)}</td></tr>`;
         return;
       }
       tbody.innerHTML = filtered.map(b => {
-        const isKn = isKeynoteBuyer(b);
+        const isCanc = isCancelledBuyer(b);
+        const isKn = !isCanc && isKeynoteBuyer(b);
+        const rowClass = isCanc ? "is-cancelled-row" : (isKn ? "is-keynote-row" : "hover:bg-slate-50/70");
         return `
-          <tr class="${isKn ? "is-keynote-row" : "hover:bg-slate-50/70"}">
+          <tr class="${rowClass}">
             <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.meetingMode || "—")}</td>
             <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.room || "—")}</td>
             <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.tableNo || "—")}</td>
             <td class="px-4 py-3 border-b border-slate-100">
               <div class="font-semibold text-slate-900">${escapeHtml(b.name)}</div>
+              ${isCanc ? `<div><span class="cancelled-badge">${escapeHtml(d.cancelledBadgeText)}</span></div>` : ""}
               ${isKn ? `<div><span class="keynote-badge" title="將出席 13:30–17:45 南亞大型買主採購政策說明會與專場洽談">${escapeHtml(d.keynoteBadgeText)}</span></div>` : ""}
             </td>
             <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.country || "—")}</td>
@@ -748,11 +741,10 @@
             <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-medium">${escapeHtml(d.btnWebsite)}</a>` : "—"}</td>
             <td class="px-4 py-3 border-b border-slate-100 text-slate-700">${escapeHtml(b.itemsZh || "—")}</td>
             <td class="px-4 py-3 border-b border-slate-100 text-slate-700">${escapeHtml(b.itemsEn || "—")}</td>
-            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap"><a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg">${escapeHtml(d.btnRegisterShort)}</a></td>
+            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${isCanc ? "—" : `<a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg">${escapeHtml(d.btnRegisterShort)}</a>`}</td>
           </tr>`;
       }).join("");
     }
-
     async function loadBuyersFromSheet() {
       sheetStatus = "loading";
       updateSheetBanner();
@@ -773,9 +765,9 @@
       populateIndustryFilter();
       renderFrontTable();
     }
-
     setLanguage("zh");
     loadBuyersFromSheet();
   </script>
 </body>
 </html>
+```[cite: 3]
