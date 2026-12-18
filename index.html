@@ -1,781 +1,1245 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027年全球商機鏈結總動員─南亞場｜買主智慧媒合系統</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<!-- 2027年全球商機鏈結總動員─南亞場｜活動匯互動式入口頁面（Scoped CSS + 中文/EN 切換） -->
+<div id="sabd-portal">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; }
-    .fade-in { animation: fadeIn 0.25s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .lang-active { background: #0f172a; color: #ffffff; }
-    .lang-inactive { background: #f1f5f9; color: #475569; }
-    .keynote-badge {
+    #sabd-portal {
+      --bg-navy: #0b1f3a;
+      --bg-navy-2: #123056;
+      --accent-cyan: #22d3ee;
+      --accent-gold: #f59e0b;
+      --accent-gold-hover: #fbbf24;
+      --surface: #ffffff;
+      --surface-soft: #f4f7fb;
+      --border: #dde5f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      color: var(--text-main);
+      background: var(--surface-soft);
+      line-height: 1.6;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(11, 31, 58, 0.12);
+    }
+    #sabd-portal *, #sabd-portal *::before, #sabd-portal *::after { box-sizing: border-box; }
+
+    /* Hero Section */
+    .sp-hero {
+      background: radial-gradient(circle at 80% 30%, #1a4971 0%, var(--bg-navy) 65%);
+      color: #ffffff;
+      padding: 36px 32px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sp-topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 3;
+    }
+    .sp-lang-switch {
+      display: inline-flex;
+      background: rgba(7, 20, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .sp-lang-btn {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sp-lang-btn.is-active {
+      background: var(--accent-gold);
+      color: #0f172a;
+    }
+
+    .sp-hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.08fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .sp-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.25;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .sp-hero-sub {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: #cbd5e1;
+      max-width: 520px;
+    }
+    .sp-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .sp-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      color: #f1f5f9;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
+      gap: 6px;
+    }
+    .sp-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
       font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sp-btn:hover { transform: translateY(-1px); }
+    .sp-btn-primary {
+      background: var(--accent-gold);
+      color: #0f172a;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+    }
+    .sp-btn-primary:hover { background: var(--accent-gold-hover); }
+    .sp-btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .sp-btn-secondary:hover { background: rgba(255, 255, 255, 0.22); }
+    .sp-btn-navy {
+      background: var(--bg-navy);
+      color: #ffffff;
+    }
+    .sp-btn-navy:hover { background: var(--bg-navy-2); }
+    .sp-btn-outline {
+      background: #ffffff;
+      color: var(--bg-navy);
+      border: 1px solid #cbd5e1;
+    }
+    .sp-btn-outline:hover { background: #f8fafc; }
+
+    /* Interactive Network Map Card in Hero */
+    .sp-map-card {
+      background: rgba(7, 20, 38, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+      backdrop-filter: blur(6px);
+    }
+    .sp-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .sp-map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #08192e;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .sp-land {
+      fill: rgba(148, 163, 184, 0.16);
+      stroke: rgba(148, 163, 184, 0.36);
+      stroke-width: 1.2;
+      transition: fill 0.2s ease, stroke 0.2s ease;
+    }
+    .sp-land.is-active {
+      fill: rgba(251, 191, 36, 0.26);
+      stroke: #fbbf24;
+      stroke-width: 1.8;
+    }
+    .sp-land-tw {
+      fill: rgba(245, 158, 11, 0.28);
+      stroke: #fbbf24;
+      stroke-width: 1.6;
+    }
+    .sp-arc {
+      fill: none;
+      stroke: rgba(34, 211, 238, 0.42);
+      stroke-width: 1.9;
+      stroke-dasharray: 5 5;
+      animation: spDash 16s linear infinite;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+    .sp-arc.is-active {
+      stroke: #fbbf24;
+      stroke-width: 3.1;
+      opacity: 1;
+    }
+    .sp-arc.is-dim { opacity: 0.14; }
+    @keyframes spDash {
+      from { stroke-dashoffset: 120; }
+      to { stroke-dashoffset: 0; }
+    }
+    .sp-node { cursor: pointer; }
+    .sp-node-ring {
+      fill: none;
+      stroke: rgba(226, 232, 240, 0.72);
+      stroke-width: 1.5;
+      transition: stroke 0.2s ease;
+    }
+    .sp-node.is-active .sp-node-ring {
+      stroke: #fbbf24;
+      stroke-width: 2.8;
+    }
+    .sp-country-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .sp-ctab {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      line-height: 1.15;
+    }
+    .sp-ctab:hover { background: rgba(255, 255, 255, 0.16); }
+    .sp-ctab.is-active {
+      background: var(--accent-gold);
+      color: #0f172a;
+      border-color: var(--accent-gold);
+      font-weight: 700;
+    }
+    .sp-flag-mini {
+      width: 22px;
+      height: 15px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Body Sections */
+    .sp-body {
+      padding: 28px 32px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .sp-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .sp-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .sp-section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--bg-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sp-section-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .sp-sync-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+      text-decoration: none;
+    }
+    .sp-sync-badge.is-ok { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+
+    /* Dual Entry Cards */
+    .sp-entry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .sp-entry-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: #ffffff;
+    }
+    .sp-entry-card.is-highlight {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      border-color: #fcd34d;
+    }
+    .sp-entry-step {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .sp-entry-card.is-highlight .sp-entry-step {
       background: #fef3c7;
       color: #92400e;
-      border: 1px solid #f59e0b;
-      white-space: nowrap;
     }
-    tr.is-keynote-row td { background: #fffbeb; }
-    tr.is-keynote-row:hover td { background: #fef3c7; }
-    .btn-keynote-filter.is-active {
+    .sp-entry-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--bg-navy);
+    }
+    .sp-entry-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Gallery Section */
+    .sp-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .sp-photo-card {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fcfdff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sp-photo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .sp-photo-link {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+    .sp-photo-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+    .sp-photo-card figcaption {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Dashboard iframe wrapper */
+    .sp-iframe-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fcfdff;
+    }
+    .sp-iframe-wrap iframe {
+      width: 100%;
+      height: 540px;
+      border: 0;
+      display: block;
+      background: transparent;
+    }
+
+    /* Seminar Section */
+    .sp-seminar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+    }
+    .sp-rule-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--bg-navy);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sp-rule-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sp-agenda-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .sp-agenda-table th {
+      background: var(--bg-navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+    .sp-agenda-table td {
+      padding: 10px 14px;
+      border-top: 1px solid #e2e8f0;
+      color: #1e293b;
+      vertical-align: top;
+    }
+    .sp-agenda-table tr:nth-child(even) td { background: #f8fafc; }
+    .sp-time-col { width: 125px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; color: #0f172a; white-space: nowrap; }
+
+    /* Map & Venue */
+    .sp-venue-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .sp-map-frame {
+      width: 100%;
+      min-height: 300px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+    .sp-map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      border: 0;
+      display: block;
+    }
+    .sp-venue-info {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .sp-mrt-card {
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .sp-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 99999;
+    }
+    .sp-lightbox.is-open { display: flex; }
+    .sp-lightbox-inner {
+      position: relative;
+      max-width: 980px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .sp-lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 12px;
       background: #0f172a;
+    }
+    .sp-lightbox-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+    .sp-lightbox-bar a {
       color: #fde68a;
-      border-color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .sp-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .sp-country-tabs { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .sp-hero-grid, .sp-entry-grid, .sp-gallery-grid, .sp-seminar-grid, .sp-venue-grid {
+        grid-template-columns: 1fr;
+      }
+      .sp-iframe-wrap iframe { height: 780px; }
+      .sp-hero { padding: 28px 20px; }
+      .sp-body { padding: 20px 16px 28px; }
     }
   </style>
-</head>
-<body class="bg-slate-50 text-slate-800 min-h-screen">
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-lg shadow-lg text-sm"></div>
-
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-blue-900 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">SA</div>
-        <div>
-          <div class="font-bold text-slate-900 text-sm sm:text-base leading-tight" id="navTitle">2027年全球商機鏈結總動員─南亞場</div>
-          <div class="text-xs text-slate-500" id="navSubtitle">買主智慧媒合與採購明細查詢平台</div>
-        </div>
-      </div>
-      <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 flex-shrink-0" role="group" aria-label="Language switcher">
-        <button id="btnLangZh" type="button" onclick="setLanguage('zh')" class="lang-active px-2.5 py-1 rounded-md text-xs font-semibold transition">繁中</button>
-        <button id="btnLangEn" type="button" onclick="setLanguage('en')" class="lang-inactive px-2.5 py-1 rounded-md text-xs font-semibold transition">EN</button>
+  <!-- 1. 主視覺 Hero：南亞六國連結臺灣互動航線 -->
+  <section class="sp-hero">
+    <div class="sp-topbar">
+      <div class="sp-lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="sp-lang-btn is-active" data-lang="zh">中文</button>
+        <button type="button" class="sp-lang-btn" data-lang="en">EN</button>
       </div>
     </div>
-  </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-    <section id="frontView" class="space-y-6 fade-in">
+    <div class="sp-hero-grid">
+      <div>
+        <h1 data-i18n-html="heroTitle">2027年全球商機鏈結總動員<br>─ 南亞場</h1>
+        <p class="sp-hero-sub" data-i18n-html="heroSub">
+          匯聚<strong>印度、孟加拉、巴基斯坦、斯里蘭卡、尼泊爾、不丹</strong>六大市場買主，提供一對一採購洽談與大型買主採購政策說明會。
+        </p>
+        <div class="sp-meta-pills">
+          <span class="sp-pill" data-i18n="metaDate">📅 2027年5月28日（五）</span>
+          <span class="sp-pill" data-i18n="metaTime">⏰ 10:00 - 17:30</span>
+          <span class="sp-pill" data-i18n="metaVenue">📍 台北世貿一館 2樓 1-5 會議室</span>
+        </div>
+        <div class="sp-cta-row">
+          <a href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn-primary" data-i18n="ctaRegister">
+            前往採洽易報名 ↗
+          </a>
+          <a href="https://taitraindiacenter-commits.github.io/2027sabd/" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn-secondary" data-i18n="ctaMatch">
+            🔍 開啟買主智慧媒合平台 ↗
+          </a>
+        </div>
+      </div>
 
-      <!-- 1. 主活動橫幅 -->
-      <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-          <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="eventBadge" class="inline-block bg-cyan-500/20 border border-cyan-300/40 text-cyan-200 text-xs font-semibold px-3 py-0.5 rounded-full">一對一採購洽談會</span>
-              <span id="noticeInline" class="text-xs text-amber-200 font-medium">※ 本站僅供查詢媒合，正式報名請至採洽易</span>
-            </div>
-            <h1 id="eventTitleDisplay" class="text-2xl sm:text-3xl font-bold tracking-tight">2027年全球商機鏈結總動員─南亞場</h1>
-            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-200 pt-0.5">
-              <div class="flex items-center gap-1.5"><span>📅</span><span id="eventDateDisplay">2027年5月28日（五）</span></div>
-              <div class="flex items-center gap-1.5"><span>⏰</span><span id="eventTimeDisplay">10:00 - 17:30</span></div>
-              <div class="flex items-center gap-1.5"><span>📍</span><span id="eventLocationDisplay">台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)</span></div>
-            </div>
-          </div>
-          <div class="flex-shrink-0">
-            <a id="eventRegisterBtn" href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl shadow transition w-full md:w-auto text-sm sm:text-base">
-              前往採洽易報名 ↗
+      <!-- 互動式南亞六國－臺灣具體位置航線圖 -->
+      <div class="sp-map-card">
+        <div class="sp-map-header">
+          <span data-i18n="mapHeader">南亞六國 ⇄ 臺灣 互動航線</span>
+          <span id="spMapBadge" style="color:#fde68a; font-weight:700;">南亞六國</span>
+        </div>
+
+        <svg class="sp-map-svg" viewBox="0 0 500 245" role="img" aria-label="South Asia to Taiwan route map">
+          <defs>
+            <clipPath id="flag-IN"><rect x="-15" y="-10" width="30" height="20" rx="2.5"/></clipPath>
+            <clipPath id="flag-BD"><rect x="-15" y="-10" width="30" height="20" rx="2.5"/></clipPath>
+            <clipPath id="flag-PK"><rect x="-15" y="-10" width="30" height="20" rx="2.5"/></clipPath>
+            <clipPath id="flag-LK"><rect x="-15" y="-10" width="30" height="20" rx="2.5"/></clipPath>
+            <clipPath id="flag-NP"><rect x="-15" y="-11" width="30" height="22" rx="2.5"/></clipPath>
+            <clipPath id="flag-BT"><rect x="-15" y="-10" width="30" height="20" rx="2.5"/></clipPath>
+            <clipPath id="flag-TW"><rect x="-16" y="-11" width="32" height="22" rx="3"/></clipPath>
+          </defs>
+
+          <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
+            <line x1="0" y1="49" x2="500" y2="49"/><line x1="0" y1="98" x2="500" y2="98"/>
+            <line x1="0" y1="147" x2="500" y2="147"/><line x1="0" y1="196" x2="500" y2="196"/>
+            <line x1="100" y1="0" x2="100" y2="245"/><line x1="200" y1="0" x2="200" y2="245"/>
+            <line x1="300" y1="0" x2="300" y2="245"/><line x1="400" y1="0" x2="400" y2="245"/>
+          </g>
+
+          <path id="sp-land-PK" class="sp-land" d="M 38 78 L 88 64 L 116 96 L 104 128 L 72 132 L 42 110 Z"/>
+          <path id="sp-land-NP" class="sp-land" d="M 118 68 L 164 62 L 176 78 L 124 84 Z"/>
+          <path id="sp-land-BT" class="sp-land" d="M 178 72 L 204 70 L 208 84 L 180 86 Z"/>
+          <path id="sp-land-IN" class="sp-land" d="M 116 86 L 180 86 L 208 88 L 210 116 L 185 138 L 162 184 L 146 202 L 130 176 L 106 130 Z"/>
+          <path id="sp-land-BD" class="sp-land" d="M 192 104 L 222 104 L 224 134 L 194 132 Z"/>
+          <path id="sp-land-LK" class="sp-land" d="M 156 208 L 168 210 L 164 232 L 152 228 Z"/>
+          <path id="sp-land-tw" d="M 420 100 L 430 114 L 424 142 L 414 132 Z"/>
+
+          <path id="sp-arc-PK" class="sp-arc" d="M 78 98 Q 250 18 422 120"/>
+          <path id="sp-arc-NP" class="sp-arc" d="M 148 72 Q 285 26 422 120"/>
+          <path id="sp-arc-BT" class="sp-arc" d="M 198 78 Q 312 46 422 120"/>
+          <path id="sp-arc-IN" class="sp-arc" d="M 148 134 Q 285 168 422 120"/>
+          <path id="sp-arc-BD" class="sp-arc" d="M 212 118 Q 316 132 422 120"/>
+          <path id="sp-arc-LK" class="sp-arc" d="M 160 220 Q 295 232 422 120"/>
+
+          <g class="sp-node" id="sp-node-PK" data-country="PK" transform="translate(78,98)">
+            <g clip-path="url(#flag-PK)">
+              <rect x="-15" y="-10" width="8" height="20" fill="#ffffff"/><rect x="-7" y="-10" width="22" height="20" fill="#01411c"/>
+              <circle cx="4.5" cy="0" r="4.8" fill="#ffffff"/><circle cx="6.2" cy="-1.2" r="4.4" fill="#01411c"/>
+            </g>
+            <rect class="sp-node-ring" x="-15" y="-10" width="30" height="20" rx="2.5"/>
+            <text y="22" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700" data-i18n="cPK">巴基斯坦</text>
+          </g>
+
+          <g class="sp-node" id="sp-node-NP" data-country="NP" transform="translate(148,68)">
+            <rect x="-15" y="-11" width="30" height="22" rx="2.5" fill="#08192e"/>
+            <g clip-path="url(#flag-NP)">
+              <polygon points="-13,-10 11,1 -13,1" fill="#dc143c" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+              <polygon points="-13,-1 13,10 -13,10" fill="#dc143c" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="-7.5" cy="-3.5" r="2.1" fill="#ffffff"/><circle cx="-7.5" cy="5.5" r="2.2" fill="#ffffff"/>
+            </g>
+            <rect class="sp-node-ring" x="-15" y="-11" width="30" height="22" rx="2.5"/>
+            <text y="-15" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700" data-i18n="cNP">尼泊爾</text>
+          </g>
+
+          <g class="sp-node" id="sp-node-BT" data-country="BT" transform="translate(202,78)">
+            <g clip-path="url(#flag-BT)">
+              <polygon points="-15,-10 15,-10 -15,10" fill="#ffd100"/><polygon points="15,-10 15,10 -15,10" fill="#ff5a1f"/>
+              <circle cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/><circle cx="0" cy="0" r="2" fill="#ff5a1f"/>
+            </g>
+            <rect class="sp-node-ring" x="-15" y="-10" width="30" height="20" rx="2.5"/>
+            <text y="-14" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700" data-i18n="cBT">不丹</text>
+          </g>
+
+          <g class="sp-node" id="sp-node-IN" data-country="IN" transform="translate(148,134)">
+            <g clip-path="url(#flag-IN)">
+              <rect x="-15" y="-10" width="30" height="6.8" fill="#ff9933"/><rect x="-15" y="-3.2" width="30" height="6.8" fill="#ffffff"/><rect x="-15" y="3.6" width="30" height="6.8" fill="#138808"/>
+              <circle cx="0" cy="0.2" r="2.6" fill="none" stroke="#000080" stroke-width="1.1"/>
+            </g>
+            <rect class="sp-node-ring" x="-15" y="-10" width="30" height="20" rx="2.5"/>
+            <text y="22" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="700" data-i18n="cIN">印度</text>
+          </g>
+
+          <g class="sp-node" id="sp-node-BD" data-country="BD" transform="translate(212,118)">
+            <g clip-path="url(#flag-BD)">
+              <rect x="-15" y="-10" width="30" height="20" fill="#006a4e"/><circle cx="-1.5" cy="0" r="5.8" fill="#f42a41"/>
+            </g>
+            <rect class="sp-node-ring" x="-15" y="-10" width="30" height="20" rx="2.5"/>
+            <text y="22" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700" data-i18n="cBD">孟加拉</text>
+          </g>
+
+          <g class="sp-node" id="sp-node-LK" data-country="LK" transform="translate(160,220)">
+            <g clip-path="url(#flag-LK)">
+              <rect x="-15" y="-10" width="30" height="20" fill="#ffb81c"/><rect x="-13" y="-8" width="5.5" height="16" fill="#00534e"/>
+              <rect x="-7.5" y="-8" width="5.5" height="16" fill="#eb7400"/><rect x="-1" y="-8" width="14" height="16" fill="#8d153a"/>
+            </g>
+            <rect class="sp-node-ring" x="-15" y="-10" width="30" height="20" rx="2.5"/>
+            <text x="50" y="4" text-anchor="middle" fill="#f1f5f9" font-size="10.5" font-weight="700" data-i18n="cLK">斯里蘭卡</text>
+          </g>
+
+          <g transform="translate(422,120)">
+            <circle cx="0" cy="0" r="24" fill="rgba(245,158,11,0.16)"/>
+            <g clip-path="url(#flag-TW)">
+              <rect x="-16" y="-11" width="32" height="22" fill="#fe0000"/><rect x="-16" y="-11" width="16" height="11" fill="#000095"/><circle cx="-8" cy="-5.5" r="4.2" fill="#ffffff"/>
+            </g>
+            <rect x="-16" y="-11" width="32" height="22" rx="3" fill="none" stroke="#fde68a" stroke-width="1.8"/>
+            <text y="24" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="800" data-i18n="cTW">臺灣 TW</text>
+          </g>
+        </svg>
+
+        <div class="sp-country-tabs">
+          <button type="button" class="sp-ctab is-active" data-code="ALL">
+            <span class="sp-flag-mini" style="display:flex;align-items:center;justify-content:center;background:#0ea5e9;color:#fff;font-size:9px;font-weight:800;" data-i18n="tab6">6國</span>
+            <span data-i18n="tabAll">全部</span>
+          </button>
+          <button type="button" class="sp-ctab" data-code="IN">
+            <svg class="sp-flag-mini" viewBox="0 0 30 20"><rect width="30" height="6.8" fill="#ff9933"/><rect y="6.8" width="30" height="6.8" fill="#fff"/><rect y="13.6" width="30" height="6.8" fill="#138808"/><circle cx="15" cy="10" r="2.8" fill="none" stroke="#000080" stroke-width="1.2"/></svg>
+            <span data-i18n="cIN">印度</span>
+          </button>
+          <button type="button" class="sp-ctab" data-code="BD">
+            <svg class="sp-flag-mini" viewBox="0 0 30 20"><rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="5.8" fill="#f42a41"/></svg>
+            <span data-i18n="cBD">孟加拉</span>
+          </button>
+          <button type="button" class="sp-ctab" data-code="PK">
+            <svg class="sp-flag-mini" viewBox="0 0 30 20"><rect width="8" height="20" fill="#fff"/><rect x="8" width="22" height="20" fill="#01411c"/><circle cx="19.5" cy="10" r="4.8" fill="#fff"/><circle cx="21.2" cy="8.8" r="4.4" fill="#01411c"/></svg>
+            <span data-i18n="cPK">巴基斯坦</span>
+          </button>
+          <button type="button" class="sp-ctab" data-code="LK">
+            <svg class="sp-flag-mini" viewBox="0 0 30 20"><rect width="30" height="20" fill="#ffb81c"/><rect x="2" y="2" width="5.5" height="16" fill="#00534e"/><rect x="7.5" y="2" width="5.5" height="16" fill="#eb7400"/><rect x="14" y="2" width="14" height="16" fill="#8d153a"/></svg>
+            <span data-i18n="cLK">斯里蘭卡</span>
+          </button>
+          <button type="button" class="sp-ctab" data-code="NP">
+            <svg class="sp-flag-mini" viewBox="0 0 30 22" style="background:#08192e;"><polygon points="2,1 26,11.5 2,11.5" fill="#dc143c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><polygon points="2,10.5 28,21 2,21" fill="#dc143c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="7.5" r="2.2" fill="#fff"/><circle cx="8" cy="16.5" r="2.3" fill="#fff"/></svg>
+            <span data-i18n="cNP">尼泊爾</span>
+          </button>
+          <button type="button" class="sp-ctab" data-code="BT">
+            <svg class="sp-flag-mini" viewBox="0 0 30 20"><polygon points="0,0 30,0 0,20" fill="#ffd100"/><polygon points="30,0 30,20 0,20" fill="#ff5a1f"/><circle cx="15" cy="10" r="4.6" fill="#fff" stroke="#0f172a" stroke-width="1.3"/><circle cx="15" cy="10" r="2" fill="#ff5a1f"/></svg>
+            <span data-i18n="cBT">不丹</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sp-body">
+
+    <!-- 2. 雙平台入口導引 -->
+    <div class="sp-entry-grid">
+      <div class="sp-entry-card">
+        <div>
+          <span class="sp-entry-step" data-i18n="step1Badge">STEP 1｜先查買主</span>
+          <h3 data-i18n="step1Title">智慧媒合與買主查詢平台</h3>
+          <p data-i18n="step1Desc">輸入貴司中英文產品關鍵字（支援同義詞與拼字容錯），立即篩選出最契合的南亞買主與採購品項明細。</p>
+        </div>
+        <div>
+          <a href="https://taitraindiacenter-commits.github.io/2027sabd/" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn-navy" style="width:100%;" data-i18n="step1Btn">
+            🔍 前往智慧媒合平台 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="sp-entry-card is-highlight">
+        <div>
+          <span class="sp-entry-step" data-i18n="step2Badge">STEP 2｜正式報名</span>
+          <h3 data-i18n="step2Title">採洽易 iSourcing 報名網頁</h3>
+          <p data-i18n="step2Desc">活動匯與智慧媒合平台僅供資訊查詢與媒合參考，所有一對一採購洽談場次之正式報名均以採洽易系統為準。</p>
+        </div>
+        <div>
+          <a href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn-primary" style="width:100%;" data-i18n="step2Btn">
+            📝 前往採洽易正式報名 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 活動現場實況 -->
+    <section class="sp-section">
+      <div class="sp-section-head">
+        <div>
+          <h2 class="sp-section-title" data-i18n="galleryTitle">📸 活動現場實況（2025 South Asia Business Day）</h2>
+          <p class="sp-section-desc" data-i18n="galleryDesc">歷屆南亞商機日一對一採購洽談桌次安排與現場交流實景，點選照片可檢視大圖</p>
+        </div>
+      </div>
+      <div class="sp-gallery-grid">
+        <figure class="sp-photo-card">
+          <a class="sp-photo-link"
+             href="https://instasize.com/api/image/b996916d123b13d9ecc059459619b24b49274a4c4a0ccc9eb2b694c0afa204fe.jpeg"
+             data-full="https://instasize.com/api/image/b996916d123b13d9ecc059459619b24b49274a4c4a0ccc9eb2b694c0afa204fe.jpeg"
+             data-caption-key="photo1Cap"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://instasize.com/api/image/b996916d123b13d9ecc059459619b24b49274a4c4a0ccc9eb2b694c0afa204fe.jpeg" alt="2025 South Asia Business Day 1-on-1 meetings" loading="lazy" onerror="this.closest('figure').style.display='none'" />
+            <figcaption>
+              <span data-i18n-html="photo1Fig"><strong>一對一洽談會場：</strong>分桌編號對接，買主與廠商面對面交流</span>
+              <span style="font-size:12px;color:#0284c7;font-weight:700;white-space:nowrap;" data-i18n="openBig">開大圖 ↗</span>
+            </figcaption>
+          </a>
+        </figure>
+        <figure class="sp-photo-card">
+          <a class="sp-photo-link"
+             href="https://instasize.com/api/image/248175bd010c8a832b80e31ec7583959f7d373cd25704c6a76d8f34289fd66ad.jpeg"
+             data-full="https://instasize.com/api/image/248175bd010c8a832b80e31ec7583959f7d373cd25704c6a76d8f34289fd66ad.jpeg"
+             data-caption-key="photo2Cap"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://instasize.com/api/image/248175bd010c8a832b80e31ec7583959f7d373cd25704c6a76d8f34289fd66ad.jpeg" alt="Taiwan suppliers and South Asia buyers negotiating" loading="lazy" onerror="this.closest('figure').style.display='none'" />
+            <figcaption>
+              <span data-i18n-html="photo2Fig"><strong>現場商務對談：</strong>攜帶型錄與樣品進行產品規格與報價討論</span>
+              <span style="font-size:12px;color:#0284c7;font-weight:700;white-space:nowrap;" data-i18n="openBig">開大圖 ↗</span>
+            </figcaption>
+          </a>
+        </figure>
+        <figure class="sp-photo-card">
+          <a class="sp-photo-link"
+             href="https://instasize.com/api/image/c1f34516c3fdd2d43d9714590b339ef6e9ad5b0d2c67bcfd85f193ccb4f2f373.jpeg"
+             data-full="https://instasize.com/api/image/c1f34516c3fdd2d43d9714590b339ef6e9ad5b0d2c67bcfd85f193ccb4f2f373.jpeg"
+             data-caption-key="photo3Cap"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://instasize.com/api/image/c1f34516c3fdd2d43d9714590b339ef6e9ad5b0d2c67bcfd85f193ccb4f2f373.jpeg" alt="Online meeting equipment for buyers and suppliers" loading="lazy" onerror="this.closest('figure').style.display='none'" />
+            <figcaption>
+              <span data-i18n-html="photo3Fig"><strong>線上視訊洽談：</strong>採購洽談會除了實體洽談以外，現在也提供設備供我國廠商與買主線上洽談</span>
+              <span style="font-size:12px;color:#0284c7;font-weight:700;white-space:nowrap;" data-i18n="openBig">開大圖 ↗</span>
+            </figcaption>
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. 即時互動式買主儀表板 -->
+    <section class="sp-section" id="spDashboard">
+      <div class="sp-section-head">
+        <div>
+          <h2 class="sp-section-title" data-i18n="dashTitle">📊 買主名單即時儀表板</h2>
+          <p class="sp-section-desc" data-i18n="dashDesc">透過 GitHub Pages 同源同步 Google 試算表，降低母站跨域與腳本過濾風險</p>
+          <p class="sp-section-desc" id="spDashNote" style="display:none; color:#0369a1; margin-top:2px;"></p>
+        </div>
+        <a href="https://taitraindiacenter-commits.github.io/2027sabd/dashboard.html" target="_blank" rel="noopener noreferrer" class="sp-sync-badge is-ok" data-i18n="dashOpen">
+          獨立視窗開啟 ↗
+        </a>
+      </div>
+
+      <div class="sp-iframe-wrap">
+        <iframe
+          id="spDashboardFrame"
+          data-base-src="https://taitraindiacenter-commits.github.io/2027sabd/dashboard.html"
+          src="https://taitraindiacenter-commits.github.io/2027sabd/dashboard.html"
+          title="Buyer Dashboard"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- 5. 南亞大型買主採購政策說明會及相關規定 -->
+    <section class="sp-section">
+      <div class="sp-section-head">
+        <div>
+          <h2 class="sp-section-title" data-i18n="semTitle">🎤 南亞大型買主採購政策說明會</h2>
+          <p class="sp-section-desc" data-i18n="semDesc">2027年5月28日（五）13:30 - 17:45 ｜ 台北世貿一館展覽大樓 2樓 A+ 會議室</p>
+        </div>
+        <span class="sp-sync-badge" style="background:#ede9fe; color:#5b21b6; border-color:#ddd6fe;" data-i18n="semBadge">年度新增亮點</span>
+      </div>
+
+      <div class="sp-seminar-grid">
+        <div class="sp-rule-box">
+          <div style="font-weight:800; color:#0b1f3a; font-size:15px;" data-i18n="ruleTitle">參加資格與相關規定</div>
+          <ul data-i18n-html="ruleList">
+            <li><strong>買主規格：</strong>現場邀請 <strong>3 名</strong>南亞地區<strong>指標性買主</strong>，說明其採購政策與供應商條件。</li>
+            <li><strong>事前篩選制：</strong>會前依買主採購需求事先篩選並媒合適合之臺灣業者。</li>
+            <li><strong>入場限制：</strong>說明會當日<strong>僅開放已取得專場洽談資格之業者參加</strong>，恕不開放現場臨時報名。</li>
+            <li><strong>洽談安排：</strong>政策簡報後接續辦理專場一對一採購洽談，每場 20 分鐘（每名買主共 9 場洽談）。</li>
+          </ul>
+          <div style="margin-top:auto; padding-top:8px;">
+            <a href="https://taitraindiacenter-commits.github.io/2027sabd/" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn-outline" style="font-size:13px; padding:9px 14px;" data-i18n="ruleBtn">
+              查詢買主採購品項 ↗
             </a>
           </div>
         </div>
-      </div>
 
-      <!-- 2. 廠商智慧媒合區 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-          <div>
-            <h2 id="matchFormTitle" class="text-lg font-bold text-slate-900">智慧媒合推薦</h2>
-            <p id="matchFormDesc" class="text-xs text-slate-500 mt-1">輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的南亞買主。</p>
-          </div>
-          <div class="space-y-3">
-            <div>
-              <label id="lblSupplierName" class="block text-xs font-semibold text-slate-700 mb-1">貴司名稱（選填）</label>
-              <input id="supplierName" type="text" placeholder="例如：台灣精機股份有限公司"
-                     class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
-            </div>
-            <div>
-              <label id="lblSupplierProducts" class="block text-xs font-semibold text-slate-700 mb-1">產品服務 / 主力品項（中英文皆可） *</label>
-              <textarea id="supplierProducts" rows="4" placeholder="例如：CNC車床、五軸加工機、扣件、螺絲、電動車控制器、智慧醫療設備..."
-                        class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
-              <p id="precisionNote" class="text-[11px] text-slate-500 mt-1.5">💡 填寫精準的產品關鍵字（以逗號或空白分隔），媒合結果會更準確。</p>
-            </div>
-            <button onclick="runMatching()" id="matchBtn"
-                    class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-sm transition">
-              🔍 開始智慧媒合
-            </button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 id="matchResultsTitle" class="text-lg font-bold text-slate-900">媒合推薦結果</h2>
-            <span id="matchCountBadge" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">尚未媒合</span>
-          </div>
-          <div id="matchResults" class="space-y-3 max-h-[500px] overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-
-      <!-- 3. 所有買主一覽表 -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <h2 id="allBuyersTitle" class="text-lg font-bold text-slate-900">所有買主一覽表</h2>
-              <span id="buyerCountBadge" class="hidden text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 px-2.5 py-0.5 rounded-full"></span>
-            </div>
-            <p id="allBuyersDesc" class="text-xs text-slate-500 mt-0.5">可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料</p>
-          </div>
-          <div class="flex flex-wrap gap-2 items-center">
-            <button id="btnKeynoteOnly" type="button" onclick="toggleKeynoteOnly()"
-                    class="btn-keynote-filter border border-amber-400 bg-white text-amber-800 hover:bg-amber-50 rounded-lg px-3 py-1.5 text-sm font-semibold transition">
-              ★ 僅看說明會指標買主 (<span id="keynoteCount">0</span>)
-            </button>
-            <input id="frontSearch" type="text" oninput="renderFrontTable()" placeholder="搜尋公司、品項、會議室..."
-                   class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            <select id="frontIndustryFilter" onchange="renderFrontTable()"
-                    class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="">所有產業類別</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="sheetStatusBanner" class="hidden rounded-xl px-4 py-2.5 text-xs border"></div>
-
-        <div class="max-h-[75vh] min-h-[560px] overflow-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-sm border-separate border-spacing-0 min-w-[1650px]">
+        <div>
+          <table class="sp-agenda-table">
             <thead>
-              <tr class="text-slate-800 text-left">
-                <th id="thMeetingMode" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[110px] shadow-sm">洽談方式</th>
-                <th id="thRoom" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[100px] shadow-sm">會議室</th>
-                <th id="thTableNo" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[80px] shadow-sm">桌號</th>
-                <th id="thName" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 font-bold min-w-[260px] shadow-sm">買主公司名稱</th>
-                <th id="thCountry" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[110px] shadow-sm">買主國家</th>
-                <th id="thIndustry" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[150px] shadow-sm">買主產業類別</th>
-                <th id="thWebsite" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[100px] shadow-sm">買主網站</th>
-                <th id="thItemsZh" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 font-bold min-w-[300px] shadow-sm">買主採購品項(中文)</th>
-                <th id="thItemsEn" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 font-bold min-w-[300px] shadow-sm">買主採購品項(英文)</th>
-                <th id="thRegister" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[130px] shadow-sm">採洽易報名網址</th>
+              <tr>
+                <th class="sp-time-col" data-i18n="thTime">時間</th>
+                <th data-i18n="thContent">活動內容</th>
               </tr>
             </thead>
-            <tbody id="frontBuyerTable"></tbody>
+            <tbody>
+              <tr><td class="sp-time-col">13:30 - 14:00</td><td data-i18n="ag1">報到</td></tr>
+              <tr><td class="sp-time-col">14:00 - 14:45</td><td data-i18n="ag2">買主採購政策說明會（共 3 名買主演講，每名買主演講時間 15 分鐘）</td></tr>
+              <tr><td class="sp-time-col">14:45 - 17:25</td><td data-i18n="ag3">專場採購洽談，每場 20 分鐘（每名買主共 9 場洽談）</td></tr>
+              <tr><td class="sp-time-col">17:25 - 17:45</td><td data-i18n="ag4">名片交換</td></tr>
+              <tr><td class="sp-time-col">17:45</td><td data-i18n="ag5">活動結束</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
-
-      <!-- 4. 南亞大型買主採購政策說明會專區 -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 cursor-pointer bg-slate-50/70 hover:bg-slate-50 transition" onclick="toggleSeminar()">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="seminarBadge" class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">年度新增亮點</span>
-              <h2 id="seminarTitleDisplay" class="text-lg font-bold text-slate-900">南亞大型買主採購政策說明會</h2>
-            </div>
-            <div class="text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
-              <span>📅 <span id="seminarDateDisplay">2027年5月28日（五）</span></span>
-              <span>⏰ <span id="seminarTimeDisplay">13:30 - 17:45</span></span>
-              <span>📍 <span id="seminarLocationDisplay">台北世貿一館展覽大樓 2樓 A+ 會議室</span></span>
-            </div>
-          </div>
-          <button type="button" id="seminarToggleBtn" class="text-sm font-medium text-indigo-700 hover:text-indigo-900">展開詳情 ▼</button>
-        </div>
-        <div id="seminarBody" class="hidden p-5 sm:p-6 border-t border-slate-100 space-y-4">
-          <p id="seminarDescDisplay" class="text-sm text-slate-700 leading-relaxed"></p>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
-              <thead class="bg-slate-100 text-slate-700">
-                <tr>
-                  <th id="thAgendaTime" class="px-4 py-2.5 text-left w-40">時間</th>
-                  <th id="thAgendaContent" class="px-4 py-2.5 text-left">活動內容</th>
-                </tr>
-              </thead>
-              <tbody id="seminarAgendaDisplay" class="divide-y divide-slate-200"></tbody>
-            </table>
-          </div>
-          <div id="seminarBtnWrap" class="hidden pt-1">
-            <a id="seminarRegisterBtn" href="#" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
-              說明會報名／詳情 ↗
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. 互動式活動地點與交通導覽 -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-        <div>
-          <h2 id="mapSectionTitle" class="text-lg font-bold text-slate-900">活動地點與交通導覽</h2>
-          <p id="mapSectionDesc" class="text-xs text-slate-500">可直接在下方地圖縮放、拖曳，或點擊按鈕開啟 Google 地圖路線規劃</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div class="lg:col-span-7 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[300px]">
-            <iframe
-              title="Taipei World Trade Center Hall 1 Google Map"
-              src="https://maps.google.com/maps?q=台北市信義區信義路五段5號&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              width="100%" height="100%" style="border:0; min-height: 300px;"
-              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-
-          <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4">
-            <div class="space-y-4">
-              <div>
-                <div id="mapLabelVenue" class="text-xs font-bold text-blue-900 uppercase tracking-wider mb-1">會議地點</div>
-                <div id="mapVenueTitle" class="font-bold text-slate-900 text-base">台北世貿一館展覽大樓 2樓 1-5 會議室</div>
-                <div id="mapVenueAddr" class="text-sm text-slate-600 mt-1">台北市信義區信義路五段5號</div>
-              </div>
-              <div class="bg-white border border-red-200 rounded-xl p-4 space-y-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600"></span>
-                  <span id="mrtTitle" class="font-bold text-sm text-slate-900">台北捷運紅線（淡水信義線）</span>
-                </div>
-                <p id="mrtDesc" class="text-sm text-slate-700 leading-relaxed">
-                  搭乘至 <strong class="text-red-700">台北101/世貿站</strong>，由 <strong class="text-red-700">1 號出口</strong>出站，旁即為台北世貿一館展覽大樓。
-                </p>
-              </div>
-              <div id="mapTip" class="text-xs text-slate-500 leading-relaxed">
-                💡 溫馨提醒：進入世貿一館展覽大樓後，請搭乘電梯或手扶梯前往 <strong>2 樓</strong>，依現場指標前往 <strong>1-5 會議室</strong>（下午場大型買主採購政策說明會於 <strong>A+ 會議室</strong>舉行）。
-              </div>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2 pt-2">
-              <a id="mapNavBtn" href="https://www.google.com/maps/dir/?api=1&destination=台北市信義區信義路五段5號+台北世貿一館"
-                 target="_blank" rel="noopener noreferrer"
-                 class="flex-1 inline-flex items-center justify-center gap-1.5 bg-blue-900 hover:bg-blue-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">
-                📍 在 Google 地圖開啟導航 ↗
-              </a>
-              <button id="copyAddrBtn" type="button" onclick="copyAddress()"
-                      class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-sm px-4 py-2.5 rounded-xl transition">
-                📋 複製地址
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </section>
-  </main>
+
+    <!-- 6. 活動地點與 Google Map 交通導覽 -->
+    <section class="sp-section">
+      <div class="sp-section-head">
+        <div>
+          <h2 class="sp-section-title" data-i18n="venueSecTitle">📍 活動地點與交通導覽</h2>
+          <p class="sp-section-desc" data-i18n="venueSecDesc">台北世貿一館展覽大樓 2樓（台北市信義區信義路五段5號）</p>
+        </div>
+      </div>
+
+      <div class="sp-venue-grid">
+        <div class="sp-map-frame">
+          <iframe
+            id="spVenueMap"
+            title="TWTC Google Map"
+            src="https://maps.google.com/maps?q=台北市信義區信義路五段5號&hl=zh-TW&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="sp-venue-info">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <div style="font-size:11px; font-weight:800; color:#0284c7; letter-spacing:0.06em;">VENUE</div>
+              <div style="font-size:16px; font-weight:800; color:#0b1f3a;" data-i18n="venueName">台北世貿一館展覽大樓 2樓 1-5 會議室</div>
+              <div style="font-size:13.5px; color:#475569; margin-top:2px;" data-i18n="venueAddr">台北市信義區信義路五段5號</div>
+            </div>
+
+            <div class="sp-mrt-card" data-i18n-html="mrtInfo">
+              <div style="font-weight:700; color:#b91c1c; margin-bottom:4px;">● 台北捷運紅線（淡水信義線）</div>
+              搭乘至 <strong>台北101/世貿站</strong>，由 <strong>1 號出口</strong>出站，旁即為台北世貿一館展覽大樓。
+            </div>
+
+            <div style="font-size:12.5px; color:#64748b;" data-i18n-html="flowNote">
+              💡 <strong>動線提醒：</strong>進入大樓後請搭乘電梯或手扶梯至 <strong>2 樓</strong>，一對一洽談會於 <strong>1-5 會議室</strong>舉行；下午場大型買主採購政策說明會於 <strong>A+ 會議室</strong>舉行。
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=台北市信義區信義路五段5號+台北世貿一館" target="_blank" rel="noopener noreferrer" class="sp-btn sp-btn-navy" style="flex:1; font-size:13px;" data-i18n="navBtn">
+              在 Google 地圖開啟導航 ↗
+            </a>
+            <button type="button" id="spCopyBtn" class="sp-btn sp-btn-outline" style="font-size:13px;" data-i18n="copyBtn">
+              📋 複製地址
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="spLightbox" class="sp-lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="sp-lightbox-inner">
+      <img id="spLightboxImg" src="" alt="" />
+      <div class="sp-lightbox-bar">
+        <span id="spLightboxCaption"></span>
+        <span style="display:flex;gap:14px;align-items:center;">
+          <a id="spLightboxRaw" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openRaw">開新分頁看原圖 ↗</a>
+          <button type="button" id="spLightboxClose" style="background:#ffffff;color:#0f172a;border:none;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;" data-i18n="closeBtn">關閉</button>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="sp-toast" id="spToast">已複製活動地址！</div>
 
   <script>
-    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3veIWfckkg1nhkdL7hhRGNsclHlbIHeIgdc12UiDCI44TLE3jXvd3eEfVQ2fbAg/pub?gid=1768771662&single=true&output=csv";
-    const REGISTER_URL = "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e";
-    const SEMINAR_REGISTER_URL = "";
+    (function () {
+      const root = document.getElementById("sabd-portal");
+      if (!root) return;
 
-    // ★ 在此填入參加「採購政策說明會」的 3 家指標性買主名稱（不改 CSV 欄位）
-    const KEYNOTE_BUYERS = [
-      "買主A公司名稱",
-      "買主B公司名稱",
-      "買主C公司名稱"
-    ];
-
-    let currentLang = "zh";
-    let seminarCollapsed = true;
-    let onlyKeynote = false;
-    let hasSearched = false;
-    let sheetStatus = "idle";
-    let buyers = [];
-
-    const normKeynote = (s) => String(s || "").toLowerCase().replace(/[\s ]+/g, "").replace(/[.,()（）\-_/&]/g, "");
-    const KEYNOTE_SET = new Set(KEYNOTE_BUYERS.map(normKeynote).filter(Boolean));
-
-    function isKeynoteBuyer(b) {
-      if (!b) return false;
-      if (KEYNOTE_SET.has(normKeynote(b.name || b.company || ""))) return true;
-      return /指標性|說明會|keynote/i.test(String(b.note || b.remark || ""));
-    }
-
-    function toggleKeynoteOnly() {
-      onlyKeynote = !onlyKeynote;
-      const btn = document.getElementById("btnKeynoteOnly");
-      if (btn) btn.classList.toggle("is-active", onlyKeynote);
-      renderFrontTable();
-    }
-
-    const I18N = {
-      zh: {
-        pageTitle: "2027年全球商機鏈結總動員─南亞場｜買主智慧媒合系統",
-        navTitle: "2027年全球商機鏈結總動員─南亞場",
-        navSubtitle: "買主智慧媒合與採購明細查詢平台",
-        eventBadge: "一對一採購洽談會",
-        noticeInline: "※ 本站僅供查詢媒合，正式報名請至採洽易",
-        eventTitle: "2027年全球商機鏈結總動員─南亞場",
-        eventDate: "2027年5月28日（五）",
-        eventTime: "10:00 - 17:30",
-        eventLocation: "台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)",
-        eventRegisterBtn: "前往採洽易報名 ↗",
-        seminarBadge: "年度新增亮點",
-        seminarTitle: "南亞大型買主採購政策說明會",
-        seminarDate: "2027年5月28日（五）",
-        seminarTime: "13:30 - 17:45",
-        seminarLocation: "台北世貿一館展覽大樓 2樓 A+ 會議室",
-        seminarDesc: "會前依買主採購需求事先篩選並媒合適合之臺灣業者；說明會當日僅開放已取得專場洽談資格之業者參加。現場邀請 3 名南亞地區指標性買主，說明其公司採購政策與供應商條件，並接續辦理專場採購洽談會。",
-        seminarToggleOpen: "展開詳情 ▼",
-        seminarToggleClose: "收合詳情 ▲",
-        seminarBtn: "說明會報名／詳情 ↗",
-        thAgendaTime: "時間",
-        thAgendaContent: "活動內容",
-        agenda: [
-          { time: "13:30-14:00", content: "報到" },
-          { time: "14:00-14:45", content: "買主採購政策說明會（共3名買主演講，每名買主演講時間15分鐘）" },
-          { time: "14:45-17:25", content: "專場採購洽談，每場20分鐘（每名買主共9場洽談）" },
-          { time: "17:25-17:45", content: "名片交換" },
-          { time: "17:45", content: "活動結束" }
-        ],
-        matchFormTitle: "智慧媒合推薦",
-        matchFormDesc: "輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的南亞買主。",
-        precisionNote: "💡 填寫精準的產品關鍵字（以逗號或空白分隔），媒合結果會更準確。",
-        lblSupplierName: "貴司名稱（選填）",
-        phSupplierName: "例如：台灣精機股份有限公司",
-        lblSupplierProducts: "產品服務 / 主力品項（中英文皆可） *",
-        phSupplierProducts: "例如：CNC車床、五軸加工機、扣件、螺絲、電動車控制器、智慧醫療設備...",
-        matchBtn: "🔍 開始智慧媒合",
-        matchResultsTitle: "媒合推薦結果",
-        badgeIdle: "尚未媒合",
-        badgeFound: (n) => `找到 ${n} 家相關買主`,
-        matchIdleHtml: '請在左側輸入貴司主力產品並點擊「開始智慧媒合」，<br>所有相關買主將在此完整列出。',
-        matchEmptyHtml: '目前未比對到相關買主，建議改以核心品項或中英文關鍵字查詢。',
-        toastInputRequired: "請先輸入貴司的產品服務或主力品項",
-        toastCopied: "已複製地址！",
-        allBuyersTitle: "所有買主一覽表",
-        allBuyersDesc: "可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料",
-        buyerTotalBadge: (active) => `共 ${active} 家`,
-        buyerFilteredBadge: (shown, total) => `顯示 ${shown} / ${total} 家`,
-        phSearch: "搜尋公司、品項、會議室...",
-        optAllIndustries: "所有產業類別",
-        thMeetingMode: "洽談方式", thRoom: "會議室", thTableNo: "桌號", thName: "買主公司名稱",
-        thCountry: "買主國家", thIndustry: "買主產業類別", thWebsite: "買主網站",
-        thItemsZh: "買主採購品項(中文)", thItemsEn: "買主採購品項(英文)", thRegister: "採洽易報名網址",
-        btnWebsite: "網站 ↗", btnRegisterShort: "報名 ↗", btnBuyerWebsite: "買主網站 ↗", btnBuyerRegister: "前往採洽易報名 ↗",
-        recTag: (i) => `推薦 #${i}`, lblItemsZh: "採購品項(中文)：", lblItemsEn: "採購品項(英文)：",
-        keynoteBadgeText: "★ 說明會指標買主",
-        keynoteOnlyBtn: (n) => `★ 僅看說明會指標買主 (${n})`,
-        sheetLoadingBanner: "⏳ 正在同步最新買主名單，請稍候...",
-        sheetErrorKeepBanner: "⚠️ 試算表暫時無法連線，目前已先保留先前載入的買主名單供查詢。",
-        sheetErrorEmptyBanner: "⚠️ 買主名單目前暫時無法讀取，您仍可先至採洽易查看活動詳情。",
-        tableLoadingHtml: `<tr><td colspan="10" class="px-4 py-12 text-center text-slate-500">買主資料載入中...</td></tr>`,
-        tableNoResult: "查無符合條件的買主",
-        mapSectionTitle: "活動地點與交通導覽", mapSectionDesc: "可直接在下方地圖縮放、拖曳，或點擊按鈕開啟 Google 地圖路線規劃",
-        mapLabelVenue: "會議地點", mapVenueTitle: "台北世貿一館展覽大樓 2樓 1-5 會議室", mapVenueAddr: "台北市信義區信義路五段5號",
-        mrtTitle: "台北捷運紅線（淡水信義線）",
-        mrtDesc: '搭乘至 <strong class="text-red-700">台北101/世貿站</strong>，由 <strong class="text-red-700">1 號出口</strong>出站，旁即為台北世貿一館展覽大樓。',
-        mapTip: '💡 溫馨提醒：進入世貿一館展覽大樓後，請搭乘電梯或手扶梯前往 <strong>2 樓</strong>，依現場指標前往 <strong>1-5 會議室</strong>（下午場大型買主採購政策說明會於 <strong>A+ 會議室</strong>舉行）。',
-        mapNavBtn: "📍 在 Google 地圖開啟導航 ↗", copyAddrBtn: "📋 複製地址",
-        copyAddrValue: "台北市信義區信義路五段5號（台北世貿一館展覽大樓 2樓 1-5 會議室）"
-      },
-      en: {
-        pageTitle: "2027 South Asia Business Day | Smart Buyer Matching",
-        navTitle: "2027 South Asia Business Day",
-        navSubtitle: "Smart Buyer Matching & Procurement Inquiry Platform",
-        eventBadge: "1-on-1 Sourcing Meetings",
-        noticeInline: "* Reference only — please register officially on iSourcing",
-        eventTitle: "2027 South Asia Business Day",
-        eventDate: "Friday, May 28, 2027", eventTime: "10:00 - 17:30 (TST)",
-        eventLocation: "Room 1-5, 2F, TWTC Exhibition Hall 1 (No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City)",
-        eventRegisterBtn: "Register on iSourcing ↗",
-        seminarBadge: "New Highlight", seminarTitle: "South Asia Major Buyers Procurement Policy Seminar",
-        seminarDate: "Friday, May 28, 2027", seminarTime: "13:30 - 17:45 (TST)",
-        seminarLocation: "Room A+, 2F, TWTC Exhibition Hall 1",
-        seminarDesc: "Taiwanese suppliers are pre-screened and matched prior to the event. Only qualified suppliers may attend. Three keynote South Asian buyers will present their procurement policies, followed by 1-on-1 sessions.",
-        seminarToggleOpen: "Show Details ▼", seminarToggleClose: "Hide Details ▲", seminarBtn: "Seminar Registration / Details ↗",
-        thAgendaTime: "Time", thAgendaContent: "Program",
-        agenda: [
-          { time: "13:30-14:00", content: "Registration" },
-          { time: "14:00-14:45", content: "Procurement Policy Briefing (3 buyers, 15 mins each)" },
-          { time: "14:45-17:25", content: "Dedicated 1-on-1 Sourcing Meetings (20 mins/session, 9 sessions per buyer)" },
-          { time: "17:25-17:45", content: "Networking & Business Card Exchange" },
-          { time: "17:45", content: "End of Event" }
-        ],
-        matchFormTitle: "Smart Buyer Matching",
-        matchFormDesc: "Enter your products (ZH/EN with synonym expansion & fuzzy matching) to list relevant buyers.",
-        precisionNote: "💡 Use precise product keywords separated by commas or spaces.",
-        lblSupplierName: "Company Name (Optional)", phSupplierName: "e.g., Taiwan Precision Machinery Co., Ltd.",
-        lblSupplierProducts: "Products / Core Items (ZH or EN) *",
-        phSupplierProducts: "e.g., CNC lathe, 5-axis machining center, fasteners, EV controller...",
-        matchBtn: "🔍 Start Smart Matching", matchResultsTitle: "Matching Results",
-        badgeIdle: "Not matched yet", badgeFound: (n) => `${n} relevant buyer(s) found`,
-        matchIdleHtml: 'Enter your company products on the left and click "Start Smart Matching".',
-        matchEmptyHtml: 'No matching buyers found. Try broader product keywords.',
-        toastInputRequired: "Please enter your products or core keywords first.", toastCopied: "Address copied!",
-        allBuyersTitle: "All Buyers Directory", allBuyersDesc: "Scroll vertically and horizontally to browse buyers.",
-        buyerTotalBadge: (active) => `${active} Buyers`, buyerFilteredBadge: (shown, total) => `Showing ${shown} / ${total}`,
-        phSearch: "Search company, items, room...", optAllIndustries: "All Industries",
-        thMeetingMode: "Format", thRoom: "Room", thTableNo: "Table No.", thName: "Buyer Company",
-        thCountry: "Country", thIndustry: "Industry", thWebsite: "Website",
-        thItemsZh: "Items (ZH)", thItemsEn: "Items (EN)", thRegister: "iSourcing Link",
-        btnWebsite: "Website ↗", btnRegisterShort: "Apply ↗", btnBuyerWebsite: "Buyer Website ↗", btnBuyerRegister: "Apply on iSourcing ↗",
-        recTag: (i) => `Match #${i}`, lblItemsZh: "Items (ZH): ", lblItemsEn: "Items (EN): ",
-        keynoteBadgeText: "★ Keynote Buyer",
-        keynoteOnlyBtn: (n) => `★ Keynote Buyers Only (${n})`,
-        sheetLoadingBanner: "⏳ Syncing latest buyer list...",
-        sheetErrorKeepBanner: "⚠️ Unable to refresh from spreadsheet. Showing cached buyer list.",
-        sheetErrorEmptyBanner: "⚠️ Buyer list could not be loaded. Please check iSourcing.",
-        tableLoadingHtml: `<tr><td colspan="10" class="px-4 py-12 text-center text-slate-500">Loading buyer data...</td></tr>`,
-        tableNoResult: "No buyers match your filters.",
-        mapSectionTitle: "Venue & Transportation Guide", mapSectionDesc: "Zoom or pan the map below, or open directions in Google Maps.",
-        mapLabelVenue: "Venue", mapVenueTitle: "Room 1-5, 2F, TWTC Exhibition Hall 1", mapVenueAddr: "No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City",
-        mrtTitle: "Taipei MRT Red Line (Tamsui-Xinyi Line)",
-        mrtDesc: 'Take MRT to <strong class="text-red-700">Taipei 101/World Trade Center Station</strong>, <strong class="text-red-700">Exit 1</strong>.',
-        mapTip: '💡 Take the elevator/escalator to <strong>2F</strong> for <strong>Room 1-5</strong> (Seminar in <strong>Room A+</strong>).',
-        mapNavBtn: "📍 Open Directions in Google Maps ↗", copyAddrBtn: "📋 Copy Address",
-        copyAddrValue: "No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City (Room 1-5, 2F, TWTC Exhibition Hall 1)"
-      }
-    };
-
-    // 內部檢索同義詞與產品定義（保留工具機/CNC/五軸/磨床/沖床/放電加工等完整群組）
-    const SYNONYM_GROUPS = [
-      [
-        "工具機", "machine tool", "machine tools", "cnc 機械", "cnc", "computer numerical control",
-        "車床", "lathe", "cnc lathe", "turning center", "臥式車床", "horizontal lathe", "立式車床", "vertical lathe", "vtl",
-        "走心式車床", "swiss-type lathe", "swiss lathe", "sliding headstock lathe",
-        "銑床", "milling machine", "cnc milling", "立式銑床", "vertical milling machine", "臥式銑床", "horizontal milling machine", "龍門銑床", "bridge mill", "gantry milling machine",
-        "加工中心機", "machining center", "cnc machining center",
-        "三軸加工中心機", "3-axis machining center", "五軸加工中心機", "5-axis machining center", "five-axis machining center",
-        "立式加工中心機", "vmc", "vertical machining center", "臥式加工中心機", "hmc", "horizontal machining center",
-        "五面加工機", "five-face machining machine", "5-face machining",
-        "鑽床", "drilling machine", "drill press", "台鑽", "bench drill", "立鑽", "upright drill", "搖臂鑽床", "radial drilling machine",
-        "多軸攻牙機", "multi-spindle tapping machine", "tapping machine", "多軸鑽孔機", "multi-spindle drilling machine",
-        "鏜床", "boring machine", "horizontal boring mill", "jig borer",
-        "磨床", "grinding machine", "grinder", "平面磨床", "surface grinder",
-        "外圓磨床", "cylindrical grinder", "od grinder", "內圓磨床", "internal grinder", "id grinder",
-        "無心磨床", "centerless grinder", "成型磨床", "profile grinder", "form grinder",
-        "鉋床", "planing machine", "planer", "龍門鉋床", "double column planer", "牛頭鉋床", "shaper", "shaping machine",
-        "拉床", "broaching machine", "broach",
-        "鋸床", "sawing machine", "metal saw", "帶鋸機", "band saw", "bandsaw", "圓鋸機", "circular saw",
-        "齒輪加工機", "gear cutting machine", "gear machine", "滾齒機", "gear hobbing machine", "hobber",
-        "插齒機", "gear shaping machine", "shaper cutter", "剃齒機", "gear shaving machine", "磨齒機", "gear grinding machine",
-        "沖床", "press", "punch press", "機械式沖床", "mechanical press", "油壓式沖床", "hydraulic press",
-        "伺服沖床", "servo press", "折床", "press brake", "bending machine", "剪床", "shearing machine", "shear",
-        "鍛造機", "forging machine", "forge", "熱鍛機", "hot forging press", "冷鍛機", "cold forging machine", "cold header",
-        "恆溫鍛造油壓機", "isothermal forging hydraulic press", "抽線機", "wire drawing machine", "軋延機", "rolling mill", "滾壓機", "thread rolling machine",
-        "放電加工機", "edm", "electrical discharge machining", "雕模放電加工機", "die sinking edm", "sinker edm",
-        "細孔放電加工機", "hole drilling edm", "small hole edm", "線切割機", "wire edm", "wire cut edm",
-        "慢走絲線切割機", "submerged wire edm", "快走絲線切割機", "high-speed wire edm",
-        "雷射切割機", "laser cutting machine", "fiber laser cutter", "雷射加工機", "laser processing machine", "laser machining",
-        "水刀切割機", "waterjet cutting machine", "water jet", "電漿切割機", "plasma cutting machine",
-        "超音波加工機", "ultrasonic machining", "usm", "金屬 3d 列印機", "metal 3d printer", "additive manufacturing", "slm", "dmls",
-        "車銑複合機", "mill-turn center", "turn-mill center", "磨削中心", "grinding center",
-        "專用機", "special purpose machine", "spm", "交鑰匙產線", "turnkey line", "turnkey production line",
-        "cnc 控制器", "cnc controller", "numerical controller",
-        "主軸", "spindle", "內藏式主軸", "built-in spindle", "皮帶式主軸", "belt-driven spindle",
-        "直結式主軸", "direct-drive spindle", "氣靜壓主軸", "aerostatic spindle", "air bearing spindle", "電主軸", "motorized spindle", "主軸馬達", "spindle motor",
-        "刀庫", "tool magazine", "自動換刀系統", "atc", "automatic tool changer",
-        "滾珠螺桿", "ball screw", "線性滑軌", "linear guide", "linear motion guide"
-      ]
-    ];
-
-    function t() { return I18N[currentLang] || I18N.zh; }
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
-    }
-    function copyAddress() {
-      const addr = t().copyAddrValue;
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).catch(() => {});
-      showToast(t().toastCopied);
-    }
-    function toggleSeminar() {
-      seminarCollapsed = !seminarCollapsed;
-      renderSeminar();
-    }
-    function renderSeminar() {
-      const lang = t();
-      document.getElementById("seminarBadge").textContent = lang.seminarBadge;
-      document.getElementById("seminarTitleDisplay").textContent = lang.seminarTitle;
-      document.getElementById("seminarDateDisplay").textContent = lang.seminarDate;
-      document.getElementById("seminarTimeDisplay").textContent = lang.seminarTime;
-      document.getElementById("seminarLocationDisplay").textContent = lang.seminarLocation;
-      document.getElementById("seminarDescDisplay").textContent = lang.seminarDesc;
-      document.getElementById("thAgendaTime").textContent = lang.thAgendaTime;
-      document.getElementById("thAgendaContent").textContent = lang.thAgendaContent;
-      document.getElementById("seminarAgendaDisplay").innerHTML = lang.agenda.map(item =>
-        `<tr><td class="px-4 py-2.5 font-mono text-xs text-slate-600 whitespace-nowrap">${escapeHtml(item.time)}</td><td class="px-4 py-2.5 text-slate-800">${escapeHtml(item.content)}</td></tr>`
-      ).join("");
-      const wrap = document.getElementById("seminarBtnWrap");
-      const btn = document.getElementById("seminarRegisterBtn");
-      if (SEMINAR_REGISTER_URL) {
-        btn.href = SEMINAR_REGISTER_URL;
-        btn.textContent = lang.seminarBtn;
-        wrap.classList.remove("hidden");
-      } else {
-        wrap.classList.add("hidden");
-      }
-      const body = document.getElementById("seminarBody");
-      const toggleBtn = document.getElementById("seminarToggleBtn");
-      if (seminarCollapsed) { body.classList.add("hidden"); toggleBtn.textContent = lang.seminarToggleOpen; }
-      else { body.classList.remove("hidden"); toggleBtn.textContent = lang.seminarToggleClose; }
-    }
-
-    function setLanguage(lang) {
-      currentLang = (lang === "en") ? "en" : "zh";
-      document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hant";
-      const d = t();
-      document.title = d.pageTitle;
-      document.getElementById("btnLangZh").className = (currentLang === "zh" ? "lang-active" : "lang-inactive") + " px-2.5 py-1 rounded-md text-xs font-semibold transition";
-      document.getElementById("btnLangEn").className = (currentLang === "en" ? "lang-active" : "lang-inactive") + " px-2.5 py-1 rounded-md text-xs font-semibold transition";
-      ["navTitle","navSubtitle","eventBadge","noticeInline","eventTitleDisplay","eventDateDisplay","eventTimeDisplay","eventLocationDisplay","eventRegisterBtn",
-       "matchFormTitle","matchFormDesc","precisionNote","lblSupplierName","lblSupplierProducts","matchBtn","matchResultsTitle",
-       "allBuyersTitle","allBuyersDesc","thMeetingMode","thRoom","thTableNo","thName","thCountry","thIndustry","thWebsite",
-       "thItemsZh","thItemsEn","thRegister","mapSectionTitle","mapSectionDesc","mapLabelVenue","mapVenueTitle","mapVenueAddr",
-       "mrtTitle","mapNavBtn","copyAddrBtn"].forEach(id => {
-        const keyMap = { eventTitleDisplay:"eventTitle", eventDateDisplay:"eventDate", eventTimeDisplay:"eventTime", eventLocationDisplay:"eventLocation", mapNavBtn:"mapNavBtn", copyAddrBtn:"copyAddrBtn" };
-        const el = document.getElementById(id);
-        if (el) el.textContent = d[keyMap[id] || id];
-      });
-      document.getElementById("supplierName").placeholder = d.phSupplierName;
-      document.getElementById("supplierProducts").placeholder = d.phSupplierProducts;
-      document.getElementById("frontSearch").placeholder = d.phSearch;
-      document.getElementById("mrtDesc").innerHTML = d.mrtDesc;
-      document.getElementById("mapTip").innerHTML = d.mapTip;
-      renderSeminar();
-      populateIndustryFilter();
-      updateSheetBanner();
-      renderFrontTable();
-      if (hasSearched) runMatching();
-      else {
-        document.getElementById("matchCountBadge").textContent = d.badgeIdle;
-        document.getElementById("matchResults").innerHTML = `<div class="text-center py-12 text-slate-400 text-sm border border-dashed border-slate-200 rounded-xl">${d.matchIdleHtml}</div>`;
-      }
-    }
-
-    function updateSheetBanner() {
-      const banner = document.getElementById("sheetStatusBanner");
-      const d = t();
-      banner.className = "rounded-xl px-4 py-2.5 text-xs border";
-      if (sheetStatus === "loading") {
-        banner.classList.add("bg-blue-50", "border-blue-200", "text-blue-800");
-        banner.textContent = d.sheetLoadingBanner;
-        banner.classList.remove("hidden");
-      } else if (sheetStatus === "error") {
-        banner.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
-        banner.textContent = buyers.length > 0 ? d.sheetErrorKeepBanner : d.sheetErrorEmptyBanner;
-        banner.classList.remove("hidden");
-      } else {
-        banner.classList.add("hidden");
-      }
-    }
-
-    function parseCSV(text) {
-      const clean = String(text || "").replace(/^\uFEFF/, "");
-      if (/<!doctype html|<html[\s>]/i.test(clean)) return [];
-      const rows = []; let row = [], cur = "", inQ = false;
-      for (let i = 0; i < clean.length; i++) {
-        const ch = clean[i], nx = clean[i + 1];
-        if (inQ) {
-          if (ch === '"' && nx === '"') { cur += '"'; i++; }
-          else if (ch === '"') inQ = false;
-          else cur += ch;
-        } else {
-          if (ch === '"') inQ = true;
-          else if (ch === ",") { row.push(cur); cur = ""; }
-          else if (ch === "\r" && nx === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; i++; }
-          else if (ch === "\n" || ch === "\r") { row.push(cur); rows.push(row); row = []; cur = ""; }
-          else cur += ch;
+      const I18N = {
+        zh: {
+          heroTitle: "2027年全球商機鏈結總動員<br>─ 南亞場",
+          heroSub: "匯聚<strong>印度、孟加拉、巴基斯坦、斯里蘭卡、尼泊爾、不丹</strong>六大市場買主，提供一對一採購洽談與大型買主採購政策說明會。",
+          metaDate: "📅 2027年5月28日（五）",
+          metaTime: "⏰ 10:00 - 17:30",
+          metaVenue: "📍 台北世貿一館 2樓 1-5 會議室",
+          ctaRegister: "前往採洽易報名 ↗",
+          ctaMatch: "🔍 開啟買主智慧媒合平台 ↗",
+          mapHeader: "南亞六國 ⇄ 臺灣 互動航線",
+          mapAll: "南亞六國",
+          tab6: "6國", tabAll: "全部",
+          cIN: "印度", cBD: "孟加拉", cPK: "巴基斯坦", cLK: "斯里蘭卡", cNP: "尼泊爾", cBT: "不丹", cTW: "臺灣 TW",
+          step1Badge: "STEP 1｜先查買主",
+          step1Title: "智慧媒合與買主查詢平台",
+          step1Desc: "輸入貴司中英文產品關鍵字（支援同義詞與拼字容錯），立即篩選出最契合的南亞買主與採購品項明細。",
+          step1Btn: "🔍 前往智慧媒合平台 ↗",
+          step2Badge: "STEP 2｜正式報名",
+          step2Title: "採洽易 iSourcing 報名網頁",
+          step2Desc: "活動匯與智慧媒合平台僅供資訊查詢與媒合參考，所有一對一採購洽談場次之正式報名均以採洽易系統為準。",
+          step2Btn: "📝 前往採洽易正式報名 ↗",
+          galleryTitle: "📸 活動現場實況（2025 South Asia Business Day）",
+          galleryDesc: "歷屆南亞商機日一對一採購洽談桌次安排與現場交流實景，點選照片可檢視大圖",
+          photo1Cap: "2025南亞商機日一對一採購洽談會場全景",
+          photo2Cap: "2025臺灣廠商與南亞買主現場洽談實況",
+          photo3Cap: "採購洽談會除了實體洽談以外，現在也提供設備供我國廠商與買主線上洽談",
+          photo1Fig: "<strong>一對一洽談會場：</strong>分桌編號對接，買主與廠商面對面交流",
+          photo2Fig: "<strong>現場商務對談：</strong>攜帶型錄與樣品進行產品規格與報價討論",
+          photo3Fig: "<strong>線上視訊洽談：</strong>採購洽談會除了實體洽談以外，現在也提供設備供我國廠商與買主線上洽談",
+          openBig: "開大圖 ↗",
+          dashTitle: "📊 買主名單即時儀表板",
+          dashDesc: "透過 GitHub Pages 同源同步 Google 試算表，降低母站跨域與腳本過濾風險",
+          dashNote: "",
+          dashOpen: "獨立視窗開啟 ↗",
+          semTitle: "🎤 南亞大型買主採購政策說明會",
+          semDesc: "2027年5月28日（五）13:30 - 17:45 ｜ 台北世貿一館展覽大樓 2樓 A+ 會議室",
+          semBadge: "年度新增亮點",
+          ruleTitle: "參加資格與相關規定",
+          ruleList: "<li><strong>買主規格：</strong>現場邀請 <strong>3 名</strong>南亞地區<strong>指標性買主</strong>，說明其採購政策與供應商條件。</li><li><strong>事前篩選制：</strong>會前依買主採購需求事先篩選並媒合適合之臺灣業者。</li><li><strong>入場限制：</strong>說明會當日<strong>僅開放已取得專場洽談資格之業者參加</strong>，恕不開放現場臨時報名。</li><li><strong>洽談安排：</strong>政策簡報後接續辦理專場一對一採購洽談，每場 20 分鐘（每名買主共 9 場洽談）。</li>",
+          ruleBtn: "查詢買主採購品項 ↗",
+          thTime: "時間", thContent: "活動內容",
+          ag1: "報到",
+          ag2: "買主採購政策說明會（共 3 名買主演講，每名買主演講時間 15 分鐘）",
+          ag3: "專場採購洽談，每場 20 分鐘（每名買主共 9 場洽談）",
+          ag4: "名片交換",
+          ag5: "活動結束",
+          venueSecTitle: "📍 活動地點與交通導覽",
+          venueSecDesc: "台北世貿一館展覽大樓 2樓（台北市信義區信義路五段5號）",
+          venueName: "台北世貿一館展覽大樓 2樓 1-5 會議室",
+          venueAddr: "台北市信義區信義路五段5號",
+          mrtInfo: "<div style=\"font-weight:700; color:#b91c1c; margin-bottom:4px;\">● 台北捷運紅線（淡水信義線）</div>搭乘至 <strong>台北101/世貿站</strong>，由 <strong>1 號出口</strong>出站，旁即為台北世貿一館展覽大樓。",
+          flowNote: "💡 <strong>動線提醒：</strong>進入大樓後請搭乘電梯或手扶梯至 <strong>2 樓</strong>，一對一洽談會於 <strong>1-5 會議室</strong>舉行；下午場大型買主採購政策說明會於 <strong>A+ 會議室</strong>舉行。",
+          navBtn: "在 Google 地圖開啟導航 ↗",
+          copyBtn: "📋 複製地址",
+          copiedToast: "已複製活動地址！",
+          copyText: "台北市信義區信義路五段5號（台北世貿一館展覽大樓 2樓 1-5 會議室）",
+          openRaw: "開新分頁看原圖 ↗",
+          closeBtn: "關閉",
+          mapUrl: "https://maps.google.com/maps?q=台北市信義區信義路五段5號&hl=zh-TW&t=&z=16&ie=UTF8&iwloc=&output=embed"
+        },
+        en: {
+          heroTitle: "2027 Global Business Link<br>─ South Asia Chapter",
+          heroSub: "Connecting buyers from <strong>India, Bangladesh, Pakistan, Sri Lanka, Nepal, and Bhutan</strong> through 1-on-1 sourcing meetings and a Buyer Procurement Policy Seminar.",
+          metaDate: "📅 May 28, 2027 (Fri)",
+          metaTime: "⏰ 10:00 - 17:30",
+          metaVenue: "📍 TWTC Exhibition Hall 1, 2F, Rooms 1-5",
+          ctaRegister: "Register on iSourcing ↗",
+          ctaMatch: "🔍 Buyer Matchmaking Portal ↗",
+          mapHeader: "South Asia (6 Markets) ⇄ Taiwan",
+          mapAll: "6 Markets",
+          tab6: "6", tabAll: "All",
+          cIN: "India", cBD: "Bangladesh", cPK: "Pakistan", cLK: "Sri Lanka", cNP: "Nepal", cBT: "Bhutan", cTW: "Taiwan",
+          step1Badge: "STEP 1 | Browse Buyers",
+          step1Title: "Smart Buyer Matchmaking Portal",
+          step1Desc: "Search by product keywords in English or Chinese (with synonym and typo tolerance) to filter matching South Asian buyers.",
+          step1Btn: "🔍 Open Matchmaking Portal ↗",
+          step2Badge: "STEP 2 | Official Registration",
+          step2Title: "Taiwantrade iSourcing Registration",
+          step2Desc: "Activity Hub and the matchmaking portal are for reference; official 1-on-1 meeting sign-ups are handled on iSourcing.",
+          step2Btn: "📝 Register on iSourcing ↗",
+          galleryTitle: "📸 Event Highlights (2025 South Asia Business Day)",
+          galleryDesc: "Past 1-on-1 sourcing table layouts and on-site exchanges. Click any photo to view larger.",
+          photo1Cap: "2025 South Asia Business Day - 1-on-1 sourcing floor overview",
+          photo2Cap: "2025 Taiwan suppliers and South Asian buyers in on-site negotiation",
+          photo3Cap: "In addition to in-person meetings, equipment is now available for online buyer-supplier sessions",
+          photo1Fig: "<strong>1-on-1 Floor:</strong> Numbered tables for face-to-face buyer-supplier meetings",
+          photo2Fig: "<strong>On-Site Talks:</strong> Reviewing catalogs, specs, and quotes with physical samples",
+          photo3Fig: "<strong>Hybrid Online Setup:</strong> Equipment is now provided for online meetings alongside in-person sessions",
+          openBig: "View ↗",
+          dashTitle: "📊 Live Buyer Dashboard",
+          dashDesc: "Synced via GitHub Pages to reduce cross-origin and script-filtering issues in the host portal.",
+          dashNote: "Note: The embedded buyer dashboard currently displays in Traditional Chinese.",
+          dashOpen: "Open in New Tab ↗",
+          semTitle: "🎤 South Asia Key Buyer Procurement Policy Seminar",
+          semDesc: "May 28, 2027 (Fri) 13:30 - 17:45 | TWTC Exhibition Hall 1, 2F, Room A+",
+          semBadge: "2027 Highlight",
+          ruleTitle: "Eligibility & Guidelines",
+          ruleList: "<li><strong>Buyer Lineup:</strong> Features <strong>3 flagship South Asian buyers</strong> presenting procurement policies and supplier criteria.</li><li><strong>Pre-Screening:</strong> Taiwan suppliers are shortlisted and matched prior to the event.</li><li><strong>Access Policy:</strong> Open <strong>only to companies granted dedicated meeting slots</strong>; no walk-in registration.</li><li><strong>Schedule:</strong> Followed by dedicated 1-on-1 sessions, 20 mins each (up to 9 sessions per buyer).</li>",
+          ruleBtn: "Search Buyer Items ↗",
+          thTime: "Time", thContent: "Agenda",
+          ag1: "Check-in",
+          ag2: "Procurement Policy Seminar (3 buyers, 15 mins each)",
+          ag3: "Dedicated 1-on-1 Sourcing Meetings (20 mins/slot, up to 9 slots/buyer)",
+          ag4: "Business Card Exchange",
+          ag5: "Adjourn",
+          venueSecTitle: "📍 Venue & Transportation",
+          venueSecDesc: "TWTC Exhibition Hall 1, 2F (No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei)",
+          venueName: "TWTC Exhibition Hall 1, 2F, Rooms 1-5",
+          venueAddr: "No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City",
+          mrtInfo: "<div style=\"font-weight:700; color:#b91c1c; margin-bottom:4px;\">● Taipei Metro Red Line (Tamsui-Xinyi Line)</div>Alight at <strong>Taipei 101/World Trade Center Station</strong>, Exit <strong>1</strong>, right next to TWTC.",
+          flowNote: "💡 <strong>Flow Note:</strong> Take the elevator or escalator to <strong>2F</strong>. Main 1-on-1 meetings are in <strong>Rooms 1-5</strong>; afternoon policy seminar & dedicated slots are in <strong>Room A+</strong>.",
+          navBtn: "Directions in Google Maps ↗",
+          copyBtn: "📋 Copy Address",
+          copiedToast: "Address copied!",
+          copyText: "No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City (TWTC 2F, Rooms 1-5)",
+          openRaw: "Open Original ↗",
+          closeBtn: "Close",
+          mapUrl: "https://maps.google.com/maps?q=Taipei+World+Trade+Center&hl=en&t=&z=16&ie=UTF8&iwloc=&output=embed"
         }
-      }
-      if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
-      return rows.filter(r => r.some(c => String(c || "").trim() !== ""));
-    }
+      };
 
-    function mapSheetRowsToBuyers(rows) {
-      if (!rows || rows.length < 2) return [];
-      const mapped = [];
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i];
-        const name = String(r[3] || "").trim();
-        if (!name) continue;
-        const status = String(r[10] || "").trim().toLowerCase();
-        if (status === "取消" || status === "cancel" || status === "cancelled") continue;
-        mapped.push({
-          id: "S" + i,
-          meetingMode: String(r[0] || "").trim(),
-          room: String(r[1] || "").trim(),
-          tableNo: String(r[2] || "").trim(),
-          name,
-          country: String(r[4] || "").trim(),
-          industry: String(r[5] || "").trim(),
-          website: String(r[6] || "").trim(),
-          itemsZh: String(r[7] || "").trim(),
-          itemsEn: String(r[8] || "").trim(),
-          registerUrl: String(r[9] || "").trim() || REGISTER_URL,
-          note: String(r[11] || "").trim()
+      let currentLang = "zh";
+      let currentCountry = "ALL";
+
+      function applyLang(lang) {
+        currentLang = I18N[lang] ? lang : "zh";
+        const dict = I18N[currentLang];
+
+        root.querySelectorAll(".sp-lang-btn").forEach(btn => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-lang") === currentLang);
         });
-      }
-      return mapped;
-    }
 
-    function populateIndustryFilter() {
-      const sel = document.getElementById("frontIndustryFilter");
-      const prev = sel.value;
-      const industries = [...new Set(buyers.map(b => b.industry).filter(Boolean))].sort((a,b) => a.localeCompare(b, "zh-Hant"));
-      sel.innerHTML = `<option value="">${escapeHtml(t().optAllIndustries)}</option>` +
-        industries.map(ind => `<option value="${escapeHtml(ind)}">${escapeHtml(ind)}</option>`).join("");
-      if (industries.includes(prev)) sel.value = prev;
-    }
+        root.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
 
-    function expandSynonyms(tokens) {
-      const expanded = new Set(tokens.map(s => s.toLowerCase()));
-      tokens.forEach(tok => {
-        const low = tok.toLowerCase();
-        SYNONYM_GROUPS.forEach(group => {
-          if (group.some(term => term.toLowerCase().includes(low) || low.includes(term.toLowerCase()))) {
-            group.forEach(term => expanded.add(term.toLowerCase()));
+        root.querySelectorAll("[data-i18n-html]").forEach(el => {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        const dashNote = root.querySelector("#spDashNote");
+        if (dashNote) {
+          if (dict.dashNote) {
+            dashNote.textContent = dict.dashNote;
+            dashNote.style.display = "block";
+          } else {
+            dashNote.style.display = "none";
           }
-        });
-      });
-      return [...expanded];
-    }
-
-    function levenshtein(a, b) {
-      if (Math.abs(a.length - b.length) > 2) return 3;
-      const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-      for (let i = 0; i <= a.length; i++) dp[i][0] = i;
-      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
-      for (let i = 1; i <= a.length; i++) {
-        for (let j = 1; j <= b.length; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
         }
-      }
-      return dp[a.length][b.length];
-    }
 
-    function runMatching() {
-      const raw = document.getElementById("supplierProducts").value.trim();
-      const d = t();
-      if (!raw) { showToast(d.toastInputRequired); return; }
-      hasSearched = true;
-      const rawTokens = raw.split(/[,，、\s/;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
-      const terms = expandSynonyms(rawTokens);
+        const badge = root.querySelector("#spMapBadge");
+        if (badge) {
+          badge.textContent = currentCountry === "ALL" ? dict.mapAll : (dict["c" + currentCountry] || dict.mapAll);
+        }
 
-      const scored = buyers.map(b => {
-        const hay = [b.name, b.industry, b.itemsZh, b.itemsEn, b.country, b.note].join(" ").toLowerCase();
-        const words = hay.split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean);
-        let score = 0;
-        const matched = [];
-        terms.forEach(term => {
-          if (hay.includes(term)) {
-            score += rawTokens.includes(term) ? 5 : 2;
-            if (matched.length < 6) matched.push(term);
-          } else if (term.length >= 4 && /^[a-z0-9]+$/.test(term)) {
-            if (words.some(w => Math.abs(w.length - term.length) <= 1 && levenshtein(w, term) <= 1)) {
-              score += 1;
-              if (matched.length < 6) matched.push(term);
+        const mapFrame = root.querySelector("#spVenueMap");
+        if (mapFrame && mapFrame.src !== dict.mapUrl) {
+          mapFrame.src = dict.mapUrl;
+        }
+
+        const dashFrame = root.querySelector("#spDashboardFrame");
+        if (dashFrame) {
+          const base = dashFrame.getAttribute("data-base-src");
+          if (base && dashFrame.src !== base) dashFrame.src = base;
+          try {
+            if (dashFrame.contentWindow) {
+              dashFrame.contentWindow.postMessage({ type: "sabd-lang", lang: currentLang }, "*");
             }
+          } catch (_) {}
+        }
+
+        try { localStorage.setItem("sabd_portal_lang", currentLang); } catch (_) {}
+      }
+
+      function selectCountry(code) {
+        currentCountry = code || "ALL";
+        const dict = I18N[currentLang] || I18N.zh;
+        root.querySelectorAll(".sp-ctab").forEach(btn => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-code") === currentCountry);
+        });
+        ["PK", "NP", "BT", "IN", "BD", "LK"].forEach(c => {
+          const arc = root.querySelector("#sp-arc-" + c);
+          const node = root.querySelector("#sp-node-" + c);
+          const land = root.querySelector("#sp-land-" + c);
+          if (!arc || !node) return;
+          if (currentCountry === "ALL") {
+            arc.classList.remove("is-active", "is-dim");
+            node.classList.remove("is-active");
+            if (land) land.classList.remove("is-active");
+          } else if (c === currentCountry) {
+            arc.classList.add("is-active");
+            arc.classList.remove("is-dim");
+            node.classList.add("is-active");
+            if (land) land.classList.add("is-active");
+          } else {
+            arc.classList.remove("is-active");
+            arc.classList.add("is-dim");
+            node.classList.remove("is-active");
+            if (land) land.classList.remove("is-active");
           }
         });
-        return { buyer: b, score, matched: [...new Set(matched)], isKeynote: isKeynoteBuyer(b) };
-      })
-      .filter(x => x.score > 0)
-      .sort((a, b) => (b.isKeynote ? 1 : 0) - (a.isKeynote ? 1 : 0) || b.score - a.score);
-
-      document.getElementById("matchCountBadge").textContent = d.badgeFound(scored.length);
-      const wrap = document.getElementById("matchResults");
-      if (!scored.length) {
-        wrap.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm border border-slate-200 rounded-xl">${d.matchEmptyHtml}</div>`;
-        return;
-      }
-      wrap.innerHTML = scored.map((item, idx) => {
-        const b = item.buyer;
-        const knBadge = item.isKeynote ? `<span class="keynote-badge ml-1">${escapeHtml(d.keynoteBadgeText)}</span>` : "";
-        return `
-          <div class="border ${item.isKeynote ? "border-amber-400 bg-amber-50/70" : "border-slate-200 bg-white"} rounded-xl p-4 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-bold text-slate-900 text-sm">${escapeHtml(b.name)}${knBadge}</div>
-              <span class="text-xs font-semibold bg-blue-50 text-blue-800 px-2.5 py-0.5 rounded-full">${escapeHtml(d.recTag(idx + 1))}</span>
-            </div>
-            <div class="text-xs text-slate-600">${escapeHtml(b.country)} · ${escapeHtml(b.industry)} · ${escapeHtml(b.meetingMode)}</div>
-            <div class="text-xs text-slate-700"><strong>${escapeHtml(d.lblItemsZh)}</strong>${escapeHtml(b.itemsZh || "—")}</div>
-            <div class="text-xs text-slate-700"><strong>${escapeHtml(d.lblItemsEn)}</strong>${escapeHtml(b.itemsEn || "—")}</div>
-            <div class="pt-1 flex flex-wrap gap-2">
-              <a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg">${escapeHtml(d.btnBuyerRegister)}</a>
-              ${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1.5 rounded-lg">${escapeHtml(d.btnBuyerWebsite)}</a>` : ""}
-            </div>
-          </div>`;
-      }).join("");
-    }
-
-    function renderFrontTable() {
-      const d = t();
-      const q = (document.getElementById("frontSearch").value || "").trim().toLowerCase();
-      const ind = document.getElementById("frontIndustryFilter").value;
-      const knTotal = buyers.filter(isKeynoteBuyer).length;
-      const knBtn = document.getElementById("btnKeynoteOnly");
-      if (knBtn) knBtn.innerHTML = d.keynoteOnlyBtn(knTotal);
-
-      if (sheetStatus === "loading" && buyers.length === 0) {
-        document.getElementById("frontBuyerTable").innerHTML = d.tableLoadingHtml;
-        return;
+        const badge = root.querySelector("#spMapBadge");
+        if (badge) {
+          badge.textContent = currentCountry === "ALL" ? dict.mapAll : (dict["c" + currentCountry] || dict.mapAll);
+        }
       }
 
-      const filtered = buyers
-        .filter(b => (!onlyKeynote || isKeynoteBuyer(b)))
-        .filter(b => (!ind || b.industry === ind))
-        .filter(b => {
-          if (!q) return true;
-          return [b.name, b.country, b.industry, b.room, b.tableNo, b.itemsZh, b.itemsEn, b.meetingMode, b.note]
-            .join(" ").toLowerCase().includes(q);
-        })
-        .sort((a, b) => (isKeynoteBuyer(b) ? 1 : 0) - (isKeynoteBuyer(a) ? 1 : 0));
+      const lightbox = root.querySelector("#spLightbox");
+      const lbImg = root.querySelector("#spLightboxImg");
+      const lbCaption = root.querySelector("#spLightboxCaption");
+      const lbRaw = root.querySelector("#spLightboxRaw");
+      const lbClose = root.querySelector("#spLightboxClose");
 
-      const badge = document.getElementById("buyerCountBadge");
-      badge.textContent = (q || ind || onlyKeynote) ? d.buyerFilteredBadge(filtered.length, buyers.length) : d.buyerTotalBadge(buyers.length);
-      badge.classList.remove("hidden");
-
-      const tbody = document.getElementById("frontBuyerTable");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-10 text-center text-slate-400">${escapeHtml(d.tableNoResult)}</td></tr>`;
-        return;
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove("is-open");
+        if (lbImg) lbImg.src = "";
       }
-      tbody.innerHTML = filtered.map(b => {
-        const isKn = isKeynoteBuyer(b);
-        return `
-          <tr class="${isKn ? "is-keynote-row" : "hover:bg-slate-50/70"}">
-            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.meetingMode || "—")}</td>
-            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.room || "—")}</td>
-            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.tableNo || "—")}</td>
-            <td class="px-4 py-3 border-b border-slate-100">
-              <div class="font-semibold text-slate-900">${escapeHtml(b.name)}</div>
-              ${isKn ? `<div><span class="keynote-badge" title="將出席 13:30–17:45 南亞大型買主採購政策說明會與專場洽談">${escapeHtml(d.keynoteBadgeText)}</span></div>` : ""}
-            </td>
-            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.country || "—")}</td>
-            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.industry || "—")}</td>
-            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-medium">${escapeHtml(d.btnWebsite)}</a>` : "—"}</td>
-            <td class="px-4 py-3 border-b border-slate-100 text-slate-700">${escapeHtml(b.itemsZh || "—")}</td>
-            <td class="px-4 py-3 border-b border-slate-100 text-slate-700">${escapeHtml(b.itemsEn || "—")}</td>
-            <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap"><a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg">${escapeHtml(d.btnRegisterShort)}</a></td>
-          </tr>`;
-      }).join("");
-    }
 
-    async function loadBuyersFromSheet() {
-      sheetStatus = "loading";
-      updateSheetBanner();
-      renderFrontTable();
+      root.addEventListener("click", function (e) {
+        const langBtn = e.target.closest(".sp-lang-btn");
+        if (langBtn) {
+          applyLang(langBtn.getAttribute("data-lang"));
+          return;
+        }
+        const tab = e.target.closest(".sp-ctab");
+        if (tab) {
+          selectCountry(tab.getAttribute("data-code") || "ALL");
+          return;
+        }
+        const node = e.target.closest(".sp-node[data-country]");
+        if (node) {
+          selectCountry(node.getAttribute("data-country") || "ALL");
+          return;
+        }
+        const photoLink = e.target.closest(".sp-photo-link");
+        if (photoLink && lightbox && lbImg) {
+          const full = photoLink.getAttribute("data-full") || photoLink.getAttribute("href");
+          const capKey = photoLink.getAttribute("data-caption-key");
+          const capText = (capKey && I18N[currentLang] && I18N[currentLang][capKey]) || "";
+          if (full) {
+            e.preventDefault();
+            lbImg.src = full;
+            lbImg.alt = capText;
+            if (lbCaption) lbCaption.textContent = capText;
+            if (lbRaw) lbRaw.href = full;
+            lightbox.classList.add("is-open");
+          }
+          return;
+        }
+        if (e.target === lightbox || e.target === lbClose) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      const copyBtn = root.querySelector("#spCopyBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const dict = I18N[currentLang] || I18N.zh;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(dict.copyText).catch(() => {});
+          }
+          const toast = root.querySelector("#spToast");
+          if (toast) {
+            toast.textContent = dict.copiedToast;
+            toast.style.display = "block";
+            setTimeout(() => { toast.style.display = "none"; }, 2500);
+          }
+        });
+      }
+
       try {
-        const sep = GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${GOOGLE_SHEET_CSV_URL}${sep}_cb=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = parseCSV(await res.text());
-        const mapped = mapSheetRowsToBuyers(rows);
-        if (!mapped.length) throw new Error("Empty rows");
-        buyers = mapped;
-        sheetStatus = "ok";
-      } catch (err) {
-        sheetStatus = "error";
-      }
-      updateSheetBanner();
-      populateIndustryFilter();
-      renderFrontTable();
-    }
-
-    setLanguage("zh");
-    loadBuyersFromSheet();
+        const saved = localStorage.getItem("sabd_portal_lang");
+        if (saved === "en" || saved === "zh") applyLang(saved);
+      } catch (_) {}
+    })();
   </script>
-</body>
-</html>
+</div>
