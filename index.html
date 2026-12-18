@@ -94,7 +94,6 @@
           </div>
         </div>
       </div>
-
       <!-- 2. 廠商智慧媒合區 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
@@ -128,7 +127,6 @@
           <div id="matchResults" class="space-y-3 max-h-[500px] overflow-y-auto pr-1"></div>
         </div>
       </div>
-
       <!-- 3. 所有買主一覽表 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -178,7 +176,6 @@
           </table>
         </div>
       </div>
-
       <!-- 4. 南亞大型買主採購政策說明會專區 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 cursor-pointer bg-slate-50/70 hover:bg-slate-50 transition" onclick="toggleSeminar()">
@@ -216,7 +213,6 @@
           </div>
         </div>
       </div>
-
       <!-- 5. 互動式活動地點與交通導覽 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div>
@@ -267,21 +263,18 @@
       </div>
     </section>
   </main>
-
   <script>
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3veIWfckkg1nhkdL7hhRGNsclHlbIHeIgdc12UiDCI44TLE3jXvd3eEfVQ2fbAg/pub?gid=1768771662&single=true&output=csv";
     const REGISTER_URL = "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e";
     const SEMINAR_REGISTER_URL = "";
     const CACHE_KEY = "sabd_2027_buyers_cache_v2";
     const AUTO_REFRESH_MIN_INTERVAL_MS = 30 * 1000;
-
     // ★ 在此填入參加「採購政策說明會」的 3 家指標性買主名稱（不改 CSV 欄位）
     const KEYNOTE_BUYERS = [
       "買主A公司名稱",
       "買主B公司名稱",
       "買主C公司名稱"
     ];
-
     let currentLang = "zh";
     let seminarCollapsed = true;
     let onlyKeynote = false;
@@ -291,10 +284,8 @@
     let lastSyncTs = 0;
     let isSyncing = false;
     let buyers = [];
-
     const normText = (s) => String(s || "").toLowerCase().replace(/[\s ]+/g, "").replace(/[.,()（）\-_/&]/g, "");
     const KEYNOTE_SET = new Set(KEYNOTE_BUYERS.map(normText).filter(Boolean));
-
     function isKeynoteBuyer(b) {
       if (!b) return false;
       if (KEYNOTE_SET.has(normText(b.name || b.company || ""))) return true;
@@ -309,7 +300,6 @@
       if (btn) btn.classList.toggle("is-active", onlyKeynote);
       renderFrontTable();
     }
-
     const I18N = {
       zh: {
         pageTitle: "2027年全球商機鏈結總動員─南亞場｜買主智慧媒合系統",
@@ -453,9 +443,6 @@
         copyAddrValue: "No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City (Room 1-5, 2F, TWTC Exhibition Hall 1)"
       }
     };
-
-   
-
     // 內部檢索同義詞對照表（含中英文專業術語；與前台買主產業分類獨立）
     const SYNONYM_GROUPS = [
       [
@@ -832,11 +819,7 @@
         "汽車修護工具", "automotive repair tools", "千斤頂", "jack", "補胎工具", "tire repair kit", "車用充電器", "car charger"
       ]
     ];
-
     const STOP_WORDS = new Set(["以及", "及其", "相關", "產品", "服務", "設備", "系統", "公司", "專業", "提供", "製造", "批發", "零售", "the", "and", "for", "with", "of"]);
-
-    let buyers = [];
-
     function t() { return I18N[currentLang] || I18N.zh; }
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -889,7 +872,6 @@
       if (seminarCollapsed) { body.classList.add("hidden"); toggleBtn.textContent = lang.seminarToggleOpen; }
       else { body.classList.remove("hidden"); toggleBtn.textContent = lang.seminarToggleClose; }
     }
-
     function updateSyncMeta() {
       const d = t();
       const badge = document.getElementById("syncMetaBadge");
@@ -902,7 +884,6 @@
       else if (syncSource === "live") badge.textContent = d.syncMetaLive(formatTime(lastSyncTs));
       else badge.textContent = d.syncMetaCache(formatTime(lastSyncTs));
     }
-
     function setLanguage(lang) {
       currentLang = (lang === "en") ? "en" : "zh";
       document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hant";
@@ -935,7 +916,6 @@
         document.getElementById("matchResults").innerHTML = `<div class="text-center py-12 text-slate-400 text-sm border border-dashed border-slate-200 rounded-xl">${d.matchIdleHtml}</div>`;
       }
     }
-
     function updateSheetBanner() {
       const banner = document.getElementById("sheetStatusBanner");
       const d = t();
@@ -952,7 +932,6 @@
         banner.classList.add("hidden");
       }
     }
-
     function parseCSV(text) {
       const clean = String(text || "").replace(/^\uFEFF/, "");
       if (/<!doctype html|<html[\s>]/i.test(clean)) return [];
@@ -974,7 +953,6 @@
       if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
       return rows.filter(r => r.some(c => String(c || "").trim() !== ""));
     }
-
     // 依標題列名稱動態對應索引，若找不到則安全退回原本欄位位置
     function resolveColumnMap(headerRow) {
       const headers = (headerRow || []).map(h => normText(h));
@@ -999,7 +977,6 @@
         note:        findCol(["備註", "note", "remark"], 11)
       };
     }
-
     function mapSheetRowsToBuyers(rows) {
       if (!rows || rows.length < 2) return [];
       const col = resolveColumnMap(rows[0]);
@@ -1028,13 +1005,11 @@
       }
       return mapped;
     }
-
     function saveLocalCache(list, ts) {
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify({ ts, buyers: list }));
       } catch (_) {}
     }
-
     function hydrateFromLocalCache() {
       try {
         const raw = localStorage.getItem(CACHE_KEY);
@@ -1049,7 +1024,6 @@
       } catch (_) {}
       return false;
     }
-
     function populateIndustryFilter() {
       const sel = document.getElementById("frontIndustryFilter");
       const prev = sel.value;
@@ -1058,7 +1032,6 @@
         industries.map(ind => `<option value="${escapeHtml(ind)}">${escapeHtml(ind)}</option>`).join("");
       if (industries.includes(prev)) sel.value = prev;
     }
-
     function expandSynonyms(tokens) {
       const expanded = new Set(tokens.map(s => s.toLowerCase()));
       tokens.forEach(tok => {
@@ -1071,7 +1044,6 @@
       });
       return [...expanded];
     }
-
     function levenshtein(a, b) {
       if (Math.abs(a.length - b.length) > 2) return 3;
       const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
@@ -1085,7 +1057,6 @@
       }
       return dp[a.length][b.length];
     }
-
     function runMatching() {
       const raw = document.getElementById("supplierProducts").value.trim();
       const d = t();
@@ -1114,7 +1085,6 @@
       })
       .filter(x => x.score > 0)
       .sort((a, b) => (b.isKeynote ? 1 : 0) - (a.isKeynote ? 1 : 0) || b.score - a.score);
-
       document.getElementById("matchCountBadge").textContent = d.badgeFound(scored.length);
       const wrap = document.getElementById("matchResults");
       if (!scored.length) {
@@ -1141,7 +1111,6 @@
           </div>`;
       }).join("");
     }
-
     function renderFrontTable() {
       const d = t();
       const q = (document.getElementById("frontSearch").value || "").trim().toLowerCase();
@@ -1149,12 +1118,10 @@
       const knTotal = buyers.filter(b => !isCancelledBuyer(b) && isKeynoteBuyer(b)).length;
       const knBtn = document.getElementById("btnKeynoteOnly");
       if (knBtn) knBtn.innerHTML = d.keynoteOnlyBtn(knTotal);
-
       if (sheetStatus === "loading" && buyers.length === 0) {
         document.getElementById("frontBuyerTable").innerHTML = d.tableLoadingHtml;
         return;
       }
-
       const filtered = buyers
         .filter(b => (!onlyKeynote || (!isCancelledBuyer(b) && isKeynoteBuyer(b))))
         .filter(b => (!ind || b.industry === ind))
@@ -1169,17 +1136,14 @@
           if (ca !== cb) return ca - cb;
           return (isKeynoteBuyer(b) ? 1 : 0) - (isKeynoteBuyer(a) ? 1 : 0);
         });
-
       const badge = document.getElementById("buyerCountBadge");
       badge.textContent = (q || ind || onlyKeynote) ? d.buyerFilteredBadge(filtered.length, buyers.length) : d.buyerTotalBadge(buyers.length);
       badge.classList.remove("hidden");
-
       const tbody = document.getElementById("frontBuyerTable");
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-10 text-center text-slate-400">${escapeHtml(d.tableNoResult)}</td></tr>`;
         return;
       }
-
       tbody.innerHTML = filtered.map(b => {
         const isCanc = isCancelledBuyer(b);
         const isKn = !isCanc && isKeynoteBuyer(b);
@@ -1203,7 +1167,6 @@
           </tr>`;
       }).join("");
     }
-
     async function fetchSheetOnce(timeoutMs = 12000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -1225,19 +1188,16 @@
         clearTimeout(timer);
       }
     }
-
     async function loadBuyersFromSheet(opts = {}) {
       const { manual = false, silent = false } = opts;
       if (isSyncing) return;
       isSyncing = true;
-
       if (!silent) {
         sheetStatus = "loading";
         updateSheetBanner();
       }
       updateSyncMeta();
       if (!buyers.length) renderFrontTable();
-
       let mapped = null;
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
@@ -1247,7 +1207,6 @@
           if (attempt === 0) await new Promise(r => setTimeout(r, 800));
         }
       }
-
       isSyncing = false;
       if (mapped) {
         buyers = mapped;
@@ -1260,21 +1219,18 @@
         sheetStatus = "error";
         if (manual) showToast(t().toastSyncFail);
       }
-
       updateSheetBanner();
       updateSyncMeta();
       populateIndustryFilter();
       renderFrontTable();
       if (hasSearched) runMatching();
     }
-
     // 分頁切回時自動檢查更新（距上次同步超過 30 秒才抓，避免過度請求）
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && Date.now() - lastSyncTs > AUTO_REFRESH_MIN_INTERVAL_MS) {
         loadBuyersFromSheet({ silent: true });
       }
     });
-
     // 啟動：先讀本機最後快照避免閃白，再立即向雲端抓取最新 CSV
     hydrateFromLocalCache();
     setLanguage("zh");
