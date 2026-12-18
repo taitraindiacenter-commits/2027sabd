@@ -48,6 +48,8 @@
       color: #fde68a;
       border-color: #0f172a;
     }
+    .spin { display: inline-block; animation: spSpin 0.9s linear infinite; }
+    @keyframes spSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
@@ -92,12 +94,13 @@
           </div>
         </div>
       </div>
+
       <!-- 2. 廠商智慧媒合區 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
           <div>
             <h2 id="matchFormTitle" class="text-lg font-bold text-slate-900">智慧媒合推薦</h2>
-            <p id="matchFormDesc" class="text-xs text-slate-500 mt-1">輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的南亞買主。</p>
+            <p id="matchFormDesc" class="text-xs text-slate-500 mt-1">輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的進行中南亞買主（已取消買主不參與媒合）。</p>
           </div>
           <div class="space-y-3">
             <div>
@@ -125,6 +128,7 @@
           <div id="matchResults" class="space-y-3 max-h-[500px] overflow-y-auto pr-1"></div>
         </div>
       </div>
+
       <!-- 3. 所有買主一覽表 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -132,10 +136,15 @@
             <div class="flex items-center gap-2.5 flex-wrap">
               <h2 id="allBuyersTitle" class="text-lg font-bold text-slate-900">所有買主一覽表</h2>
               <span id="buyerCountBadge" class="hidden text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 px-2.5 py-0.5 rounded-full"></span>
+              <span id="syncMetaBadge" class="text-[11px] font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full"></span>
             </div>
             <p id="allBuyersDesc" class="text-xs text-slate-500 mt-0.5">可於表格內上下、左右滑動瀏覽所有買主資料（含已取消紀錄，僅供查核、不參與媒合）</p>
           </div>
           <div class="flex flex-wrap gap-2 items-center">
+            <button id="btnManualSync" type="button" onclick="loadBuyersFromSheet({ manual: true })"
+                    class="border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 rounded-lg px-3 py-1.5 text-sm font-semibold transition inline-flex items-center gap-1.5">
+              <span id="syncIcon">↻</span><span id="syncBtnLabel">重新同步</span>
+            </button>
             <button id="btnKeynoteOnly" type="button" onclick="toggleKeynoteOnly()"
                     class="btn-keynote-filter border border-amber-400 bg-white text-amber-800 hover:bg-amber-50 rounded-lg px-3 py-1.5 text-sm font-semibold transition">
               ★ 僅看說明會指標買主 (<span id="keynoteCount">0</span>)
@@ -169,6 +178,7 @@
           </table>
         </div>
       </div>
+
       <!-- 4. 南亞大型買主採購政策說明會專區 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 cursor-pointer bg-slate-50/70 hover:bg-slate-50 transition" onclick="toggleSeminar()">
@@ -206,6 +216,7 @@
           </div>
         </div>
       </div>
+
       <!-- 5. 互動式活動地點與交通導覽 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div>
@@ -256,27 +267,37 @@
       </div>
     </section>
   </main>
+
   <script>
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3veIWfckkg1nhkdL7hhRGNsclHlbIHeIgdc12UiDCI44TLE3jXvd3eEfVQ2fbAg/pub?gid=1768771662&single=true&output=csv";
     const REGISTER_URL = "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e";
     const SEMINAR_REGISTER_URL = "";
+    const CACHE_KEY = "sabd_2027_buyers_cache_v2";
+    const AUTO_REFRESH_MIN_INTERVAL_MS = 30 * 1000;
+
     // ★ 在此填入參加「採購政策說明會」的 3 家指標性買主名稱（不改 CSV 欄位）
     const KEYNOTE_BUYERS = [
       "買主A公司名稱",
       "買主B公司名稱",
       "買主C公司名稱"
     ];
+
     let currentLang = "zh";
     let seminarCollapsed = true;
     let onlyKeynote = false;
     let hasSearched = false;
-    let sheetStatus = "idle";
+    let sheetStatus = "idle"; // idle | loading | ok | error
+    let syncSource = "";      // live | cache
+    let lastSyncTs = 0;
+    let isSyncing = false;
     let buyers = [];
-    const normKeynote = (s) => String(s || "").toLowerCase().replace(/[\s ]+/g, "").replace(/[.,()（）\-_/&]/g, "");
-    const KEYNOTE_SET = new Set(KEYNOTE_BUYERS.map(normKeynote).filter(Boolean));
+
+    const normText = (s) => String(s || "").toLowerCase().replace(/[\s ]+/g, "").replace(/[.,()（）\-_/&]/g, "");
+    const KEYNOTE_SET = new Set(KEYNOTE_BUYERS.map(normText).filter(Boolean));
+
     function isKeynoteBuyer(b) {
       if (!b) return false;
-      if (KEYNOTE_SET.has(normKeynote(b.name || b.company || ""))) return true;
+      if (KEYNOTE_SET.has(normText(b.name || b.company || ""))) return true;
       return /指標性|說明會|keynote/i.test(String(b.note || b.remark || ""));
     }
     function isCancelledBuyer(b) {
@@ -288,6 +309,7 @@
       if (btn) btn.classList.toggle("is-active", onlyKeynote);
       renderFrontTable();
     }
+
     const I18N = {
       zh: {
         pageTitle: "2027年全球商機鏈結總動員─南亞場｜買主智慧媒合系統",
@@ -333,8 +355,14 @@
         matchEmptyHtml: '目前未比對到相關買主，建議改以核心品項或中英文關鍵字查詢。',
         toastInputRequired: "請先輸入貴司的產品服務或主力品項",
         toastCopied: "已複製地址！",
+        toastSyncOk: (time, count) => `已同步最新名單（${time}，共 ${count} 筆）`,
+        toastSyncFail: "雲端同步暫時失敗或逾時，已保留目前名單",
         allBuyersTitle: "所有買主一覽表",
         allBuyersDesc: "可於表格內上下、左右滑動瀏覽所有買主資料（含已取消紀錄，僅供查核、不參與媒合）",
+        syncBtnLabel: "重新同步",
+        syncMetaLive: (time) => `最後同步 ${time}（雲端最新）`,
+        syncMetaCache: (time) => `暫顯本機快照 ${time}`,
+        syncMetaPending: "尚未同步",
         buyerTotalBadge: (active) => `共 ${active} 家`,
         buyerFilteredBadge: (shown, total) => `顯示 ${shown} / ${total} 家`,
         phSearch: "搜尋公司、品項、會議室...",
@@ -348,8 +376,8 @@
         cancelledBadgeText: "已取消（不參與媒合）",
         keynoteOnlyBtn: (n) => `★ 僅看說明會指標買主 (${n})`,
         sheetLoadingBanner: "⏳ 正在同步最新買主名單，請稍候...",
-        sheetErrorKeepBanner: "⚠️ 試算表暫時無法連線，目前已先保留先前載入的買主名單供查詢。",
-        sheetErrorEmptyBanner: "⚠️ 買主名單目前暫時無法讀取，您仍可先至採洽易查看活動詳情。",
+        sheetErrorKeepBanner: "⚠️ 試算表暫時無法連線或回傳異常，目前已保留最後一次有效名單供查詢。",
+        sheetErrorEmptyBanner: "⚠️ 買主名單目前暫時無法讀取，請稍後按「重新同步」或至採洽易查看。",
         tableLoadingHtml: `<tr><td colspan="10" class="px-4 py-12 text-center text-slate-500">買主資料載入中...</td></tr>`,
         tableNoResult: "查無符合條件的買主",
         mapSectionTitle: "活動地點與交通導覽", mapSectionDesc: "可直接在下方地圖縮放、拖曳，或點擊按鈕開啟 Google 地圖路線規劃",
@@ -394,7 +422,13 @@
         matchIdleHtml: 'Enter your company products on the left and click "Start Smart Matching".',
         matchEmptyHtml: 'No matching buyers found. Try broader product keywords.',
         toastInputRequired: "Please enter your products or core keywords first.", toastCopied: "Address copied!",
+        toastSyncOk: (time, count) => `Synced latest list (${time}, ${count} records)`,
+        toastSyncFail: "Cloud sync failed or timed out; keeping current list.",
         allBuyersTitle: "All Buyers Directory", allBuyersDesc: "Scroll vertically and horizontally to browse all buyers (cancelled entries kept for reference only).",
+        syncBtnLabel: "Sync Now",
+        syncMetaLive: (time) => `Last synced ${time} (Live)`,
+        syncMetaCache: (time) => `Cached snapshot ${time}`,
+        syncMetaPending: "Not synced",
         buyerTotalBadge: (active) => `${active} Buyers`, buyerFilteredBadge: (shown, total) => `Showing ${shown} / ${total}`,
         phSearch: "Search company, items, room...", optAllIndustries: "All Industries",
         thMeetingMode: "Format", thRoom: "Room", thTableNo: "Table No.", thName: "Buyer Company",
@@ -406,8 +440,8 @@
         cancelledBadgeText: "Cancelled (Excluded)",
         keynoteOnlyBtn: (n) => `★ Keynote Buyers Only (${n})`,
         sheetLoadingBanner: "⏳ Syncing latest buyer list...",
-        sheetErrorKeepBanner: "⚠️ Unable to refresh from spreadsheet. Showing cached buyer list.",
-        sheetErrorEmptyBanner: "⚠️ Buyer list could not be loaded. Please check iSourcing.",
+        sheetErrorKeepBanner: "⚠️ Unable to refresh from spreadsheet. Showing last valid snapshot.",
+        sheetErrorEmptyBanner: "⚠️ Buyer list could not be loaded. Click Sync Now later or check iSourcing.",
         tableLoadingHtml: `<tr><td colspan="10" class="px-4 py-12 text-center text-slate-500">Loading buyer data...</td></tr>`,
         tableNoResult: "No buyers match your filters.",
         mapSectionTitle: "Venue & Transportation Guide", mapSectionDesc: "Zoom or pan the map below, or open directions in Google Maps.",
@@ -419,7 +453,7 @@
         copyAddrValue: "No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City (Room 1-5, 2F, TWTC Exhibition Hall 1)"
       }
     };
-    // 內部檢索同義詞與產品定義（保留工具機/CNC/五軸/磨床/沖床/放電加工等完整群組）
+
     const SYNONYM_GROUPS = [
       [
         "工具機", "machine tool", "machine tools", "cnc 機械", "cnc", "computer numerical control",
@@ -460,16 +494,22 @@
         "滾珠螺桿", "ball screw", "線性滑軌", "linear guide", "linear motion guide"
       ]
     ];
+
     function t() { return I18N[currentLang] || I18N.zh; }
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function formatTime(ts) {
+      if (!ts) return "";
+      try { return new Date(ts).toLocaleTimeString(currentLang === "en" ? "en-US" : "zh-TW", { hour12: false }); }
+      catch (_) { return ""; }
     }
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
     }
     function copyAddress() {
       const addr = t().copyAddrValue;
@@ -507,6 +547,20 @@
       if (seminarCollapsed) { body.classList.add("hidden"); toggleBtn.textContent = lang.seminarToggleOpen; }
       else { body.classList.remove("hidden"); toggleBtn.textContent = lang.seminarToggleClose; }
     }
+
+    function updateSyncMeta() {
+      const d = t();
+      const badge = document.getElementById("syncMetaBadge");
+      const icon = document.getElementById("syncIcon");
+      const label = document.getElementById("syncBtnLabel");
+      if (label) label.textContent = d.syncBtnLabel;
+      if (icon) icon.className = isSyncing ? "spin" : "";
+      if (!badge) return;
+      if (!lastSyncTs) badge.textContent = d.syncMetaPending;
+      else if (syncSource === "live") badge.textContent = d.syncMetaLive(formatTime(lastSyncTs));
+      else badge.textContent = d.syncMetaCache(formatTime(lastSyncTs));
+    }
+
     function setLanguage(lang) {
       currentLang = (lang === "en") ? "en" : "zh";
       document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hant";
@@ -531,6 +585,7 @@
       renderSeminar();
       populateIndustryFilter();
       updateSheetBanner();
+      updateSyncMeta();
       renderFrontTable();
       if (hasSearched) runMatching();
       else {
@@ -538,6 +593,7 @@
         document.getElementById("matchResults").innerHTML = `<div class="text-center py-12 text-slate-400 text-sm border border-dashed border-slate-200 rounded-xl">${d.matchIdleHtml}</div>`;
       }
     }
+
     function updateSheetBanner() {
       const banner = document.getElementById("sheetStatusBanner");
       const d = t();
@@ -554,6 +610,7 @@
         banner.classList.add("hidden");
       }
     }
+
     function parseCSV(text) {
       const clean = String(text || "").replace(/^\uFEFF/, "");
       if (/<!doctype html|<html[\s>]/i.test(clean)) return [];
@@ -575,33 +632,82 @@
       if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
       return rows.filter(r => r.some(c => String(c || "").trim() !== ""));
     }
+
+    // 依標題列名稱動態對應索引，若找不到則安全退回原本欄位位置
+    function resolveColumnMap(headerRow) {
+      const headers = (headerRow || []).map(h => normText(h));
+      const findCol = (aliases, fallback) => {
+        for (let i = 0; i < headers.length; i++) {
+          if (aliases.some(a => headers[i].includes(normText(a)))) return i;
+        }
+        return fallback;
+      };
+      return {
+        meetingMode: findCol(["洽談方式", "mode", "format"], 0),
+        room:        findCol(["會議室", "room"], 1),
+        tableNo:     findCol(["桌號", "table"], 2),
+        name:        findCol(["買主公司名稱", "公司名稱", "company", "buyername"], 3),
+        country:     findCol(["國家", "country", "market"], 4),
+        industry:    findCol(["產業類別", "產業", "industry"], 5),
+        website:     findCol(["網站", "website", "url"], 6),
+        itemsZh:     findCol(["採購品項(中文)", "品項中文", "中文品項", "itemszh"], 7),
+        itemsEn:     findCol(["採購品項(英文)", "品項英文", "英文品項", "itemsen"], 8),
+        registerUrl: findCol(["採洽易", "報名網址", "register", "isourcing"], 9),
+        status:      findCol(["狀態", "status", "取消"], 10),
+        note:        findCol(["備註", "note", "remark"], 11)
+      };
+    }
+
     function mapSheetRowsToBuyers(rows) {
       if (!rows || rows.length < 2) return [];
+      const col = resolveColumnMap(rows[0]);
       const mapped = [];
       for (let i = 1; i < rows.length; i++) {
         const r = rows[i];
-        const name = String(r[3] || "").trim();
+        const name = String(r[col.name] || "").trim();
         if (!name) continue;
-        const status = String(r[10] || "").trim().toLowerCase();
-        const isCancelled = (status === "取消" || status === "cancel" || status === "cancelled");
+        const status = String(r[col.status] || "").trim().toLowerCase();
+        const isCancelled = (status === "取消" || status === "cancel" || status === "cancelled" || status === "已取消");
         mapped.push({
           id: "S" + i,
-          meetingMode: String(r[0] || "").trim(),
-          room: String(r[1] || "").trim(),
-          tableNo: String(r[2] || "").trim(),
+          meetingMode: String(r[col.meetingMode] || "").trim(),
+          room: String(r[col.room] || "").trim(),
+          tableNo: String(r[col.tableNo] || "").trim(),
           name,
-          country: String(r[4] || "").trim(),
-          industry: String(r[5] || "").trim(),
-          website: String(r[6] || "").trim(),
-          itemsZh: String(r[7] || "").trim(),
-          itemsEn: String(r[8] || "").trim(),
-          registerUrl: String(r[9] || "").trim() || REGISTER_URL,
+          country: String(r[col.country] || "").trim(),
+          industry: String(r[col.industry] || "").trim(),
+          website: String(r[col.website] || "").trim(),
+          itemsZh: String(r[col.itemsZh] || "").trim(),
+          itemsEn: String(r[col.itemsEn] || "").trim(),
+          registerUrl: String(r[col.registerUrl] || "").trim() || REGISTER_URL,
           isCancelled,
-          note: String(r[11] || "").trim()
+          note: String(r[col.note] || "").trim()
         });
       }
       return mapped;
     }
+
+    function saveLocalCache(list, ts) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ ts, buyers: list }));
+      } catch (_) {}
+    }
+
+    function hydrateFromLocalCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.buyers) && parsed.buyers.length > 0) {
+          buyers = parsed.buyers;
+          lastSyncTs = Number(parsed.ts) || 0;
+          syncSource = "cache";
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
     function populateIndustryFilter() {
       const sel = document.getElementById("frontIndustryFilter");
       const prev = sel.value;
@@ -610,6 +716,7 @@
         industries.map(ind => `<option value="${escapeHtml(ind)}">${escapeHtml(ind)}</option>`).join("");
       if (industries.includes(prev)) sel.value = prev;
     }
+
     function expandSynonyms(tokens) {
       const expanded = new Set(tokens.map(s => s.toLowerCase()));
       tokens.forEach(tok => {
@@ -622,6 +729,7 @@
       });
       return [...expanded];
     }
+
     function levenshtein(a, b) {
       if (Math.abs(a.length - b.length) > 2) return 3;
       const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
@@ -635,6 +743,7 @@
       }
       return dp[a.length][b.length];
     }
+
     function runMatching() {
       const raw = document.getElementById("supplierProducts").value.trim();
       const d = t();
@@ -663,6 +772,7 @@
       })
       .filter(x => x.score > 0)
       .sort((a, b) => (b.isKeynote ? 1 : 0) - (a.isKeynote ? 1 : 0) || b.score - a.score);
+
       document.getElementById("matchCountBadge").textContent = d.badgeFound(scored.length);
       const wrap = document.getElementById("matchResults");
       if (!scored.length) {
@@ -689,6 +799,7 @@
           </div>`;
       }).join("");
     }
+
     function renderFrontTable() {
       const d = t();
       const q = (document.getElementById("frontSearch").value || "").trim().toLowerCase();
@@ -696,10 +807,12 @@
       const knTotal = buyers.filter(b => !isCancelledBuyer(b) && isKeynoteBuyer(b)).length;
       const knBtn = document.getElementById("btnKeynoteOnly");
       if (knBtn) knBtn.innerHTML = d.keynoteOnlyBtn(knTotal);
+
       if (sheetStatus === "loading" && buyers.length === 0) {
         document.getElementById("frontBuyerTable").innerHTML = d.tableLoadingHtml;
         return;
       }
+
       const filtered = buyers
         .filter(b => (!onlyKeynote || (!isCancelledBuyer(b) && isKeynoteBuyer(b))))
         .filter(b => (!ind || b.industry === ind))
@@ -714,14 +827,17 @@
           if (ca !== cb) return ca - cb;
           return (isKeynoteBuyer(b) ? 1 : 0) - (isKeynoteBuyer(a) ? 1 : 0);
         });
+
       const badge = document.getElementById("buyerCountBadge");
       badge.textContent = (q || ind || onlyKeynote) ? d.buyerFilteredBadge(filtered.length, buyers.length) : d.buyerTotalBadge(buyers.length);
       badge.classList.remove("hidden");
+
       const tbody = document.getElementById("frontBuyerTable");
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="10" class="px-4 py-10 text-center text-slate-400">${escapeHtml(d.tableNoResult)}</td></tr>`;
         return;
       }
+
       tbody.innerHTML = filtered.map(b => {
         const isCanc = isCancelledBuyer(b);
         const isKn = !isCanc && isKeynoteBuyer(b);
@@ -745,29 +861,82 @@
           </tr>`;
       }).join("");
     }
-    async function loadBuyersFromSheet() {
-      sheetStatus = "loading";
-      updateSheetBanner();
-      renderFrontTable();
+
+    async function fetchSheetOnce(timeoutMs = 12000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const sep = GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${GOOGLE_SHEET_CSV_URL}${sep}_cb=${Date.now()}`, { cache: "no-store" });
+        const url = `${GOOGLE_SHEET_CSV_URL}${sep}_cb=${Date.now()}&_r=${Math.random().toString(36).slice(2, 8)}`;
+        const res = await fetch(url, {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { "Pragma": "no-cache" }
+        });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = parseCSV(await res.text());
+        const text = await res.text();
+        const rows = parseCSV(text);
         const mapped = mapSheetRowsToBuyers(rows);
-        if (!mapped.length) throw new Error("Empty rows");
-        buyers = mapped;
-        sheetStatus = "ok";
-      } catch (err) {
-        sheetStatus = "error";
+        if (!mapped.length) throw new Error("Empty or invalid CSV");
+        return mapped;
+      } finally {
+        clearTimeout(timer);
       }
+    }
+
+    async function loadBuyersFromSheet(opts = {}) {
+      const { manual = false, silent = false } = opts;
+      if (isSyncing) return;
+      isSyncing = true;
+
+      if (!silent) {
+        sheetStatus = "loading";
+        updateSheetBanner();
+      }
+      updateSyncMeta();
+      if (!buyers.length) renderFrontTable();
+
+      let mapped = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          mapped = await fetchSheetOnce(12000);
+          break;
+        } catch (_) {
+          if (attempt === 0) await new Promise(r => setTimeout(r, 800));
+        }
+      }
+
+      isSyncing = false;
+      if (mapped) {
+        buyers = mapped;
+        lastSyncTs = Date.now();
+        syncSource = "live";
+        sheetStatus = "ok";
+        saveLocalCache(buyers, lastSyncTs);
+        if (manual) showToast(t().toastSyncOk(formatTime(lastSyncTs), buyers.length));
+      } else {
+        sheetStatus = "error";
+        if (manual) showToast(t().toastSyncFail);
+      }
+
       updateSheetBanner();
+      updateSyncMeta();
       populateIndustryFilter();
       renderFrontTable();
+      if (hasSearched) runMatching();
     }
+
+    // 分頁切回時自動檢查更新（距上次同步超過 30 秒才抓，避免過度請求）
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && Date.now() - lastSyncTs > AUTO_REFRESH_MIN_INTERVAL_MS) {
+        loadBuyersFromSheet({ silent: true });
+      }
+    });
+
+    // 啟動：先讀本機最後快照避免閃白，再立即向雲端抓取最新 CSV
+    hydrateFromLocalCache();
     setLanguage("zh");
-    loadBuyersFromSheet();
+    loadBuyersFromSheet({ silent: buyers.length > 0 });
   </script>
 </body>
 </html>
-```[cite: 3]
