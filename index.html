@@ -18,146 +18,71 @@
   <!-- Toast 訊息提示 -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-lg shadow-lg text-sm"></div>
 
-  <!-- 頂部導覽列（純前台） -->
+  <!-- 頂部導覽列（極簡） -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-lg bg-blue-900 text-white flex items-center justify-center font-bold text-sm">SA</div>
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-blue-900 text-white flex items-center justify-center font-bold text-sm flex-shrink-0">SA</div>
         <div>
-          <div class="font-bold text-slate-900 text-sm sm:text-base" id="navTitle">2027年全球商機鏈結總動員─南亞場</div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base leading-tight" id="navTitle">2027年全球商機鏈結總動員─南亞場</div>
           <div class="text-xs text-slate-500" id="navSubtitle">買主智慧媒合與採購明細查詢平台</div>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <!-- 語言切換 -->
-        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100" role="group" aria-label="Language switcher">
-          <button id="btnLangZh" type="button" onclick="setLanguage('zh')" class="lang-active px-2.5 py-1 rounded-md text-xs font-semibold transition">繁中</button>
-          <button id="btnLangEn" type="button" onclick="setLanguage('en')" class="lang-inactive px-2.5 py-1 rounded-md text-xs font-semibold transition">EN</button>
-        </div>
-        <a id="navRegisterBtn" href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow-sm transition">
-          前往採洽易報名 ↗
-        </a>
+      <!-- 語言切換 -->
+      <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 flex-shrink-0" role="group" aria-label="Language switcher">
+        <button id="btnLangZh" type="button" onclick="setLanguage('zh')" class="lang-active px-2.5 py-1 rounded-md text-xs font-semibold transition">繁中</button>
+        <button id="btnLangEn" type="button" onclick="setLanguage('en')" class="lang-inactive px-2.5 py-1 rounded-md text-xs font-semibold transition">EN</button>
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-
-    <!-- 醒目報名提醒橫幅 -->
-    <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm fade-in">
-      <div class="flex items-start gap-3">
-        <span class="text-2xl leading-none">📢</span>
-        <div class="text-sm text-amber-950 space-y-0.5">
-          <div class="font-bold text-base" id="noticeTitle">重要提醒：本網站僅供買主查詢與智慧媒合參考，非正式報名系統</div>
-          <p class="text-amber-900" id="noticeDesc">找到合適的買主後，請務必點擊右側按鈕前往<strong>「採洽易（iSourcing）」</strong>完成正式報名與場次申請。</p>
-        </div>
-      </div>
-      <a id="noticeRegisterBtn" href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow transition flex-shrink-0 text-sm">
-        點此前往採洽易正式報名 ↗
-      </a>
-    </div>
-
-    <!-- ==================== 前台區塊 ==================== -->
     <section id="frontView" class="space-y-6 fade-in">
 
-      <!-- 1. 主活動資訊橫幅（無 KPI） -->
-      <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div class="space-y-3">
-            <span id="eventBadge" class="inline-block bg-cyan-500/20 border border-cyan-300/40 text-cyan-200 text-xs font-semibold px-3 py-1 rounded-full">一對一採購洽談會</span>
+      <!-- 1. 精簡主活動橫幅（整合報名提醒） -->
+      <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="eventBadge" class="inline-block bg-cyan-500/20 border border-cyan-300/40 text-cyan-200 text-xs font-semibold px-3 py-0.5 rounded-full">一對一採購洽談會</span>
+              <span id="noticeInline" class="text-xs text-amber-200 font-medium">※ 本站僅供查詢媒合，正式報名請至採洽易</span>
+            </div>
             <h1 id="eventTitleDisplay" class="text-2xl sm:text-3xl font-bold tracking-tight">2027年全球商機鏈結總動員─南亞場</h1>
-            <div class="space-y-2 text-sm text-slate-200 pt-1">
-              <div class="flex flex-wrap gap-x-6 gap-y-2">
-                <div class="flex items-center gap-2"><span>📅</span><span id="eventDateDisplay">2027年5月28日（五）</span></div>
-                <div class="flex items-center gap-2"><span>⏰</span><span id="eventTimeDisplay">09:30 - 17:30</span></div>
-              </div>
-              <div class="flex items-start gap-2">
-                <span>📍</span>
-                <span id="eventLocationDisplay">台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)</span>
-              </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-200 pt-0.5">
+              <div class="flex items-center gap-1.5"><span>📅</span><span id="eventDateDisplay">2027年5月28日（五）</span></div>
+              <div class="flex items-center gap-1.5"><span>⏰</span><span id="eventTimeDisplay">09:30 - 17:30</span></div>
+              <div class="flex items-center gap-1.5"><span>📍</span><span id="eventLocationDisplay">台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)</span></div>
             </div>
           </div>
           <div class="flex-shrink-0">
             <a id="eventRegisterBtn" href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl shadow transition w-full md:w-auto">
+               class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl shadow transition w-full md:w-auto text-sm sm:text-base">
               前往採洽易報名 ↗
             </a>
           </div>
         </div>
       </div>
 
-      <!-- 2. 南亞大型買主採購政策說明會專區 -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 cursor-pointer bg-slate-50/70" onclick="toggleSeminar()">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="seminarBadge" class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">年度新增亮點</span>
-              <h2 id="seminarTitleDisplay" class="text-lg sm:text-xl font-bold text-slate-900">南亞大型買主採購政策說明會</h2>
-            </div>
-            <div class="text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
-              <span>📅 <span id="seminarDateDisplay">2027年5月28日（五）</span></span>
-              <span>⏰ <span id="seminarTimeDisplay">13:30 - 17:45</span></span>
-              <span>📍 <span id="seminarLocationDisplay">台北世貿一館展覽大樓 2樓 A+ 會議室</span></span>
-            </div>
-          </div>
-          <button type="button" id="seminarToggleBtn" class="text-sm font-medium text-indigo-700 hover:text-indigo-900">收合詳情 ▲</button>
-        </div>
-        <div id="seminarBody" class="p-5 sm:p-6 border-t border-slate-100 space-y-4">
-          <p id="seminarDescDisplay" class="text-sm text-slate-700 leading-relaxed"></p>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
-              <thead class="bg-slate-100 text-slate-700">
-                <tr>
-                  <th id="thAgendaTime" class="px-4 py-2.5 text-left w-40">時間</th>
-                  <th id="thAgendaContent" class="px-4 py-2.5 text-left">活動內容</th>
-                </tr>
-              </thead>
-              <tbody id="seminarAgendaDisplay" class="divide-y divide-slate-200"></tbody>
-            </table>
-          </div>
-          <div id="seminarBtnWrap" class="hidden pt-1">
-            <a id="seminarRegisterBtn" href="#" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
-              說明會報名／詳情 ↗
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. 廠商智慧媒合區 -->
+      <!-- 2. 廠商智慧媒合區（首屏核心） -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- 左側表單 -->
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
           <div>
             <h2 id="matchFormTitle" class="text-lg font-bold text-slate-900">智慧媒合推薦</h2>
-            <p id="matchFormDesc" class="text-xs text-slate-500 mt-1">輸入貴司產品與服務（支援中英文、同義詞與拼字容錯模糊比對），系統將列出<strong>所有</strong>相關的南亞買主。</p>
-          </div>
-
-          <!-- 精準用字特別註記 -->
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 leading-relaxed flex items-start gap-2">
-            <span class="text-base leading-none">💡</span>
-            <div id="precisionNote">
-              <strong>提升媒合精準度小提醒：</strong>請盡量填寫精準的產品名稱、核心品項或中英文關鍵字（以逗號或空白分隔），避免貼上整段公司簡介或泛用詞，讓系統能更準確幫您找出合適的買主。
-            </div>
+            <p id="matchFormDesc" class="text-xs text-slate-500 mt-1">輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的南亞買主。</p>
           </div>
 
           <div class="space-y-3">
             <div>
-              <label id="lblSupplierName" class="block text-xs font-semibold text-slate-700 mb-1">貴司名稱</label>
+              <label id="lblSupplierName" class="block text-xs font-semibold text-slate-700 mb-1">貴司名稱（選填）</label>
               <input id="supplierName" type="text" placeholder="例如：台灣精機股份有限公司"
-                     class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
-            </div>
-            <div>
-              <label id="lblSupplierUrl" class="block text-xs font-semibold text-slate-700 mb-1">公司網站</label>
-              <input id="supplierUrl" type="url" placeholder="https://www.yourcompany.com"
                      class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
               <label id="lblSupplierProducts" class="block text-xs font-semibold text-slate-700 mb-1">產品服務 / 主力品項（中英文皆可） *</label>
               <textarea id="supplierProducts" rows="4" placeholder="例如：CNC車床、五軸加工機、扣件、螺絲、電動車控制器、智慧醫療設備..."
                         class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+              <p id="precisionNote" class="text-[11px] text-slate-500 mt-1.5">💡 填寫精準的產品關鍵字（以逗號或空白分隔），媒合結果會更準確。</p>
             </div>
             <button onclick="runMatching()" id="matchBtn"
                     class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-sm transition">
@@ -172,16 +97,16 @@
             <h2 id="matchResultsTitle" class="text-lg font-bold text-slate-900">媒合推薦結果</h2>
             <span id="matchCountBadge" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">尚未媒合</span>
           </div>
-          <div id="matchResults" class="space-y-4 max-h-[540px] overflow-y-auto pr-1"></div>
+          <div id="matchResults" class="space-y-3 max-h-[500px] overflow-y-auto pr-1"></div>
         </div>
       </div>
 
-      <!-- 4. 所有買主一覽表（表頭固定 + 加大高度與欄寬 + 可垂直/水平捲動） -->
+      <!-- 3. 所有買主一覽表（表頭固定 + 加大高度與欄寬 + 可垂直/水平捲動） -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 id="allBuyersTitle" class="text-lg font-bold text-slate-900">所有買主一覽表</h2>
-            <p id="allBuyersDesc" class="text-xs text-slate-500">顯示目前開放查詢之所有買主資料（正式報名請至<a href="https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">採洽易網站</a>）</p>
+            <p id="allBuyersDesc" class="text-xs text-slate-500">可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <input id="frontSearch" type="text" oninput="renderFrontTable()" placeholder="搜尋公司、品項、會議室..."
@@ -217,31 +142,65 @@
         </div>
       </div>
 
+      <!-- 4. 南亞大型買主採購政策說明會專區（預設收合，減少干擾） -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 cursor-pointer bg-slate-50/70 hover:bg-slate-50 transition" onclick="toggleSeminar()">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="seminarBadge" class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full">年度新增亮點</span>
+              <h2 id="seminarTitleDisplay" class="text-lg font-bold text-slate-900">南亞大型買主採購政策說明會</h2>
+            </div>
+            <div class="text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+              <span>📅 <span id="seminarDateDisplay">2027年5月28日（五）</span></span>
+              <span>⏰ <span id="seminarTimeDisplay">13:30 - 17:45</span></span>
+              <span>📍 <span id="seminarLocationDisplay">台北世貿一館展覽大樓 2樓 A+ 會議室</span></span>
+            </div>
+          </div>
+          <button type="button" id="seminarToggleBtn" class="text-sm font-medium text-indigo-700 hover:text-indigo-900">展開詳情 ▼</button>
+        </div>
+        <div id="seminarBody" class="hidden p-5 sm:p-6 border-t border-slate-100 space-y-4">
+          <p id="seminarDescDisplay" class="text-sm text-slate-700 leading-relaxed"></p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border border-slate-200 rounded-lg overflow-hidden">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th id="thAgendaTime" class="px-4 py-2.5 text-left w-40">時間</th>
+                  <th id="thAgendaContent" class="px-4 py-2.5 text-left">活動內容</th>
+                </tr>
+              </thead>
+              <tbody id="seminarAgendaDisplay" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+          <div id="seminarBtnWrap" class="hidden pt-1">
+            <a id="seminarRegisterBtn" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+              說明會報名／詳情 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
       <!-- 5. 互動式活動地點與交通導覽 -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 id="mapSectionTitle" class="text-lg font-bold text-slate-900">活動地點與交通導覽</h2>
-            <p id="mapSectionDesc" class="text-xs text-slate-500">可直接在下方地圖縮放、拖曳，或點擊按鈕開啟 Google 地圖路線規劃</p>
-          </div>
+        <div>
+          <h2 id="mapSectionTitle" class="text-lg font-bold text-slate-900">活動地點與交通導覽</h2>
+          <p id="mapSectionDesc" class="text-xs text-slate-500">可直接在下方地圖縮放、拖曳，或點擊按鈕開啟 Google 地圖路線規劃</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- 左側互動式 Google 地圖 -->
-          <div class="lg:col-span-7 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[320px]">
+          <div class="lg:col-span-7 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[300px]">
             <iframe
               title="Taipei World Trade Center Hall 1 Google Map"
               src="https://maps.google.com/maps?q=台北市信義區信義路五段5號&t=&z=16&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
-              style="border:0; min-height: 320px;"
+              style="border:0; min-height: 300px;"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade">
             </iframe>
           </div>
 
-          <!-- 右側交通指引卡片 -->
           <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-4">
             <div class="space-y-4">
               <div>
@@ -279,6 +238,7 @@
           </div>
         </div>
       </div>
+
     </section>
   </main>
 
@@ -288,7 +248,7 @@
     const REGISTER_URL = "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e";
 
     let currentLang = "zh";
-    let seminarCollapsed = false;
+    let seminarCollapsed = true; // 預設收合
     let hasSearched = false;
     let sheetStatus = "idle"; // "idle" | "loading" | "ok" | "error"
     let loadedBuyerCount = 0;
@@ -298,11 +258,8 @@
         pageTitle: "2027年全球商機鏈結總動員─南亞場｜買主智慧媒合系統",
         navTitle: "2027年全球商機鏈結總動員─南亞場",
         navSubtitle: "買主智慧媒合與採購明細查詢平台",
-        navRegisterBtn: "前往採洽易報名 ↗",
-        noticeTitle: "重要提醒：本網站僅供買主查詢與智慧媒合參考，非正式報名系統",
-        noticeDesc: '找到合適的買主後，請務必點擊右側按鈕前往<strong>「採洽易（iSourcing）」</strong>完成正式報名與場次申請。',
-        noticeRegisterBtn: "點此前往採洽易正式報名 ↗",
         eventBadge: "一對一採購洽談會",
+        noticeInline: "※ 本站僅供查詢媒合，正式報名請至採洽易",
         eventTitle: "2027年全球商機鏈結總動員─南亞場",
         eventDate: "2027年5月28日（五）",
         eventTime: "09:30 - 17:30",
@@ -327,11 +284,10 @@
           { time: "17:45", content: "活動結束" }
         ],
         matchFormTitle: "智慧媒合推薦",
-        matchFormDesc: '輸入貴司產品與服務（支援中英文、同義詞與拼字容錯模糊比對），系統將列出<strong>所有</strong>相關的南亞買主。',
-        precisionNote: '<strong>提升媒合精準度小提醒：</strong>請盡量填寫精準的產品名稱、核心品項或中英文關鍵字（以逗號或空白分隔），避免貼上整段公司簡介或泛用詞，讓系統能更準確幫您找出合適的買主。',
-        lblSupplierName: "貴司名稱",
+        matchFormDesc: "輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的南亞買主。",
+        precisionNote: "💡 填寫精準的產品關鍵字（以逗號或空白分隔），媒合結果會更準確。",
+        lblSupplierName: "貴司名稱（選填）",
         phSupplierName: "例如：台灣精機股份有限公司",
-        lblSupplierUrl: "公司網站",
         lblSupplierProducts: "產品服務 / 主力品項（中英文皆可） *",
         phSupplierProducts: "例如：CNC車床、五軸加工機、扣件、螺絲、電動車控制器、智慧醫療設備...",
         matchBtn: "🔍 開始智慧媒合",
@@ -339,7 +295,7 @@
         badgeIdle: "尚未媒合",
         badgeBuilding: "資料建置中",
         badgeFound: (n) => `找到 ${n} 家相關買主`,
-        matchIdleHtml: '請在左側輸入貴司資料並點擊「開始智慧媒合」，<br>所有相關買主將在此完整列出。',
+        matchIdleHtml: '請在左側輸入貴司主力產品並點擊「開始智慧媒合」，<br>所有相關買主將在此完整列出。',
         matchBuildingHtml: `
           <div class="text-center py-10 px-4 text-slate-600 text-sm border border-dashed border-amber-300 bg-amber-50/50 rounded-xl space-y-2">
             <div class="font-bold text-slate-800">目前買主資料尚未公開上架，敬請期待！</div>
@@ -355,7 +311,7 @@
         toastInputRequired: "請先輸入貴司的產品服務或主力品項",
         toastCopied: "已複製地址！",
         allBuyersTitle: "所有買主一覽表",
-        allBuyersDesc: `顯示目前開放查詢之所有買主資料（正式報名請至<a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">採洽易網站</a>）`,
+        allBuyersDesc: "可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料",
         phSearch: "搜尋公司、品項、會議室...",
         optAllIndustries: "所有產業類別",
         thMeetingMode: "洽談方式",
@@ -375,9 +331,6 @@
         recTag: (i) => `推薦 #${i}`,
         lblItemsZh: "採購品項(中文)：",
         lblItemsEn: "採購品項(英文)：",
-        lblHits: "命中詞彙：",
-        synLabel: "同義詞：",
-        fuzzyLabel: "模糊比對：",
         sheetLoadingBanner: "⏳ 正在同步最新買主名單，請稍候...",
         sheetErrorKeepBanner: "⚠️ 試算表暫時無法連線或更新中，目前已先保留先前載入的買主名單供查詢。",
         sheetErrorEmptyBanner: "⚠️ 買主名單目前暫時無法讀取或尚未有有效資料，您仍可先至採洽易查看活動詳情。",
@@ -412,11 +365,8 @@
         pageTitle: "2027 South Asia Business Day | Smart Buyer Matching",
         navTitle: "2027 South Asia Business Day",
         navSubtitle: "Smart Buyer Matching & Procurement Inquiry Platform",
-        navRegisterBtn: "Register on iSourcing ↗",
-        noticeTitle: "Important Notice: This site is for buyer inquiry & matching reference only, NOT official registration.",
-        noticeDesc: 'After identifying suitable buyers, please click the button on the right to complete your official registration on <strong>iSourcing</strong>.',
-        noticeRegisterBtn: "Register on iSourcing ↗",
         eventBadge: "1-on-1 Sourcing Meetings",
+        noticeInline: "* Reference only — please register officially on iSourcing",
         eventTitle: "2027 South Asia Business Day",
         eventDate: "Friday, May 28, 2027",
         eventTime: "09:30 - 17:30 (TST)",
@@ -441,11 +391,10 @@
           { time: "17:45", content: "End of Event" }
         ],
         matchFormTitle: "Smart Buyer Matching",
-        matchFormDesc: 'Enter your products and services (Chinese/English with synonym expansion & fuzzy spelling tolerance) to list <strong>all</strong> relevant South Asian buyers.',
-        precisionNote: '<strong>Tip for Better Accuracy:</strong> Please use precise product names, specifications, or core keywords (separated by commas or spaces). Avoid pasting long company introductions or generic words to achieve more accurate matching results.',
-        lblSupplierName: "Company Name",
+        matchFormDesc: "Enter your products (Chinese/English with synonym expansion & fuzzy spelling tolerance) to list all relevant South Asian buyers.",
+        precisionNote: "💡 Use precise product keywords separated by commas or spaces for better accuracy.",
+        lblSupplierName: "Company Name (Optional)",
         phSupplierName: "e.g., Taiwan Precision Machinery Co., Ltd.",
-        lblSupplierUrl: "Company Website",
         lblSupplierProducts: "Products / Core Items (Chinese or English) *",
         phSupplierProducts: "e.g., CNC lathe, 5-axis machining center, fasteners, screws, EV controller, medical monitor...",
         matchBtn: "🔍 Start Smart Matching",
@@ -469,7 +418,7 @@
         toastInputRequired: "Please enter your products or core keywords first.",
         toastCopied: "Address copied!",
         allBuyersTitle: "All Buyers Directory",
-        allBuyersDesc: `Showing all currently listed buyers. For official registration, please visit <a href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline font-semibold">iSourcing</a>.`,
+        allBuyersDesc: "Scroll vertically and horizontally inside the table to browse all listed buyers.",
         phSearch: "Search company, items, room...",
         optAllIndustries: "All Industries",
         thMeetingMode: "Format",
@@ -489,9 +438,6 @@
         recTag: (i) => `Match #${i}`,
         lblItemsZh: "Items (ZH): ",
         lblItemsEn: "Items (EN): ",
-        lblHits: "Matched terms: ",
-        synLabel: "Synonym: ",
-        fuzzyLabel: "Fuzzy: ",
         sheetLoadingBanner: "⏳ Syncing latest buyer list...",
         sheetErrorKeepBanner: "⚠️ Unable to refresh from the spreadsheet right now. Showing previously loaded buyer data.",
         sheetErrorEmptyBanner: "⚠️ Buyer list could not be loaded or is empty. Please check iSourcing for event details.",
@@ -528,7 +474,6 @@
 
     // 內部檢索同義詞對照表（含中英文專業術語；與前台買主產業分類獨立）
     const SYNONYM_GROUPS = [
-      // 1. 工具機與 CNC 機械
       [
         "工具機", "machine tool", "machine tools", "cnc 機械", "cnc", "computer numerical control",
         "車床", "lathe", "cnc lathe", "turning center", "臥式車床", "horizontal lathe", "立式車床", "vertical lathe", "vtl",
@@ -575,7 +520,6 @@
         "排屑機", "chip conveyor", "螺旋排屑機", "screw chip conveyor", "刮板式排屑機", "scraper chip conveyor",
         "磁性排屑機", "magnetic chip conveyor", "紙帶過濾機", "paper filter", "coolant filtration", "磁性分離器", "magnetic separator"
       ],
-      // 2. 產業機械
       [
         "產業機械", "industrial machinery", "吹瓶機", "blow molding machine", "stretch blow molding",
         "押出機", "extruder", "extrusion machine", "中空成型機", "hollow molding machine",
@@ -697,7 +641,6 @@
         "安全繼電器", "safety relay", "急停開關", "emergency stop switch", "e-stop", "過濾器", "filter",
         "視窗玻璃", "sight glass", "viewing window", "工作燈", "work light", "machine light", "三色警示燈", "signal tower light", "stack light", "蜂鳴器", "buzzer"
       ],
-      // 3. 電子元件
       [
         "電子元件", "electronic components", "電阻", "電阻器", "resistor", "固定電阻", "fixed resistor",
         "可變電阻", "variable resistor", "potentiometer", "熱敏電阻", "thermistor", "ntc", "ptc",
@@ -745,7 +688,6 @@
         "連接器", "connector", "排針", "pin header", "header connector", "排母", "female header", "socket header",
         "卡座", "card socket", "memory card connector", "插槽", "slot", "socket"
       ],
-      // 4. 資通訊
       [
         "資通訊", "ict", "information and communications technology",
         "伺服器", "server", "ai 伺服器", "ai server", "機架式伺服器", "rack server", "刀鋒伺服器", "blade server", "邊緣運算伺服器", "edge server",
@@ -781,7 +723,6 @@
         "門禁考勤系統", "access control and time attendance", "人臉辨識終端機", "facial recognition terminal",
         "智慧家庭中控主機", "smart home hub", "智慧音箱", "smart speaker", "智慧照明系統", "smart lighting", "智慧空調控制器", "smart hvac controller"
       ],
-      // 5. 五金扣件、水五金、手工具
       [
         "五金扣件", "hardware and fasteners", "水五金", "plumbing hardware", "sanitary hardware", "手工具", "hand tools",
         "螺絲", "screw", "六角螺絲", "hex screw", "hex bolt", "內六角螺絲", "socket head cap screw", "allen bolt",
@@ -842,7 +783,6 @@
         "電刨", "electric planer", "修邊機", "router", "trimmer", "熱風槍", "heat gun",
         "黃油槍", "grease gun", "矽利康槍", "caulking gun", "拉釘槍", "rivet gun"
       ],
-      // 6. 汽機車相關
       [
         "汽機車", "automotive and motorcycles", "汽車", "car", "automobile", "乘用車", "passenger car",
         "商用車", "commercial vehicle", "貨車", "truck", "卡車", "lorry", "truck", "巴士", "bus", "遊覽車", "coach",
@@ -911,7 +851,6 @@
 
     const STOP_WORDS = new Set(["以及", "及其", "相關", "產品", "服務", "設備", "系統", "公司", "專業", "提供", "製造", "批發", "零售", "the", "and", "for", "with", "of"]);
 
-    // 目前已清空虛構範例資料；串接 Google 試算表後將自動載入正式買主名單
     let buyers = [];
 
     function t() { return I18N[currentLang]; }
@@ -947,12 +886,9 @@
       document.title = s.pageTitle;
       document.getElementById("navTitle").textContent = s.navTitle;
       document.getElementById("navSubtitle").textContent = s.navSubtitle;
-      document.getElementById("navRegisterBtn").textContent = s.navRegisterBtn;
-      document.getElementById("noticeTitle").textContent = s.noticeTitle;
-      document.getElementById("noticeDesc").innerHTML = s.noticeDesc;
-      document.getElementById("noticeRegisterBtn").textContent = s.noticeRegisterBtn;
 
       document.getElementById("eventBadge").textContent = s.eventBadge;
+      document.getElementById("noticeInline").textContent = s.noticeInline;
       document.getElementById("eventTitleDisplay").textContent = s.eventTitle;
       document.getElementById("eventDateDisplay").textContent = s.eventDate;
       document.getElementById("eventTimeDisplay").textContent = s.eventTime;
@@ -977,18 +913,17 @@
         .join("");
 
       document.getElementById("matchFormTitle").textContent = s.matchFormTitle;
-      document.getElementById("matchFormDesc").innerHTML = s.matchFormDesc;
-      document.getElementById("precisionNote").innerHTML = s.precisionNote;
+      document.getElementById("matchFormDesc").textContent = s.matchFormDesc;
+      document.getElementById("precisionNote").textContent = s.precisionNote;
       document.getElementById("lblSupplierName").textContent = s.lblSupplierName;
       document.getElementById("supplierName").placeholder = s.phSupplierName;
-      document.getElementById("lblSupplierUrl").textContent = s.lblSupplierUrl;
       document.getElementById("lblSupplierProducts").textContent = s.lblSupplierProducts;
       document.getElementById("supplierProducts").placeholder = s.phSupplierProducts;
       document.getElementById("matchBtn").textContent = s.matchBtn;
       document.getElementById("matchResultsTitle").textContent = s.matchResultsTitle;
 
       document.getElementById("allBuyersTitle").textContent = s.allBuyersTitle;
-      document.getElementById("allBuyersDesc").innerHTML = s.allBuyersDesc;
+      document.getElementById("allBuyersDesc").textContent = s.allBuyersDesc;
       document.getElementById("frontSearch").placeholder = s.phSearch;
       document.getElementById("thMeetingMode").textContent = s.thMeetingMode;
       document.getElementById("thRoom").textContent = s.thRoom;
@@ -1192,46 +1127,27 @@
       const matched = buyers.map(b => {
         const text = b._matchText;
         let score = 0;
-        const hitLabels = [];
-        const seenLabels = new Set();
-
-        const addHit = (label, pts) => {
-          score += pts;
-          if (!seenLabels.has(label)) {
-            seenLabels.add(label);
-            hitLabels.push(label);
-          }
-        };
 
         candidateList.forEach(c => {
           if (text.includes(c.matchedWord)) {
-            if (c.matchType === "exact") {
-              addHit(c.matchedWord, 3);
-            } else {
-              addHit(`${c.queryTerm} (${s.synLabel}${c.matchedWord})`, 2);
-            }
+            score += c.matchType === "exact" ? 3 : 2;
           }
         });
 
         rawTokens.forEach(tk => {
           const alreadyExactOrSyn = candidateList.some(c => c.queryTerm === tk && text.includes(c.matchedWord));
-          if (!alreadyExactOrSyn) {
-            const fuzzyEn = findFuzzyEnglishMatch(tk, text);
-            if (fuzzyEn) {
-              addHit(`${tk} (${s.fuzzyLabel}${fuzzyEn})`, 1);
-            }
+          if (!alreadyExactOrSyn && findFuzzyEnglishMatch(tk, text)) {
+            score += 1;
           }
         });
 
         if (score === 0 && zhFuzzyTokens.length > 0) {
           zhFuzzyTokens.forEach(zf => {
-            if (text.includes(zf)) {
-              addHit(`${zf} (${s.fuzzyLabel}${zf})`, 1);
-            }
+            if (text.includes(zf)) score += 1;
           });
         }
 
-        return { buyer: b, score, hits: hitLabels };
+        return { buyer: b, score };
       }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
 
       badge.textContent = s.badgeFound(matched.length);
@@ -1252,9 +1168,8 @@
             <div class="text-xs text-slate-600">${escapeHtml(m.buyer.country)} ｜ ${escapeHtml(m.buyer.industry)}</div>
           </div>
           ${metaParts.length ? `<div class="text-xs text-slate-700 font-medium">${escapeHtml(metaParts.join(" ｜ "))}</div>` : ""}
-          <div class="text-sm text-slate-800"><strong>${s.lblItemsZh}</strong>${escapeHtml(m.buyer.itemsZh)}</div>
-          <div class="text-xs text-slate-600"><strong>${s.lblItemsEn}</strong>${escapeHtml(m.buyer.itemsEn)}</div>
-          <div class="text-xs text-emerald-700">${s.lblHits}${m.hits.map(h => escapeHtml(h)).join("、")}</div>
+          <div class="text-sm text-slate-800 leading-relaxed"><strong>${s.lblItemsZh}</strong>${escapeHtml(m.buyer.itemsZh)}</div>
+          <div class="text-xs text-slate-600 leading-relaxed"><strong>${s.lblItemsEn}</strong>${escapeHtml(m.buyer.itemsEn)}</div>
           <div class="flex flex-wrap gap-2 pt-1">
             ${m.buyer.website ? `<a href="${escapeHtml(m.buyer.website)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-white border border-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-100">${s.btnBuyerWebsite}</a>` : ""}
             <a href="${escapeHtml(m.buyer.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="text-xs bg-amber-400 text-slate-950 font-semibold px-3 py-1.5 rounded-lg hover:bg-amber-300">${s.btnBuyerRegister}</a>
@@ -1263,7 +1178,6 @@
       }).join("");
     }
 
-    // 支援引號跳脫與儲存格內換行（RFC 4180）的 CSV 解析器
     function parseCSV(csvText) {
       const cleanText = String(csvText || "").replace(/^\uFEFF/, "");
       const rows = [];
