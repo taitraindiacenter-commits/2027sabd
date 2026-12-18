@@ -50,7 +50,7 @@
             <h1 id="eventTitleDisplay" class="text-2xl sm:text-3xl font-bold tracking-tight">2027年全球商機鏈結總動員─南亞場</h1>
             <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-200 pt-0.5">
               <div class="flex items-center gap-1.5"><span>📅</span><span id="eventDateDisplay">2027年5月28日（五）</span></div>
-              <div class="flex items-center gap-1.5"><span>⏰</span><span id="eventTimeDisplay">10:00 - 17:30</span></div>
+              <div class="flex items-center gap-1.5"><span>⏰</span><span id="eventTimeDisplay">09:30 - 17:30</span></div>
               <div class="flex items-center gap-1.5"><span>📍</span><span id="eventLocationDisplay">台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)</span></div>
             </div>
           </div>
@@ -105,8 +105,11 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 id="allBuyersTitle" class="text-lg font-bold text-slate-900">所有買主一覽表</h2>
-            <p id="allBuyersDesc" class="text-xs text-slate-500">可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料</p>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 id="allBuyersTitle" class="text-lg font-bold text-slate-900">所有買主一覽表</h2>
+              <span id="buyerCountBadge" class="hidden text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <p id="allBuyersDesc" class="text-xs text-slate-500 mt-0.5">可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <input id="frontSearch" type="text" oninput="renderFrontTable()" placeholder="搜尋公司、品項、會議室..."
@@ -128,7 +131,7 @@
                 <th id="thMeetingMode" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[110px] shadow-sm">洽談方式</th>
                 <th id="thRoom" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[100px] shadow-sm">會議室</th>
                 <th id="thTableNo" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[80px] shadow-sm">桌號</th>
-                <th id="thName" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 font-bold min-w-[240px] shadow-sm">買主公司名稱</th>
+                <th id="thName" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 font-bold min-w-[260px] shadow-sm">買主公司名稱</th>
                 <th id="thCountry" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[110px] shadow-sm">買主國家</th>
                 <th id="thIndustry" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[150px] shadow-sm">買主產業類別</th>
                 <th id="thWebsite" class="sticky top-0 z-10 bg-slate-100 px-4 py-3.5 border-b border-slate-300 whitespace-nowrap font-bold min-w-[100px] shadow-sm">買主網站</th>
@@ -248,7 +251,7 @@
     const REGISTER_URL = "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e";
 
     let currentLang = "zh";
-    let seminarCollapsed = true; // 預設收合
+    let seminarCollapsed = true;
     let hasSearched = false;
     let sheetStatus = "idle"; // "idle" | "loading" | "ok" | "error"
     let loadedBuyerCount = 0;
@@ -262,7 +265,7 @@
         noticeInline: "※ 本站僅供查詢媒合，正式報名請至採洽易",
         eventTitle: "2027年全球商機鏈結總動員─南亞場",
         eventDate: "2027年5月28日（五）",
-        eventTime: "10:00 - 17:30",
+        eventTime: "09:30 - 17:30",
         eventLocation: "台北世貿一館展覽大樓 2樓 1-5 會議室(台北市信義區信義路五段5號)",
         eventRegisterBtn: "前往採洽易報名 ↗",
         seminarBadge: "年度新增亮點",
@@ -312,6 +315,9 @@
         toastCopied: "已複製地址！",
         allBuyersTitle: "所有買主一覽表",
         allBuyersDesc: "可於表格內上下、左右滑動瀏覽所有開放查詢之買主資料",
+        buyerTotalBadge: (active, cancelled) => cancelled > 0 ? `共 ${active} 家（另 ${cancelled} 家已取消）` : `共 ${active} 家`,
+        buyerFilteredBadge: (shown, total) => `顯示 ${shown} / ${total} 家`,
+        cancelledBadge: "已取消",
         phSearch: "搜尋公司、品項、會議室...",
         optAllIndustries: "所有產業類別",
         thMeetingMode: "洽談方式",
@@ -369,7 +375,7 @@
         noticeInline: "* Reference only — please register officially on iSourcing",
         eventTitle: "2027 South Asia Business Day",
         eventDate: "Friday, May 28, 2027",
-        eventTime: "10:00 - 17:30 (TST)",
+        eventTime: "09:30 - 17:30 (TST)",
         eventLocation: "Room 1-5, 2F, TWTC Exhibition Hall 1 (No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City)",
         eventRegisterBtn: "Register on iSourcing ↗",
         seminarBadge: "New Highlight",
@@ -419,6 +425,9 @@
         toastCopied: "Address copied!",
         allBuyersTitle: "All Buyers Directory",
         allBuyersDesc: "Scroll vertically and horizontally inside the table to browse all listed buyers.",
+        buyerTotalBadge: (active, cancelled) => cancelled > 0 ? `${active} Active (${cancelled} Cancelled)` : `${active} Buyers`,
+        buyerFilteredBadge: (shown, total) => `Showing ${shown} / ${total}`,
+        cancelledBadge: "Cancelled",
         phSearch: "Search company, items, room...",
         optAllIndustries: "All Industries",
         thMeetingMode: "Format",
@@ -983,6 +992,21 @@
       document.getElementById("seminarToggleBtn").textContent = seminarCollapsed ? t().seminarToggleOpen : t().seminarToggleClose;
     }
 
+    function updateBuyerCountBadge(shownCount, activeCount, cancelledCount, isFiltered) {
+      const s = t();
+      const badge = document.getElementById("buyerCountBadge");
+      const totalCount = activeCount + cancelledCount;
+      if (totalCount <= 0) {
+        badge.classList.add("hidden");
+        badge.textContent = "";
+        return;
+      }
+      badge.classList.remove("hidden");
+      badge.textContent = isFiltered
+        ? s.buyerFilteredBadge(shownCount, totalCount)
+        : s.buyerTotalBadge(activeCount, cancelledCount);
+    }
+
     function renderFrontTable() {
       const s = t();
       const industries = [...new Set(buyers.map(b => b.industry).filter(Boolean))];
@@ -992,32 +1016,56 @@
       sel.value = industries.includes(currentVal) ? currentVal : "";
 
       if (buyers.length === 0) {
+        updateBuyerCountBadge(0, 0, 0, false);
         document.getElementById("frontBuyerTable").innerHTML = sheetStatus === "loading" ? s.tableLoadingHtml : s.tableBuildingHtml;
         return;
       }
 
+      const activeCount = buyers.filter(b => !b.isCancelled).length;
+      const cancelledCount = buyers.length - activeCount;
+
       const q = (document.getElementById("frontSearch").value || "").trim().toLowerCase();
       const ind = sel.value;
-      const filtered = buyers.filter(b => {
-        if (ind && b.industry !== ind) return false;
-        if (!q) return true;
-        return b._searchText.includes(q);
-      });
+      const isFiltered = Boolean(q || ind);
+      const filtered = buyers
+        .filter(b => {
+          if (ind && b.industry !== ind) return false;
+          if (!q) return true;
+          return b._searchText.includes(q);
+        })
+        // 正常出席排在上方，已取消自動排到最下方
+        .sort((a, b) => Number(a.isCancelled) - Number(b.isCancelled));
+
+      updateBuyerCountBadge(filtered.length, activeCount, cancelledCount, isFiltered);
 
       document.getElementById("frontBuyerTable").innerHTML = filtered.length
-        ? filtered.map(b => `
-          <tr class="hover:bg-slate-50 transition-colors">
+        ? filtered.map(b => {
+          const isCancelled = b.isCancelled;
+          const rowClass = isCancelled ? "bg-slate-50/90 text-slate-400" : "hover:bg-slate-50 transition-colors";
+          const nameHtml = isCancelled
+            ? `<span class="line-through text-slate-500">${escapeHtml(b.name)}</span><span class="ml-2 inline-block align-middle bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold px-2 py-0.5 rounded">${escapeHtml(s.cancelledBadge)}</span>`
+            : `<span class="font-semibold text-slate-900">${escapeHtml(b.name)}</span>`;
+          const registerHtml = isCancelled
+            ? `<span class="inline-block bg-slate-200 text-slate-500 font-semibold text-xs px-3 py-1.5 rounded cursor-not-allowed">${escapeHtml(s.cancelledBadge)}</span>`
+            : `<a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-3 py-1.5 rounded">${s.btnRegisterShort}</a>`;
+          const industryBadgeClass = isCancelled
+            ? "bg-slate-200 text-slate-500 text-xs font-medium px-2.5 py-1 rounded"
+            : "bg-blue-50 text-blue-800 text-xs font-medium px-2.5 py-1 rounded";
+
+          return `
+          <tr class="${rowClass}">
             <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${escapeHtml(b.meetingMode || "-")}</td>
             <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${escapeHtml(b.room || "-")}</td>
             <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap font-mono align-top">${escapeHtml(b.tableNo || "-")}</td>
-            <td class="px-4 py-3.5 border-b border-slate-200 font-semibold text-slate-900 leading-relaxed align-top">${escapeHtml(b.name)}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 leading-relaxed align-top">${nameHtml}</td>
             <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${escapeHtml(b.country)}</td>
-            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top"><span class="bg-blue-50 text-blue-800 text-xs font-medium px-2.5 py-1 rounded">${escapeHtml(b.industry)}</span></td>
-            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline text-xs">${s.btnWebsite}</a>` : "-"}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top"><span class="${industryBadgeClass}">${escapeHtml(b.industry)}</span></td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${b.website ? `<a href="${escapeHtml(b.website)}" target="_blank" rel="noopener noreferrer" class="${isCancelled ? "text-slate-400" : "text-blue-700"} underline text-xs">${s.btnWebsite}</a>` : "-"}</td>
             <td class="px-4 py-3.5 border-b border-slate-200 leading-relaxed align-top">${escapeHtml(b.itemsZh)}</td>
-            <td class="px-4 py-3.5 border-b border-slate-200 text-slate-600 leading-relaxed align-top">${escapeHtml(b.itemsEn)}</td>
-            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top"><a href="${escapeHtml(b.registerUrl || REGISTER_URL)}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-xs px-3 py-1.5 rounded">${s.btnRegisterShort}</a></td>
-          </tr>`).join("")
+            <td class="px-4 py-3.5 border-b border-slate-200 ${isCancelled ? "text-slate-400" : "text-slate-600"} leading-relaxed align-top">${escapeHtml(b.itemsEn)}</td>
+            <td class="px-4 py-3.5 border-b border-slate-200 whitespace-nowrap align-top">${registerHtml}</td>
+          </tr>`;
+        }).join("")
         : `<tr><td colspan="10" class="px-4 py-8 text-center text-slate-400">${s.tableNoResult}</td></tr>`;
     }
 
@@ -1094,7 +1142,9 @@
       const badge = document.getElementById("matchCountBadge");
       const container = document.getElementById("matchResults");
 
-      if (buyers.length === 0) {
+      // 智慧媒合只針對正常出席（未取消）的買主進行推薦
+      const activeBuyers = buyers.filter(b => !b.isCancelled);
+      if (activeBuyers.length === 0) {
         badge.textContent = s.badgeBuilding;
         container.innerHTML = s.matchBuildingHtml;
         return;
@@ -1124,7 +1174,7 @@
         });
       });
 
-      const matched = buyers.map(b => {
+      const matched = activeBuyers.map(b => {
         const text = b._matchText;
         let score = 0;
 
@@ -1252,6 +1302,9 @@
     }
 
     function normalizeBuyerRow(r) {
+      const status = cleanCellText(r[10]).toLowerCase();
+      const isCancelled = status === "取消" || status === "cancel" || status === "cancelled";
+
       const meetingMode = cleanCellText(r[0]);
       const room = cleanCellText(r[1]);
       const tableNo = cleanCellText(r[2]);
@@ -1276,7 +1329,8 @@
         itemsZh,
         itemsEn,
         registerUrl,
-        _searchText: [meetingMode, room, tableNo, name, country, industry, itemsZh, itemsEn].join(" ").toLowerCase(),
+        isCancelled,
+        _searchText: [meetingMode, room, tableNo, name, country, industry, itemsZh, itemsEn, isCancelled ? "已取消 取消 cancelled" : ""].join(" ").toLowerCase(),
         _matchText: `${name} ${industry} ${itemsZh} ${itemsEn}`.toLowerCase()
       };
     }
