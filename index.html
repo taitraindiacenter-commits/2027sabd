@@ -155,6 +155,11 @@
             </select>
           </div>
         </div>
+        <!-- 資料更新小提醒（桌機＋手機版中英雙語） -->
+        <div style="margin: 12px 0; padding: 10px 14px; background: #f4f7fb; border-left: 4px solid #2b6cb0; border-radius: 4px; font-size: 13px; color: #334155; line-height: 1.6;">
+          <strong>資料更新小提醒：</strong>本頁會自動讀取最新買主名單。若您先前曾瀏覽且仍看到舊資料或已取消場次，桌機請按 <strong>Ctrl + Shift + R</strong>（Mac：<strong>Cmd + Shift + R</strong>）；手機或 App 內建瀏覽器請改用<strong>無痕／私密視窗</strong>開啟，或於瀏覽器設定清除本網站資料（若在活動匯／通訊軟體內建瀏覽器開啟，建議改用外部瀏覽器）。<br>
+          <strong>Update Notice:</strong> This page loads the latest buyer list automatically. If you see outdated or cancelled entries from a previous visit, press <strong>Ctrl + Shift + R</strong> (<strong>Cmd + Shift + R</strong> on Mac) on desktop; on mobile or in-app browsers, open in an <strong>Incognito/Private window</strong> or clear this site's data in browser settings (opening in an external browser is recommended if viewing inside an embedded app).
+        </div>
         <div id="sheetStatusBanner" class="hidden rounded-xl px-4 py-2.5 text-xs border"></div>
         <div class="max-h-[75vh] min-h-[560px] overflow-auto border border-slate-200 rounded-xl">
           <table class="w-full text-sm border-separate border-spacing-0 min-w-[1650px]">
@@ -443,7 +448,6 @@
         copyAddrValue: "No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City (Room 1-5, 2F, TWTC Exhibition Hall 1)"
       }
     };
-    // 內部檢索同義詞對照表（含中英文專業術語；與前台買主產業分類獨立）
     const SYNONYM_GROUPS = [
       [
         "工具機", "machine tool", "machine tools", "cnc 機械", "cnc", "computer numerical control",
@@ -953,7 +957,6 @@
       if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
       return rows.filter(r => r.some(c => String(c || "").trim() !== ""));
     }
-    // 依標題列名稱動態對應索引，若找不到則安全退回原本欄位位置
     function resolveColumnMap(headerRow) {
       const headers = (headerRow || []).map(h => normText(h));
       const findCol = (aliases, fallback) => {
@@ -1012,6 +1015,7 @@
     }
     function hydrateFromLocalCache() {
       try {
+        localStorage.removeItem("sabd_2027_buyers_cache_v2");
         const raw = localStorage.getItem(CACHE_KEY);
         if (!raw) return false;
         const parsed = JSON.parse(raw);
@@ -1224,16 +1228,17 @@
       renderFrontTable();
       if (hasSearched) runMatching();
     }
-    // 分頁切回時自動檢查更新（距上次同步超過 30 秒才抓，避免過度請求）
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && Date.now() - lastSyncTs > AUTO_REFRESH_MIN_INTERVAL_MS) {
         loadBuyersFromSheet({ silent: true });
       }
     });
-    // 啟動：先讀本機最後快照避免閃白，再立即向雲端抓取最新 CSV
     hydrateFromLocalCache();
     setLanguage("zh");
     loadBuyersFromSheet({ silent: buyers.length > 0 });
   </script>
 </body>
 </html>
+```[cite: 1]
+
+貼上並 Commit 後，等 GitHub Pages 部署 1～2 分鐘，再確認「所有買主一覽表」上方有出現淺藍底中英雙語提醒框、點 **EN** 切換正常且名單有同步即可[cite: 1]。
