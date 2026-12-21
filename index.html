@@ -264,10 +264,10 @@
     </section>
   </main>
   <script>
-    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ3veIWfckkg1nhkdL7hhRGNsclHlbIHeIgdc12UiDCI44TLE3jXvd3eEfVQ2fbAg/pub?gid=1768771662&single=true&output=csv";
+    const GOOGLE_SHEET_CSV_URL = "./2027_south_asia_buyers_template.xlsx - 買主資料表.csv";
     const REGISTER_URL = "https://isourcing.taiwantrade.com/activity/720e80ed-1d07-436d-8eb3-b0ada7c9943e";
     const SEMINAR_REGISTER_URL = "";
-    const CACHE_KEY = "sabd_2027_buyers_cache_v2";
+    const CACHE_KEY = "sabd_2027_buyers_cache_v3";
     const AUTO_REFRESH_MIN_INTERVAL_MS = 30 * 1000;
     // ★ 在此填入參加「採購政策說明會」的 3 家指標性買主名稱（不改 CSV 欄位）
     const KEYNOTE_BUYERS = [
@@ -1176,8 +1176,7 @@
         const res = await fetch(url, {
           cache: "no-store",
           signal: controller.signal,
-          headers: { "Pragma": "no-cache" }
-        });
+         
         if (!res.ok) throw new Error("HTTP " + res.status);
         const text = await res.text();
         const rows = parseCSV(text);
