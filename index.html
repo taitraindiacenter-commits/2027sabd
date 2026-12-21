@@ -1176,7 +1176,6 @@
         const res = await fetch(url, {
           cache: "no-store",
           signal: controller.signal,
-          headers: { "Pragma": "no-cache" }
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const text = await res.text();
