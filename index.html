@@ -155,11 +155,8 @@
             </select>
           </div>
         </div>
-        <!-- 資料更新小提醒（桌機＋手機版中英雙語） -->
-        <div style="margin: 12px 0; padding: 10px 14px; background: #f4f7fb; border-left: 4px solid #2b6cb0; border-radius: 4px; font-size: 13px; color: #334155; line-height: 1.6;">
-          <strong>資料更新小提醒：</strong>本頁會自動讀取最新買主名單。若您先前曾瀏覽且仍看到舊資料或已取消場次，桌機請按 <strong>Ctrl + Shift + R</strong>（Mac：<strong>Cmd + Shift + R</strong>）；手機或 App 內建瀏覽器請改用<strong>無痕／私密視窗</strong>開啟，或於瀏覽器設定清除本網站資料（若在活動匯／通訊軟體內建瀏覽器開啟，建議改用外部瀏覽器）。<br>
-          <strong>Update Notice:</strong> This page loads the latest buyer list automatically. If you see outdated or cancelled entries from a previous visit, press <strong>Ctrl + Shift + R</strong> (<strong>Cmd + Shift + R</strong> on Mac) on desktop; on mobile or in-app browsers, open in an <strong>Incognito/Private window</strong> or clear this site's data in browser settings (opening in an external browser is recommended if viewing inside an embedded app).
-        </div>
+        <!-- 資料更新小提醒（隨繁中／EN 切換） -->
+        <div id="refreshNoticeBox" style="margin: 12px 0; padding: 10px 14px; background: #f4f7fb; border-left: 4px solid #2b6cb0; border-radius: 4px; font-size: 13px; color: #334155; line-height: 1.6;"></div>
         <div id="sheetStatusBanner" class="hidden rounded-xl px-4 py-2.5 text-xs border"></div>
         <div class="max-h-[75vh] min-h-[560px] overflow-auto border border-slate-200 rounded-xl">
           <table class="w-full text-sm border-separate border-spacing-0 min-w-[1650px]">
@@ -354,6 +351,7 @@
         toastSyncFail: "雲端同步暫時失敗或逾時，已保留目前名單",
         allBuyersTitle: "所有買主一覽表",
         allBuyersDesc: "可於表格內上下、左右滑動瀏覽所有買主資料（含已取消紀錄，僅供查核、不參與媒合）",
+        refreshNoticeHtml: '<strong>資料更新小提醒：</strong>本頁會自動讀取最新買主名單。若您先前曾瀏覽且仍看到舊資料或已取消場次，桌機請按 <strong>Ctrl + Shift + R</strong>（Mac：<strong>Cmd + Shift + R</strong>）；手機或 App 內建瀏覽器請改用<strong>無痕／私密視窗</strong>開啟，或於瀏覽器設定清除本網站資料（若在活動匯／通訊軟體內建瀏覽器開啟，建議改用外部瀏覽器）。',
         syncBtnLabel: "重新同步",
         syncMetaLive: (time) => `最後同步 ${time}（雲端最新）`,
         syncMetaCache: (time) => `暫顯本機快照 ${time}`,
@@ -420,6 +418,7 @@
         toastSyncOk: (time, count) => `Synced latest list (${time}, ${count} records)`,
         toastSyncFail: "Cloud sync failed or timed out; keeping current list.",
         allBuyersTitle: "All Buyers Directory", allBuyersDesc: "Scroll vertically and horizontally to browse all buyers (cancelled entries kept for reference only).",
+        refreshNoticeHtml: '<strong>Update Notice:</strong> This page loads the latest buyer list automatically. If you see outdated or cancelled entries from a previous visit, press <strong>Ctrl + Shift + R</strong> (<strong>Cmd + Shift + R</strong> on Mac) on desktop; on mobile or in-app browsers, open in an <strong>Incognito/Private window</strong> or clear this site\'s data in browser settings (opening in an external browser is recommended if viewing inside an embedded app).',
         syncBtnLabel: "Sync Now",
         syncMetaLive: (time) => `Last synced ${time} (Live)`,
         syncMetaCache: (time) => `Cached snapshot ${time}`,
@@ -909,6 +908,7 @@
       document.getElementById("frontSearch").placeholder = d.phSearch;
       document.getElementById("mrtDesc").innerHTML = d.mrtDesc;
       document.getElementById("mapTip").innerHTML = d.mapTip;
+      document.getElementById("refreshNoticeBox").innerHTML = d.refreshNoticeHtml;
       renderSeminar();
       populateIndustryFilter();
       updateSheetBanner();
@@ -1239,6 +1239,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
-
-貼上並 Commit 後，等 GitHub Pages 部署 1～2 分鐘，再確認「所有買主一覽表」上方有出現淺藍底中英雙語提醒框、點 **EN** 切換正常且名單有同步即可[cite: 1]。
