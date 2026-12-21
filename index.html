@@ -1167,7 +1167,7 @@
           </tr>`;
       }).join("");
     }
-    async function fetchSheetOnce(timeoutMs = 12000) {
+   async function fetchSheetOnce(timeoutMs = 12000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -1175,9 +1175,8 @@
         const url = `${GOOGLE_SHEET_CSV_URL}${sep}_cb=${Date.now()}&_r=${Math.random().toString(36).slice(2, 8)}`;
         const res = await fetch(url, {
           cache: "no-store",
-          signal: controller.signal,
-       
-            
+          signal: controller.signal
+        });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const text = await res.text();
         const rows = parseCSV(text);
