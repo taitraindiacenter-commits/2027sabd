@@ -188,7 +188,7 @@
             </div>
             <div class="text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
               <span>📅 <span id="seminarDateDisplay">2027年5月28日（五）</span></span>
-              <span>⏰ <span id="seminarTimeDisplay">13:30 - 17:45</span></span>
+              <span>⏰ <span id="seminarTimeDisplay">10:00 - 17:40</span></span>
               <span>📍 <span id="seminarLocationDisplay">台北世貿一館展覽大樓 2樓 A+ 會議室</span></span>
             </div>
           </div>
@@ -317,7 +317,7 @@
         seminarBadge: "年度新增亮點",
         seminarTitle: "南亞大型買主採購政策說明會",
         seminarDate: "2027年5月28日（五）",
-        seminarTime: "13:30 - 17:45",
+        seminarTime: "10:00 - 17:40",
         seminarLocation: "台北世貿一館展覽大樓 2樓 A+ 會議室",
         seminarDesc: "會前依買主採購需求事先篩選並媒合適合之臺灣業者；說明會當日僅開放已取得專場洽談資格之業者參加。現場邀請 3 名南亞地區指標性買主，說明其公司採購政策與供應商條件，並接續辦理專場採購洽談會。",
         seminarToggleOpen: "展開詳情 ▼",
@@ -326,11 +326,12 @@
         thAgendaTime: "時間",
         thAgendaContent: "活動內容",
         agenda: [
-          { time: "13:30-14:00", content: "報到" },
-          { time: "14:00-14:45", content: "買主採購政策說明會（共3名買主演講，每名買主演講時間15分鐘）" },
-          { time: "14:45-17:25", content: "專場採購洽談，每場20分鐘（每名買主共9場洽談）" },
-          { time: "17:25-17:45", content: "名片交換" },
-          { time: "17:45", content: "活動結束" }
+          { time: "09:30-10:00", content: "報到" },
+          { time: "10:00-11:00", content: "買主採購政策說明會（共3名買主演講，每名買主演講時間20分鐘）" },
+          { time: "11:00-12:00", content: "專場採購洽談，每場30分鐘" },
+          { time: "12:00-13:00", content: "午休" },
+          { time: "13:00-17:30", content: "專場採購洽談，每場30分鐘" },
+          { time: "17:30-17:40", content: "名片交換" }
         ],
         matchFormTitle: "智慧媒合推薦",
         matchFormDesc: "輸入貴司產品與服務（中英文皆可，支援同義詞與拼字容錯），系統將列出所有相關的進行中南亞買主（已取消買主不參與媒合）。",
@@ -392,17 +393,19 @@
         eventLocation: "Room 1-5, 2F, TWTC Exhibition Hall 1 (No. 5, Sec. 5, Xinyi Rd., Xinyi Dist., Taipei City)",
         eventRegisterBtn: "Register on iSourcing ↗",
         seminarBadge: "New Highlight", seminarTitle: "South Asia Major Buyers Procurement Policy Seminar",
-        seminarDate: "Friday, May 28, 2027", seminarTime: "13:30 - 17:45 (TST)",
+        seminarDate: "Friday, May 28, 2027", seminarTime: "10:00 - 17:40 (TST)",
         seminarLocation: "Room A+, 2F, TWTC Exhibition Hall 1",
         seminarDesc: "Taiwanese suppliers are pre-screened and matched prior to the event. Only qualified suppliers may attend. Three keynote South Asian buyers will present their procurement policies, followed by 1-on-1 sessions.",
         seminarToggleOpen: "Show Details ▼", seminarToggleClose: "Hide Details ▲", seminarBtn: "Seminar Registration / Details ↗",
         thAgendaTime: "Time", thAgendaContent: "Program",
         agenda: [
-          { time: "13:30-14:00", content: "Registration" },
-          { time: "14:00-14:45", content: "Procurement Policy Briefing (3 buyers, 15 mins each)" },
-          { time: "14:45-17:25", content: "Dedicated 1-on-1 Sourcing Meetings (20 mins/session, 9 sessions per buyer)" },
-          { time: "17:25-17:45", content: "Networking & Business Card Exchange" },
-          { time: "17:45", content: "End of Event" }
+          { time: "09:30-10:00", content: "Registration" },
+          { time: "10:00-11:00", content: "Procurement Policy Briefing (3 buyers, 20 mins each)" },
+          { time: "11:00-12:00", content: "Dedicated 1-on-1 Sourcing Meetings (30 mins/session)" },
+          { time: "12:00-13:00", content: "Lunchbreak" },
+          { time: "13:00-17:30", content: "Dedicated 1-on-1 Sourcing Meetings (30 mins/session)" },
+          { time: "17:30-17:40", content: "Networking & Business Card Exchange" },
+          { time: "17:40", content: "End of Event" }
         ],
         matchFormTitle: "Smart Buyer Matching",
         matchFormDesc: "Enter your products (ZH/EN with synonym expansion & fuzzy matching) to list active buyers (cancelled buyers excluded).",
@@ -1160,7 +1163,7 @@
             <td class="px-4 py-3 border-b border-slate-100">
               <div class="font-semibold text-slate-900">${escapeHtml(b.name)}</div>
               ${isCanc ? `<div><span class="cancelled-badge">${escapeHtml(d.cancelledBadgeText)}</span></div>` : ""}
-              ${isKn ? `<div><span class="keynote-badge" title="將出席 13:30–17:45 南亞大型買主採購政策說明會與專場洽談">${escapeHtml(d.keynoteBadgeText)}</span></div>` : ""}
+              ${isKn ? `<div><span class="keynote-badge" title="將出席 10:00–17:40 南亞大型買主採購政策說明會與專場洽談">${escapeHtml(d.keynoteBadgeText)}</span></div>` : ""}
             </td>
             <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.country || "—")}</td>
             <td class="px-4 py-3 border-b border-slate-100 whitespace-nowrap">${escapeHtml(b.industry || "—")}</td>
